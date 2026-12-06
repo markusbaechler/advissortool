@@ -93,3 +93,5 @@ select, textarea { font:inherit; background:var(--card2); border:1px solid var(-
 .btn[disabled] { opacity:.5; cursor:default; }
 .band { display:block; position:relative; width:64px; height:6px; margin:6px 0 0 auto; border-radius:3px; background:linear-gradient(90deg,#3d6fd6,var(--card2),var(--hot)); } .band i { position:absolute; top:-4px; width:3px; height:14px; margin-left:-1px; border-radius:2px; background:#fff; }
 .pill.ch { background:#4a1820; color:#ffb3bd; }
+.val2 { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:12px 0; } .vh { font-weight:700; margin-bottom:8px; }
+.card.val { margin-bottom:12px; } .card.val.lo { border-left:3px solid var(--ok); } .card.val.hi { border-left:3px solid var(--bad); } .card.val p { font-size:14.5px; margin:8px 0 10px; }
