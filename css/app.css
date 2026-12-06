@@ -73,7 +73,7 @@ ul.src { padding-left:18px; font-size:14px; color:var(--mute); } ul.src li { mar
 }
 /* Ranglisten, Fundament-Genius */
 .rkwrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); }
-table.rk { min-width:860px; font-size:14px; } table.rk th { text-align:right; font-weight:600; color:var(--mute); font-size:12.5px; padding:8px 8px; vertical-align:bottom; white-space:nowrap; }
+table.rk { min-width:920px; font-size:14px; } table.rk th { text-align:right; font-weight:600; color:var(--mute); font-size:12.5px; padding:8px 8px; vertical-align:bottom; white-space:nowrap; }
 table.rk th:nth-child(-n+2), table.rk td:nth-child(-n+2) { text-align:left; } table.rk th button { all:unset; cursor:pointer; white-space:normal; } table.rk th button.on { color:var(--acc); }
 table.rk td { padding:9px 8px; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; } table.rk td:last-child { padding-left:8px; padding-right:12px; } table.rk td:first-child, table.rk th:first-child { padding-left:12px; color:var(--mute); }
 table.rk td:nth-child(2) { white-space:normal; position:sticky; left:0; background:var(--card); min-width:190px; max-width:260px; } table.rk tr.top td { background:#18203a; }
@@ -91,3 +91,5 @@ details.fach .rkwrap { margin-top:10px; } details.fach table.rk { min-width:640p
 .pickd { display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; background:var(--card2); border-radius:12px; padding:12px 14px; } .ter { font-size:26px; font-weight:800; text-align:right; color:var(--ok); line-height:1; } .ter small { display:block; font-size:12px; font-weight:400; color:var(--mute); margin-top:4px; }
 select, textarea { font:inherit; background:var(--card2); border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:8px 10px; width:100%; } textarea { resize:vertical; } p select { width:auto; padding:3px 6px; }
 .btn[disabled] { opacity:.5; cursor:default; }
+.band { display:block; position:relative; width:64px; height:6px; margin:6px 0 0 auto; border-radius:3px; background:linear-gradient(90deg,#3d6fd6,var(--card2),var(--hot)); } .band i { position:absolute; top:-4px; width:3px; height:14px; margin-left:-1px; border-radius:2px; background:#fff; }
+.pill.ch { background:#4a1820; color:#ffb3bd; }

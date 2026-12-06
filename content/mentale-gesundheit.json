@@ -400,6 +400,13 @@
      "themenbezug": 20,
      "total": 94
     },
+    "ch": false,
+    "w52": [
+     123,
+     260.19
+    ],
+    "heat": 15,
+    "below": 45,
     "date": "2026-10-26",
     "price": 144.06,
     "cur": "USD",
@@ -420,6 +427,47 @@
     "fpe": 39.0
    },
    {
+    "id": "newron",
+    "name": "Newron Pharmaceuticals",
+    "tick": "NWRN · SIX",
+    "role": "Wirkstoff gegen Schizophrenie, noch in Studien",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/quote/swx/NWRN/forecast/",
+    "s": {
+     "wachstum": 25,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 78
+    },
+    "ch": true,
+    "w52": [
+     9.83,
+     31.85
+    ],
+    "heat": 0,
+    "below": 77,
+    "date": "2026-10-08",
+    "price": 7.21,
+    "cur": "CHF",
+    "rating": "Strong Buy",
+    "analysts": 3,
+    "target": 43.27,
+    "low": 18.98,
+    "high": 72.95,
+    "upside": 500.14,
+    "sb": 3,
+    "buy": 0,
+    "hold": 0,
+    "sell": 0,
+    "revG": -49.79,
+    "revG2": 297.16,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
     "id": "helus",
     "name": "Helus Pharma",
     "tick": "HELP · Nasdaq",
@@ -434,6 +482,13 @@
      "themenbezug": 25,
      "total": 59
     },
+    "ch": false,
+    "w52": [
+     3.76,
+     15.15
+    ],
+    "heat": 58,
+    "below": 32,
     "date": "2026-10-23",
     "price": 10.36,
     "cur": "USD",
@@ -456,7 +511,7 @@
    {
     "id": "definium",
     "name": "Definium Therapeutics",
-    "tick": "MNMD · Nasdaq",
+    "tick": "DFTX · Nasdaq",
     "role": "LSD-Tablette gegen Depression",
     "purity": 5,
     "risk": "sehr hoch",
@@ -468,6 +523,13 @@
      "themenbezug": 25,
      "total": 59
     },
+    "ch": false,
+    "w52": [
+     11.8,
+     49.7
+    ],
+    "heat": 63,
+    "below": 28,
     "date": "2026-12-05",
     "price": 35.81,
     "cur": "USD",
@@ -502,6 +564,13 @@
      "themenbezug": 25,
      "total": 59
     },
+    "ch": false,
+    "w52": [
+     12.04,
+     31.44
+    ],
+    "heat": 79,
+    "below": 13,
     "date": "2026-08-31",
     "price": 27.28,
     "cur": "USD",
@@ -536,6 +605,13 @@
      "themenbezug": 25,
      "total": 58
     },
+    "ch": false,
+    "w52": [
+     4.77,
+     13.56
+    ],
+    "heat": 89,
+    "below": 7,
     "date": "2026-10-15",
     "price": 12.56,
     "cur": "USD",
@@ -570,6 +646,13 @@
      "themenbezug": 25,
      "total": 58
     },
+    "ch": false,
+    "w52": [
+     4.88,
+     15.87
+    ],
+    "heat": 53,
+    "below": 32,
     "date": "2026-10-16",
     "price": 10.75,
     "cur": "USD",
@@ -604,6 +687,13 @@
      "themenbezug": 25,
      "total": 57
     },
+    "ch": false,
+    "w52": [
+     0.8,
+     3.44
+    ],
+    "heat": 32,
+    "below": 52,
     "date": "2026-12-03",
     "price": 1.64,
     "cur": "USD",
@@ -638,6 +728,13 @@
      "themenbezug": 25,
      "total": 56
     },
+    "ch": false,
+    "w52": [
+     11.43,
+     35.83
+    ],
+    "heat": 84,
+    "below": 11,
     "date": "2026-09-28",
     "price": 31.9,
     "cur": "USD",
@@ -658,6 +755,47 @@
     "fpe": 20.54
    },
    {
+    "id": "idorsia",
+    "name": "Idorsia",
+    "tick": "IDIA · SIX",
+    "role": "Schlafmittel Quviviq, schreibt Verluste",
+    "purity": 3,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/quote/swx/IDIA/forecast/",
+    "s": {
+     "wachstum": 10,
+     "bewertung": 3,
+     "analysten": 13,
+     "themenbezug": 15,
+     "total": 41
+    },
+    "ch": true,
+    "w52": [
+     2.8,
+     7.56
+    ],
+    "heat": 36,
+    "below": 40,
+    "date": "2026-10-27",
+    "price": 4.506,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 3,
+    "target": 5.33,
+    "low": 4.5,
+    "high": 6,
+    "upside": 18.35,
+    "sb": 2,
+    "buy": 0,
+    "hold": 1,
+    "sell": 0,
+    "revG": -4.15,
+    "revG2": 23.92,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
     "id": "uhs",
     "name": "Universal Health Services",
     "tick": "UHS · NYSE",
@@ -672,6 +810,13 @@
      "themenbezug": 15,
      "total": 39
     },
+    "ch": false,
+    "w52": [
+     140.08,
+     246.33
+    ],
+    "heat": 44,
+    "below": 24,
     "date": "2026-10-07",
     "price": 186.89,
     "cur": "USD",
@@ -706,6 +851,13 @@
      "themenbezug": 5,
      "total": 19
     },
+    "ch": false,
+    "w52": [
+     193.45,
+     288.11
+    ],
+    "heat": 77,
+    "below": 8,
     "date": "2026-10-26",
     "price": 266.48,
     "cur": "USD",
@@ -725,6 +877,11 @@
     "epsG2": 4.48,
     "fpe": 23.96
    }
+  ],
+  "chNote": "Beide Schweizer Titel sind kleine Firmen mit Verlusten und nur drei Analysten. Newron hat den Sitz in Italien und ist an der SIX kotiert. Roche und Novartis forschen ebenfalls an Hirnerkrankungen, das Thema macht dort aber nur einen kleinen Teil aus.",
+  "cool": [
+   "newron",
+   "neuronetics"
   ],
   "top3": [
    {

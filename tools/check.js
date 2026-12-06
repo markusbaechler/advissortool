@@ -20,7 +20,9 @@ for (const t of index.themes.filter((x) => x.id)) {
   for (const k of need) if (!d.sources[k]) fail(t.id + ': Quelle ' + k + ' fehlt');
   if (d.ranking) {
     const ids = d.ranking.stocks.map((x) => x.id);
-    if (ids.length !== 10) fail(t.id + ': Rangliste hat ' + ids.length + ' statt 10 Titel');
+    const n = d.ranking.stocks.filter((x) => !x.ch).length;
+    if (n !== 10) fail(t.id + ': Rangliste hat ' + n + ' statt 10 Titel');
+    for (const c of d.ranking.cool) if (!ids.includes(c)) fail(t.id + ': abgekühlter Titel ' + c + ' fehlt');
     if (d.ranking.top3.length !== 3) fail(t.id + ': Top 3 unvollständig');
     for (const x of d.ranking.top3) if (!ids.includes(x.id) || !x.why) fail(t.id + ': Top-3-Titel ' + x.id + ' fehlt oder ohne Begründung');
     for (const x of d.ranking.stocks) if (!x.url || !x.date || !x.s || x.sb + x.buy + x.hold + x.sell < 1) fail(t.id + '/' + x.id + ': Kennzahlen unvollständig');

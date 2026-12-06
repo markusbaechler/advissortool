@@ -1,7 +1,7 @@
 # Schreibt den Block "ranking" in jedes Dossier. Aufruf: python3 tools/build_ranking.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from ranking_data import R, score, clip
+from ranking_data import R, CH, W52, score, clip
 
 WHY = {
  'nvidia': 'Höchste Punktzahl im Feld: Umsatz und Gewinn wachsen laut Schätzungen um rund 70 %, bei einem erwarteten KGV von 14. Gegenargument: Das ist der bekannteste Titel des Themas, hier weisst du nichts, was der Markt nicht weiss.',
@@ -28,6 +28,13 @@ NOTE = {
  'mentale-gesundheit': 'Vier der zehn Firmen haben keinen Umsatz. Ihre Punktzahl ist deshalb wenig aussagekräftig, sie misst nur Hoffnung. Helus und Definium sind punktgleich.',
  'humanoide-roboter': 'Keine Firma in dieser Liste verdient heute nennenswert Geld mit humanoiden Robotern. Bewertet wird das angestammte Geschäft. Der Themenbezug ist eine Einschätzung.',
 }
+CHNOTE = {
+ 'kuenstliche-intelligenz': 'Schweizer Firmen verdienen an der Infrastruktur, nicht an den Chips selbst. Nicht aufgenommen, aber im selben Feld tätig: Comet und Inficon (Ausrüstung für die Chipfertigung).',
+ 'quantencomputing': 'Keine börsenkotierte Schweizer Firma mit nennenswertem Quantengeschäft gefunden. ID Quantique (Genf) gehört mehrheitlich IonQ, Zurich Instruments gehört Rohde & Schwarz, Terra Quantum (St. Gallen) ist privat. Diese drei Angaben stammen aus meinem Wissensstand und sind hier nicht nachgeprüft.',
+ 'geopolitik': 'Die Schweiz hat keinen kotierten Rüstungskonzern. Ruag gehört dem Bund, Mowag gehört General Dynamics, die Zürcher Flugabwehr gehört Rheinmetall. Kotiert sind nur Zulieferer mit einem Teilgeschäft in der Verteidigung.',
+ 'mentale-gesundheit': 'Beide Schweizer Titel sind kleine Firmen mit Verlusten und nur drei Analysten. Newron hat den Sitz in Italien und ist an der SIX kotiert. Roche und Novartis forschen ebenfalls an Hirnerkrankungen, das Thema macht dort aber nur einen kleinen Teil aus.',
+ 'humanoide-roboter': 'Der Themenbezug der kotierten Schweizer Titel ist schwach: Sie liefern Sensoren, nicht Roboter. Die spannendsten Schweizer Firmen sind privat: Maxon (Antriebe, Sachseln) und ANYbotics (Laufroboter, Zürich). Diese Angabe ist hier nicht nachgeprüft.',
+}
 RISK_ORDER = {'tief': 1, 'mittel': 2, 'hoch': 3, 'sehr hoch': 4}
 
 def raw(d, purity):
@@ -41,22 +48,30 @@ def raw(d, purity):
 base = os.path.join(os.path.dirname(__file__), '..', 'content')
 for theme, rows in R.items():
     stocks = []
-    for (sid, name, tick, role, purity, risk, path, d) in rows:
+    nch = set(r[0] for r in CH[theme])
+    for (sid, name, tick, role, purity, risk, path, d) in list(rows) + CH[theme]:
         s, exact = raw(d, purity)
-        stocks.append(dict(id=sid, name=name, tick=tick, role=role, purity=purity, risk=risk, url='https://stockanalysis.com/%s/forecast/' % path, s=s, _x=exact, **d))
+        w = W52.get(sid); heat = None
+        if w:
+            lo, hi = min(w[0], d['price']), max(w[1], d['price'])
+            heat = round((d['price'] - lo) / (hi - lo) * 100); 
+        stocks.append(dict(id=sid, name=name, tick=tick, role=role, purity=purity, risk=risk, url='https://stockanalysis.com/%s/forecast/' % path, s=s, _x=exact, ch=sid in nch, w52=list(w) if w else None, heat=heat, below=round((1 - d['price'] / max(w[1], d['price'])) * 100) if w else None, **d))
     stocks.sort(key=lambda x: -x['_x'])
     top, wild = [], 0
     for st in stocks:
         if len(top) == 3: break
+        if st['ch']: continue
         if st['risk'] == 'sehr hoch':
             if wild: continue
             wild += 1
         top.append(st['id'])
+    cool = [st['id'] for st in stocks if st['heat'] is not None and st['heat'] <= 35 and st['id'] not in top][:3]
     for st in stocks: del st['_x']
     missing = [t for t in top if t not in WHY]
     if missing: sys.exit('Begründung fehlt: %s' % missing)
     p = os.path.join(base, theme + '.json')
     doc = json.load(open(p, encoding='utf8'))
-    doc['ranking'] = dict(asOf='2026-12-06', note=NOTE[theme], stocks=stocks, top3=[dict(id=t, why=WHY[t]) for t in top])
+    doc['ranking'] = dict(asOf='2026-12-06', note=NOTE[theme], stocks=stocks, chNote=CHNOTE[theme], cool=cool, top3=[dict(id=t, why=WHY[t]) for t in top])
     json.dump(doc, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    print(theme, top)
+    hs = [st for st in stocks if st['heat'] is not None]
+    print(theme, top, cool, [(st['id'], st['heat'], st['below']) for st in hs])

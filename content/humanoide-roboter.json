@@ -351,6 +351,13 @@
      "themenbezug": 25,
      "total": 70
     },
+    "ch": false,
+    "w52": [
+     2420,
+     9150
+    ],
+    "heat": 27,
+    "below": 53,
     "date": "2026-11-06",
     "price": 4265,
     "cur": "JPY",
@@ -385,6 +392,13 @@
      "themenbezug": 15,
      "total": 67
     },
+    "ch": false,
+    "w52": [
+     127.96,
+     247.8
+    ],
+    "heat": 17,
+    "below": 40,
     "date": "2026-10-12",
     "price": 147.92,
     "cur": "USD",
@@ -419,6 +433,13 @@
      "themenbezug": 10,
      "total": 60
     },
+    "ch": false,
+    "w52": [
+     288000,
+     822000
+    ],
+    "heat": 12,
+    "below": 57,
     "date": "2026-10-16",
     "price": 352500,
     "cur": "KRW",
@@ -453,6 +474,13 @@
      "themenbezug": 10,
      "total": 58
     },
+    "ch": false,
+    "w52": [
+     182.16,
+     487.91
+    ],
+    "heat": 30,
+    "below": 44,
     "date": "2026-10-29",
     "price": 274.37,
     "cur": "USD",
@@ -487,6 +515,13 @@
      "themenbezug": 15,
      "total": 58
     },
+    "ch": false,
+    "w52": [
+     5.37,
+     11.98
+    ],
+    "heat": 7,
+    "below": 51,
     "date": "2026-10-07",
     "price": 5.85,
     "cur": "EUR",
@@ -521,6 +556,13 @@
      "themenbezug": 25,
      "total": 57
     },
+    "ch": false,
+    "w52": [
+     458.02,
+     1100
+    ],
+    "heat": 39,
+    "below": 36,
     "date": "2026-12-04",
     "price": 708.98,
     "cur": "CNY",
@@ -555,6 +597,10 @@
      "themenbezug": 15,
      "total": 50
     },
+    "ch": false,
+    "w52": null,
+    "heat": null,
+    "below": null,
     "date": "2026-10-12",
     "price": 55.55,
     "cur": "USD",
@@ -589,6 +635,13 @@
      "themenbezug": 10,
      "total": 43
     },
+    "ch": false,
+    "w52": [
+     73.62,
+     146.37
+    ],
+    "heat": 57,
+    "below": 21,
     "date": "2026-10-12",
     "price": 114.97,
     "cur": "USD",
@@ -623,6 +676,13 @@
      "themenbezug": 20,
      "total": 32
     },
+    "ch": false,
+    "w52": [
+     3196,
+     6113
+    ],
+    "heat": 55,
+    "below": 22,
     "date": "2026-09-08",
     "price": 4792,
     "cur": "JPY",
@@ -643,6 +703,88 @@
     "fpe": null
    },
    {
+    "id": "sensirion",
+    "name": "Sensirion",
+    "tick": "SENS · SIX",
+    "role": "Sensoren für Durchfluss, Gas und Feuchte",
+    "purity": 2,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/SENS/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 1,
+     "analysten": 12,
+     "themenbezug": 10,
+     "total": 27
+    },
+    "ch": true,
+    "w52": [
+     49.5,
+     94.3
+    ],
+    "heat": 75,
+    "below": 12,
+    "date": "2026-09-21",
+    "price": 83.2,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 4,
+    "target": 89.0,
+    "low": 79,
+    "high": 100,
+    "upside": 6.97,
+    "sb": 2,
+    "buy": 1,
+    "hold": 1,
+    "sell": 0,
+    "revG": 3.7,
+    "revG2": 8.73,
+    "epsG": 73.63,
+    "epsG2": 12.96,
+    "fpe": 37.15
+   },
+   {
+    "id": "lem",
+    "name": "LEM Holding",
+    "tick": "LEHN · SIX",
+    "role": "Stromsensoren für Antriebe und Motorsteuerungen",
+    "purity": 2,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/LEHN/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 12,
+     "analysten": 0,
+     "themenbezug": 10,
+     "total": 25
+    },
+    "ch": true,
+    "w52": [
+     254.5,
+     590
+    ],
+    "heat": 100,
+    "below": 0,
+    "date": "2026-10-30",
+    "price": 604.0,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 5,
+    "target": 594.8,
+    "low": 475,
+    "high": 719,
+    "upside": -1.52,
+    "sb": 0,
+    "buy": 0,
+    "hold": 5,
+    "sell": 0,
+    "revG": 14.43,
+    "revG2": 5.32,
+    "epsG": 188.33,
+    "epsG2": 12.45,
+    "fpe": 22.0
+   },
+   {
     "id": "tesla",
     "name": "Tesla",
     "tick": "TSLA · Nasdaq",
@@ -657,6 +799,13 @@
      "themenbezug": 10,
      "total": 24
     },
+    "ch": false,
+    "w52": [
+     297.38,
+     498.83
+    ],
+    "heat": 51,
+    "below": 20,
     "date": "2026-11-24",
     "price": 400.0,
     "cur": "USD",
@@ -676,6 +825,11 @@
     "epsG2": 25.17,
     "fpe": 231.39
    }
+  ],
+  "chNote": "Der Themenbezug der kotierten Schweizer Titel ist schwach: Sie liefern Sensoren, nicht Roboter. Die spannendsten Schweizer Firmen sind privat: Maxon (Antriebe, Sachseln) und ANYbotics (Laufroboter, Zürich). Diese Angabe ist hier nicht nachgeprüft.",
+  "cool": [
+   "teradyne",
+   "schaeffler"
   ],
   "top3": [
    {

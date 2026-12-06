@@ -328,6 +328,13 @@
      "themenbezug": 25,
      "total": 97
     },
+    "ch": false,
+    "w52": [
+     124.5,
+     243.37
+    ],
+    "heat": 12,
+    "below": 43,
     "date": "2026-12-04",
     "price": 138.81,
     "cur": "USD",
@@ -362,6 +369,13 @@
      "themenbezug": 25,
      "total": 96
     },
+    "ch": false,
+    "w52": [
+     229.59,
+     1143
+    ],
+    "heat": 38,
+    "below": 49,
     "date": "2026-12-02",
     "price": 577.87,
     "cur": "USD",
@@ -396,6 +410,13 @@
      "themenbezug": 20,
      "total": 94
     },
+    "ch": false,
+    "w52": [
+     278,
+     495
+    ],
+    "heat": 18,
+    "below": 36,
     "date": "2026-12-04",
     "price": 317.18,
     "cur": "USD",
@@ -430,6 +451,13 @@
      "themenbezug": 20,
      "total": 86
     },
+    "ch": false,
+    "w52": [
+     75.7,
+     351.28
+    ],
+    "heat": 32,
+    "below": 54,
     "date": "2026-11-24",
     "price": 163.02,
     "cur": "USD",
@@ -464,6 +492,13 @@
      "themenbezug": 25,
      "total": 84
     },
+    "ch": false,
+    "w52": [
+     147.82,
+     379.94
+    ],
+    "heat": 19,
+    "below": 50,
     "date": "2026-12-04",
     "price": 191.86,
     "cur": "USD",
@@ -498,6 +533,13 @@
      "themenbezug": 20,
      "total": 84
     },
+    "ch": false,
+    "w52": [
+     275.08,
+     487.47
+    ],
+    "heat": 37,
+    "below": 28,
     "date": "2026-11-27",
     "price": 353.34,
     "cur": "USD",
@@ -532,6 +574,13 @@
      "themenbezug": 20,
      "total": 84
     },
+    "ch": false,
+    "w52": [
+     142.46,
+     440
+    ],
+    "heat": 15,
+    "below": 57,
     "date": "2026-11-17",
     "price": 187.22,
     "cur": "USD",
@@ -566,6 +615,13 @@
      "themenbezug": 20,
      "total": 75
     },
+    "ch": false,
+    "w52": [
+     192.59,
+     1255
+    ],
+    "heat": 50,
+    "below": 42,
     "date": "2026-12-04",
     "price": 727.08,
     "cur": "USD",
@@ -586,6 +642,47 @@
     "fpe": 4.16
    },
    {
+    "id": "hubersuhner",
+    "name": "Huber+Suhner",
+    "tick": "HUBN · SIX",
+    "role": "Glasfaser-Verbindungen für Rechenzentren",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/HUBN/forecast/",
+    "s": {
+     "wachstum": 11,
+     "bewertung": 23,
+     "analysten": 20,
+     "themenbezug": 15,
+     "total": 68
+    },
+    "ch": true,
+    "w52": [
+     138,
+     288
+    ],
+    "heat": 22,
+    "below": 41,
+    "date": "2026-12-03",
+    "price": 170.8,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 5,
+    "target": 248.2,
+    "low": 200,
+    "high": 300,
+    "upside": 45.32,
+    "sb": 3,
+    "buy": 1,
+    "hold": 1,
+    "sell": 0,
+    "revG": 17.03,
+    "revG2": 26.61,
+    "epsG": 21.78,
+    "epsG2": 46.83,
+    "fpe": 34.8
+   },
+   {
     "id": "arista",
     "name": "Arista Networks",
     "tick": "ANET · NYSE",
@@ -600,6 +697,13 @@
      "themenbezug": 20,
      "total": 68
     },
+    "ch": false,
+    "w52": [
+     115.42,
+     217.41
+    ],
+    "heat": 56,
+    "below": 21,
     "date": "2026-10-26",
     "price": 172.37,
     "cur": "USD",
@@ -634,6 +738,13 @@
      "themenbezug": 15,
      "total": 61
     },
+    "ch": false,
+    "w52": [
+     574.8,
+     1195.94
+    ],
+    "heat": 46,
+    "below": 28,
     "date": "2026-10-30",
     "price": 857.87,
     "cur": "USD",
@@ -652,7 +763,95 @@
     "epsG": -6.29,
     "epsG2": 65.09,
     "fpe": 54.91
+   },
+   {
+    "id": "vat",
+    "name": "VAT Group",
+    "tick": "VACN · SIX",
+    "role": "Vakuumventile für die Chipfertigung",
+    "purity": 3,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/swx/VACN/forecast/",
+    "s": {
+     "wachstum": 17,
+     "bewertung": 19,
+     "analysten": 9,
+     "themenbezug": 15,
+     "total": 60
+    },
+    "ch": true,
+    "w52": [
+     305.1,
+     727.2
+    ],
+    "heat": 93,
+    "below": 4,
+    "date": "2026-10-06",
+    "price": 698.2,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 18,
+    "target": 713.11,
+    "low": 390,
+    "high": 860,
+    "upside": 2.14,
+    "sb": 7,
+    "buy": 3,
+    "hold": 7,
+    "sell": 1,
+    "revG": 23.57,
+    "revG2": 41.27,
+    "epsG": 48.18,
+    "epsG2": 60.03,
+    "fpe": 65.99
+   },
+   {
+    "id": "abb",
+    "name": "ABB",
+    "tick": "ABBN · SIX",
+    "role": "Stromverteilung und Elektrifizierung für Rechenzentren",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/ABBN/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 9,
+     "analysten": 5,
+     "themenbezug": 10,
+     "total": 29
+    },
+    "ch": true,
+    "w52": [
+     53.78,
+     89.14
+    ],
+    "heat": 49,
+    "below": 20,
+    "date": "2026-10-20",
+    "price": 70.96,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 27,
+    "target": 83.31,
+    "low": 66.67,
+    "high": 96.11,
+    "upside": 17.4,
+    "sb": 2,
+    "buy": 2,
+    "hold": 21,
+    "sell": 2,
+    "revG": 14.82,
+    "revG2": 11.66,
+    "epsG": 22.79,
+    "epsG2": 12.75,
+    "fpe": 26.95
    }
+  ],
+  "chNote": "Schweizer Firmen verdienen an der Infrastruktur, nicht an den Chips selbst. Nicht aufgenommen, aber im selben Feld tätig: Comet und Inficon (Ausrüstung für die Chipfertigung).",
+  "cool": [
+   "bloom",
+   "vertiv",
+   "coherent"
   ],
   "top3": [
    {

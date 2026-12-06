@@ -338,6 +338,13 @@
      "themenbezug": 25,
      "total": 76
     },
+    "ch": false,
+    "w52": [
+     20.28,
+     73.65
+    ],
+    "heat": 23,
+    "below": 56,
     "date": "2026-11-06",
     "price": 32.62,
     "cur": "USD",
@@ -372,6 +379,13 @@
      "themenbezug": 25,
      "total": 75
     },
+    "ch": false,
+    "w52": [
+     6.08,
+     32.39
+    ],
+    "heat": 2,
+    "below": 80,
     "date": "2026-11-12",
     "price": 6.52,
     "cur": "USD",
@@ -406,6 +420,13 @@
      "themenbezug": 25,
      "total": 73
     },
+    "ch": false,
+    "w52": [
+     6.87,
+     30.21
+    ],
+    "heat": 1,
+    "below": 76,
     "date": "2026-11-11",
     "price": 7.16,
     "cur": "USD",
@@ -440,6 +461,13 @@
      "themenbezug": 25,
      "total": 73
     },
+    "ch": false,
+    "w52": [
+     6.08,
+     16.79
+    ],
+    "heat": 0,
+    "below": 71,
     "date": "2026-11-10",
     "price": 4.83,
     "cur": "USD",
@@ -474,6 +502,13 @@
      "themenbezug": 5,
      "total": 55
     },
+    "ch": false,
+    "w52": [
+     262.73,
+     408.61
+    ],
+    "heat": 16,
+    "below": 30,
     "date": "2026-12-03",
     "price": 285.39,
     "cur": "USD",
@@ -508,6 +543,13 @@
      "themenbezug": 10,
      "total": 53
     },
+    "ch": false,
+    "w52": [
+     41.84,
+     160.27
+    ],
+    "heat": 45,
+    "below": 41,
     "date": "2026-10-19",
     "price": 95.03,
     "cur": "USD",
@@ -542,6 +584,13 @@
      "themenbezug": 10,
      "total": 52
     },
+    "ch": false,
+    "w52": [
+     165.06,
+     389.93
+    ],
+    "heat": 63,
+    "below": 21,
     "date": "2026-10-30",
     "price": 307.2,
     "cur": "USD",
@@ -576,6 +625,13 @@
      "themenbezug": 5,
      "total": 51
     },
+    "ch": false,
+    "w52": [
+     349.2,
+     559.15
+    ],
+    "heat": 68,
+    "below": 12,
     "date": "2026-11-24",
     "price": 492.85,
     "cur": "USD",
@@ -610,6 +666,13 @@
      "themenbezug": 10,
      "total": 36
     },
+    "ch": false,
+    "w52": [
+     195.87,
+     260.28
+    ],
+    "heat": 38,
+    "below": 15,
     "date": "2026-10-26",
     "price": 220.03,
     "cur": "USD",
@@ -644,6 +707,13 @@
      "themenbezug": 10,
      "total": 19
     },
+    "ch": false,
+    "w52": [
+     199.19,
+     332.46
+    ],
+    "heat": 44,
+    "below": 22,
     "date": "2026-10-27",
     "price": 257.81,
     "cur": "USD",
@@ -663,6 +733,12 @@
     "epsG2": 6.57,
     "fpe": 20.76
    }
+  ],
+  "chNote": "Keine börsenkotierte Schweizer Firma mit nennenswertem Quantengeschäft gefunden. ID Quantique (Genf) gehört mehrheitlich IonQ, Zurich Instruments gehört Rohde & Schwarz, Terra Quantum (St. Gallen) ist privat. Diese drei Angaben stammen aus meinem Wissensstand und sind hier nicht nachgeprüft.",
+  "cool": [
+   "dwave",
+   "rigetti",
+   "qubt"
   ],
   "top3": [
    {

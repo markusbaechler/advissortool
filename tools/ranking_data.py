@@ -43,7 +43,7 @@ R = {
  'mentale-gesundheit': [
   ('helus','Helus Pharma','HELP · Nasdaq','Psilocin gegen Depression, vor Zulassung',5,'sehr hoch','stocks/help',D('2026-10-23',10.36,'USD','Strong Buy',11,41.4,15.15,70.32,299.61,10,1,0,0,N,N,30.57,39.93,N)),
   ('compass','Compass Pathways','CMPS · Nasdaq','Psilocybin, Zulassungsgesuch eingereicht',5,'sehr hoch','stocks/cmps',D('2026-10-16',10.75,'USD','Strong Buy',16,23.75,13,65,120.93,12,3,1,0,N,N,N,N,N)),
-  ('definium','Definium Therapeutics','MNMD · Nasdaq','LSD-Tablette gegen Depression',5,'sehr hoch','stocks/mnmd',D('2026-12-05',35.81,'USD','Strong Buy',19,72.83,55,91,103.38,14,5,0,0,N,N,N,N,N)),
+  ('definium','Definium Therapeutics','DFTX · Nasdaq','LSD-Tablette gegen Depression',5,'sehr hoch','stocks/mnmd',D('2026-12-05',35.81,'USD','Strong Buy',19,72.83,55,91,103.38,14,5,0,0,N,N,N,N,N)),
   ('ghresearch','GH Research','GHRS · Nasdaq','Inhalierbares DMT, vor entscheidenden Studien',5,'sehr hoch','stocks/ghrs',D('2026-08-31',27.28,'USD','Strong Buy',9,42.89,38,65,57.22,7,2,0,0,N,N,-48.1,-58.12,N)),
   ('axsome','Axsome Therapeutics','AXSM · Nasdaq','Zugelassene Medikamente gegen Depression',4,'hoch','stocks/axsm',D('2026-10-26',144.06,'USD','Strong Buy',22,280.33,245,380,94.59,18,3,1,0,49.09,59.2,14.12,223.8,39.0)),
   ('lifestance','LifeStance Health','LFST · Nasdaq','Ambulante Psychotherapie und Psychiatrie',5,'mittel','stocks/lfst',D('2026-10-15',12.56,'USD','Buy',11,14.4,12,18,14.65,7,2,2,0,19.96,14.48,97.1,19.82,34.94)),
@@ -65,6 +65,34 @@ R = {
   ('nabtesco','Nabtesco','6268 · Tokio','Präzisionsgetriebe für Industrieroboter',4,'mittel','quote/tyo/6268',D('2026-09-08',4792,'JPY','Hold',11,5399,3540,6800,12.67,3,0,5,1,12.69,5.33,N,N,N)),
  ],
 }
+# Schweizer Firmen je Thema (an der SIX kotiert), gleiche Felder wie oben
+CH = {
+ 'kuenstliche-intelligenz': [
+  ('hubersuhner','Huber+Suhner','HUBN · SIX','Glasfaser-Verbindungen für Rechenzentren',3,'mittel','quote/swx/HUBN',D('2026-12-03',170.80,'CHF','Buy',5,248.20,200,300,45.32,3,1,1,0,17.03,26.61,21.78,46.83,34.80)),
+  ('abb','ABB','ABBN · SIX','Stromverteilung und Elektrifizierung für Rechenzentren',2,'tief','quote/swx/ABBN',D('2026-10-20',70.96,'CHF','Hold',27,83.31,66.67,96.11,17.40,2,2,21,2,14.82,11.66,22.79,12.75,26.95)),
+  ('vat','VAT Group','VACN · SIX','Vakuumventile für die Chipfertigung',3,'hoch','quote/swx/VACN',D('2026-10-06',698.20,'CHF','Buy',18,713.11,390,860,2.14,7,3,7,1,23.57,41.27,48.18,60.03,65.99)),
+ ],
+ 'quantencomputing': [],
+ 'geopolitik': [
+  ('cicor','Cicor Technologies','CICN · SIX','Elektronik für Luftfahrt und Verteidigung',3,'mittel','quote/swx/CICN',D('2026-09-21',132.00,'CHF','Strong Buy',10,173.89,165,192,31.73,6,3,1,0,15.66,9.54,2.66,31.87,17.26)),
+  ('montana','Montana Aerospace','AERO · SIX','Flugzeugstrukturteile, zivil und militärisch',3,'mittel','quote/swx/AERO',D('2026-11-19',22.70,'CHF','Buy',6,33.94,24.68,53.04,49.52,4,1,1,0,9.56,9.47,515.70,39.95,21.67)),
+ ],
+ 'mentale-gesundheit': [
+  ('idorsia','Idorsia','IDIA · SIX','Schlafmittel Quviviq, schreibt Verluste',3,'sehr hoch','quote/swx/IDIA',D('2026-10-27',4.506,'CHF','Buy',3,5.33,4.5,6,18.35,2,0,1,0,-4.15,23.92,N,N,N)),
+  ('newron','Newron Pharmaceuticals','NWRN · SIX','Wirkstoff gegen Schizophrenie, noch in Studien',5,'sehr hoch','quote/swx/NWRN',D('2026-10-08',7.21,'CHF','Strong Buy',3,43.27,18.98,72.95,500.14,3,0,0,0,-49.79,297.16,N,N,N)),
+ ],
+ 'humanoide-roboter': [
+  ('sensirion','Sensirion','SENS · SIX','Sensoren für Durchfluss, Gas und Feuchte',2,'mittel','quote/swx/SENS',D('2026-09-21',83.20,'CHF','Buy',4,89.00,79,100,6.97,2,1,1,0,3.70,8.73,73.63,12.96,37.15)),
+  ('lem','LEM Holding','LEHN · SIX','Stromsensoren für Antriebe und Motorsteuerungen',2,'mittel','quote/swx/LEHN',D('2026-10-30',604.00,'CHF','Hold',5,594.80,475,719,-1.52,0,0,5,0,14.43,5.32,188.33,12.45,22.00)),
+ ],
+}
+# 52-Wochen-Band (Tief, Hoch) von der Übersichtsseite je Titel. None: kein aktueller Wert.
+W52 = {'nvidia':(124.50,243.37),'broadcom':(278,495),'tsmc':(275.08,487.47),'micron':(192.59,1255),'lumentum':(229.59,1143),'coherent':(142.46,440),'arista':(115.42,217.41),'gev':(574.80,1195.94),'vertiv':(147.82,379.94),'bloom':(75.70,351.28),
+ 'ionq':(20.28,73.65),'rigetti':(6.87,30.21),'dwave':(6.08,32.39),'qubt':(6.08,16.79),'ibm':(199.19,332.46),'alphabet':(262.73,408.61),'honeywell':(195.87,260.28),'keysight':(165.06,389.93),'formfactor':(41.84,160.27),'microsoft':(349.20,559.15),
+ 'rheinmetall':(900.20,1966),'bae':(1529,2360),'kongsberg':(228.5,427),'hensoldt':(63.18,101.90),'leonardo':(44.25,66.26),'saab':(445.10,748.80),'thales':(211.90,274.20),'lockheed':(445.43,692),'rtx':(168.65,226.88),'northrop':(470.06,774),
+ 'helus':(3.76,15.15),'compass':(4.88,15.87),'definium':(11.80,49.70),'ghresearch':(12.04,31.44),'axsome':(123,260.19),'lifestance':(4.77,13.56),'uhs':(140.08,246.33),'acadia':(11.43,35.83),'neuronetics':(0.80,3.44),'jnj':(193.45,288.11),
+ 'schaeffler':(5.37,11.98),'harmonic':(2420,9150),'timken':(73.62,146.37),'cognex':None,'mobis':(288000,822000),'unitree':(458.02,1100),'tesla':(297.38,498.83),'regal':(127.96,247.80),'teradyne':(182.16,487.91),'nabtesco':(3196,6113),
+ 'hubersuhner':(138,288),'abb':(53.78,89.14),'vat':(305.10,727.20),'cicor':(110.20,229),'montana':(19.78,35.30),'idorsia':(2.80,7.56),'newron':(9.83,31.85),'sensirion':(49.50,94.30),'lem':(254.50,590)}
 def clip(x, lo, hi): return max(lo, min(hi, x))
 def score(d, purity):
     g = 6 if d['revG2'] is None else clip(d['revG2'], 0, 60) / 60 * 25

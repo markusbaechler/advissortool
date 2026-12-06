@@ -341,6 +341,13 @@
      "themenbezug": 25,
      "total": 86
     },
+    "ch": false,
+    "w52": [
+     900.2,
+     1966
+    ],
+    "heat": 0,
+    "below": 63,
     "date": "2026-11-19",
     "price": 735.8,
     "cur": "EUR",
@@ -375,6 +382,13 @@
      "themenbezug": 25,
      "total": 83
     },
+    "ch": false,
+    "w52": [
+     228.5,
+     427
+    ],
+    "heat": 44,
+    "below": 26,
     "date": "2026-10-16",
     "price": 315.3,
     "cur": "NOK",
@@ -409,6 +423,13 @@
      "themenbezug": 25,
      "total": 67
     },
+    "ch": false,
+    "w52": [
+     44.25,
+     66.26
+    ],
+    "heat": 23,
+    "below": 25,
     "date": "2026-10-09",
     "price": 49.37,
     "cur": "EUR",
@@ -429,6 +450,88 @@
     "fpe": 20.49
    },
    {
+    "id": "montana",
+    "name": "Montana Aerospace",
+    "tick": "AERO · SIX",
+    "role": "Flugzeugstrukturteile, zivil und militärisch",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/AERO/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 25,
+     "analysten": 21,
+     "themenbezug": 15,
+     "total": 64
+    },
+    "ch": true,
+    "w52": [
+     19.78,
+     35.3
+    ],
+    "heat": 19,
+    "below": 36,
+    "date": "2026-11-19",
+    "price": 22.7,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 6,
+    "target": 33.94,
+    "low": 24.68,
+    "high": 53.04,
+    "upside": 49.52,
+    "sb": 4,
+    "buy": 1,
+    "hold": 1,
+    "sell": 0,
+    "revG": 9.56,
+    "revG2": 9.47,
+    "epsG": 515.7,
+    "epsG2": 39.95,
+    "fpe": 21.67
+   },
+   {
+    "id": "cicor",
+    "name": "Cicor Technologies",
+    "tick": "CICN · SIX",
+    "role": "Elektronik für Luftfahrt und Verteidigung",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/CICN/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 25,
+     "analysten": 19,
+     "themenbezug": 15,
+     "total": 62
+    },
+    "ch": true,
+    "w52": [
+     110.2,
+     229
+    ],
+    "heat": 18,
+    "below": 42,
+    "date": "2026-09-21",
+    "price": 132.0,
+    "cur": "CHF",
+    "rating": "Strong Buy",
+    "analysts": 10,
+    "target": 173.89,
+    "low": 165,
+    "high": 192,
+    "upside": 31.73,
+    "sb": 6,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "revG": 15.66,
+    "revG2": 9.54,
+    "epsG": 2.66,
+    "epsG2": 31.87,
+    "fpe": 17.26
+   },
+   {
     "id": "hensoldt",
     "name": "Hensoldt",
     "tick": "HAG · Xetra",
@@ -443,6 +546,13 @@
      "themenbezug": 25,
      "total": 57
     },
+    "ch": false,
+    "w52": [
+     63.18,
+     101.9
+    ],
+    "heat": 61,
+    "below": 15,
     "date": "2026-10-16",
     "price": 86.72,
     "cur": "EUR",
@@ -477,6 +587,13 @@
      "themenbezug": 25,
      "total": 53
     },
+    "ch": false,
+    "w52": [
+     1529,
+     2360
+    ],
+    "heat": 58,
+    "below": 15,
     "date": "2026-10-09",
     "price": 2012,
     "cur": "GBX",
@@ -511,6 +628,13 @@
      "themenbezug": 25,
      "total": 53
     },
+    "ch": false,
+    "w52": [
+     445.1,
+     748.8
+    ],
+    "heat": 68,
+    "below": 13,
     "date": "2026-10-27",
     "price": 651.9,
     "cur": "SEK",
@@ -545,6 +669,13 @@
      "themenbezug": 20,
      "total": 51
     },
+    "ch": false,
+    "w52": [
+     211.9,
+     274.2
+    ],
+    "heat": 44,
+    "below": 13,
     "date": "2026-11-27",
     "price": 239.2,
     "cur": "EUR",
@@ -579,6 +710,13 @@
      "themenbezug": 25,
      "total": 41
     },
+    "ch": false,
+    "w52": [
+     445.43,
+     692
+    ],
+    "heat": 77,
+    "below": 8,
     "date": "2026-10-26",
     "price": 635.2,
     "cur": "USD",
@@ -613,6 +751,13 @@
      "themenbezug": 25,
      "total": 38
     },
+    "ch": false,
+    "w52": [
+     470.06,
+     774
+    ],
+    "heat": 31,
+    "below": 27,
     "date": "2026-10-26",
     "price": 565.41,
     "cur": "USD",
@@ -647,6 +792,13 @@
      "themenbezug": 20,
      "total": 36
     },
+    "ch": false,
+    "w52": [
+     168.65,
+     226.88
+    ],
+    "heat": 38,
+    "below": 16,
     "date": "2026-10-22",
     "price": 191.01,
     "cur": "USD",
@@ -666,6 +818,12 @@
     "epsG2": 8.51,
     "fpe": 26.35
    }
+  ],
+  "chNote": "Die Schweiz hat keinen kotierten Rüstungskonzern. Ruag gehört dem Bund, Mowag gehört General Dynamics, die Zürcher Flugabwehr gehört Rheinmetall. Kotiert sind nur Zulieferer mit einem Teilgeschäft in der Verteidigung.",
+  "cool": [
+   "montana",
+   "cicor",
+   "northrop"
   ],
   "top3": [
    {
