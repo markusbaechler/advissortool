@@ -1,0 +1,78 @@
+{
+  "id": "humanoide-roboter",
+  "title": "Humanoide Roboter",
+  "asOf": "2026-12-06",
+  "hero": { "lines": ["Jeder Roboter hat über 40 Gelenke.", "Wer baut sie?"], "text": "Humanoide Roboter verlassen 2026 das Labor. Die Hersteller sind an der Börse bereits heiss gelaufen. Spannender ist die Frage, wer die Gelenke, Sensoren und Augen liefert." },
+  "problem": {
+    "stats": [["75'000", "humanoide Roboter weltweit 2026 (Prognose Goldman Sachs)"], ["6.5 Mio.", "pro Jahr bis 2035, ein Markt von 138 Mrd. USD (Prognose Goldman Sachs)"], ["97 %", "der Auslieferungen im 1. Halbjahr 2026 stammten von chinesischen Firmen"], ["40 bis 60 %", "der Materialkosten eines Roboters entfallen auf die Antriebe (McKinsey)"]],
+    "sources": ["goldman", "jpm"],
+    "view": "In alternden Gesellschaften fehlen Arbeitskräfte für körperliche Arbeit. Ein Roboter in Menschenform kann in Fabriken und Lagern arbeiten, die für Menschen gebaut sind. Die Prognosen sind Schätzungen von Banken und liegen weit auseinander. Sicher ist nur: Ohne Präzisionsteile gibt es keinen Roboter, egal welche Marke darauf steht."
+  },
+  "timeline": {
+    "items": [["2025", "Unitree liefert rund 5500 humanoide Roboter aus, der Umsatz steigt um 335 %."], ["Juni 2026", "Morgan Stanley erhöht die Prognose für China 2026 von 28'000 auf 50'000 Stück. Auslöser ist unter anderem ein Auftrag des Stromnetzbetreibers State Grid über 1 Mrd. USD."], ["August 2026", "Unitree geht in Shanghai an die Börse. Die Aktie steigt am ersten Tag um 460 %, der Börsenwert erreicht rund 50 Mrd. USD."], ["September 2026", "Laut Reuters beginnen die chinesischen Behörden, Börsengänge von Roboterfirmen zu bremsen."], ["12. November 2026", "J.P. Morgan nennt vier Engpässe: Hände, Antriebe, das KI-Gehirn und Produktionskapazität."], ["28. November 2026", "Goldman Sachs stuft Unitree mit «Verkaufen» ein, Kursziel 48 % unter dem damaligen Kurs."]],
+    "sources": ["unitree", "ms", "goldman", "jpm"]
+  },
+  "lanes": [
+    { "name": "Gelenke und Antriebe", "desc": "Getriebe, Spindeln, Lager, Motoren. Der grösste Kostenblock und laut J.P. Morgan ein Engpass.", "ideas": ["schaeffler", "harmonic", "timken"], "others": [["Leaderdrive (China)", "30 bis 40 % des chinesischen Markts für Wellgetriebe laut J.P. Morgan"], ["Rollvis, maxon (Schweiz)", "Spindeln und Motoren, beide nicht börsenkotiert"]] },
+    { "name": "Augen und Sensoren", "desc": "Kameras und Kraftsensoren, damit der Roboter sieht und fühlt.", "ideas": ["cognex"], "others": [["Orbbec (China)", "3D-Kameras, von J.P. Morgan genannt"]] },
+    { "name": "Die Roboterbauer", "desc": "Die bekannten Namen. Hier ist die Erwartung am höchsten.", "ideas": ["unitree", "mobis"], "others": [["AgiBot (China)", "im 1. Halbjahr 2026 mit rund 8400 Stück vor Unitree"], ["Tesla", "Optimus, Stückzahlen offiziell nicht bestätigt"]] }
+  ],
+  "hype": {
+    "lead": "Die Roboterbauer sind heiss gelaufen, die Zulieferer weniger.",
+    "parts": [["Roboterbauer", 92, "Unitree wurde nach dem ersten Handelstag mit rund dem 200-Fachen des Umsatzes bewertet. Goldman Sachs rät zum Verkauf, die Behörden bremsen neue Börsengänge. Das sind klassische Zeichen einer Übertreibung."], ["Zulieferer", 55, "Etablierte Industriefirmen wie Schaeffler oder Timken verdienen ihr Geld heute mit Autos und Maschinen. Roboter sind ein Zusatzgeschäft, das an der Börse nur teilweise eingepreist sein dürfte. Die Bewertungen habe ich noch nicht geprüft."]],
+    "note": "Die Zeiger sind eine Einschätzung aus Nachrichtenlage und Börsengängen, keine Messung."
+  },
+  "ways": {
+    "items": [["Die Schaufel-Verkäufer", "Zulieferer: verdienen an jedem Roboter, egal von welcher Marke.", "Schaeffler, Timken, Harmonic Drive"], ["Die Augen", "Bildverarbeitung, auch ohne Roboter ein etabliertes Geschäft.", "Cognex"], ["Die Marke", "Direkt auf einen Hersteller setzen. Höchste Erwartung, höchstes Risiko.", "Unitree, Hyundai Mobis"]],
+    "note": "Viele Zahlen stammen aus Bankstudien, die ich nur aus zweiter Hand kenne. Chinesische Aktien sind für Privatanleger oft nicht direkt handelbar."
+  },
+  "news": [
+    { "title": "Goldman Sachs rät bei Unitree zum Verkauf.", "kind": "fakt", "text": "Kursziel 347.1 Yuan, rund 48 % unter dem Kurs von Ende November. Die Bank zweifelt, dass Unitree Marktanteil und Marge halten kann.", "source": "goldman" },
+    { "title": "AgiBot hat Unitree überholt.", "kind": "fakt", "text": "Im 1. Halbjahr 2026 lieferte AgiBot rund 8400 humanoide Roboter aus, Unitree rund 5900.", "source": "goldman" }
+  ],
+  "ideas": {
+    "schaeffler": { "name": "Schaeffler", "tick": "Xetra · Kürzel nicht geprüft", "cat": "kern", "one": "Deutscher Zulieferer für Lager und Antriebe. Baut komplette Drehantriebe für Robotergelenke.",
+      "pro": "Schaeffler sagt, das eigene Sortiment decke rund die Hälfte eines Roboterantriebs ab. Die Firma ist bevorzugter Lieferant eines Roboterherstellers und will bis 2030 selbst 100 humanoide Roboter in den eigenen Werken einsetzen.",
+      "con": "Das Hauptgeschäft ist die Autoindustrie, und die steckt in der Krise. Roboter sind heute ein sehr kleiner Teil des Umsatzes. Chinesische Anbieter sind deutlich billiger.",
+      "facts": [["Drehantriebe für Gelenke", "60 bis 250 Newtonmeter", "guide"], ["Eigene Werke: humanoide Roboter bis 2030", "100 Systeme", "guide"]],
+      "exit": "Bis Ende 2028 kein nennenswerter Roboterumsatz im Geschäftsbericht ausgewiesen.", "next": "Jahreszahlen 2026, Frühjahr 2027",
+      "unknown": "Umsatz, Gewinn, Verschuldung und Bewertung. Anteil des Robotergeschäfts. Handelbarkeit bei Saxo." },
+    "harmonic": { "name": "Harmonic Drive Systems", "tick": "Tokio · Kürzel nicht geprüft", "cat": "wette", "one": "Japanischer Erfinder des Wellgetriebes. Der Markenname wurde zum Gattungsbegriff.",
+      "pro": "Wellgetriebe sitzen in fast jedem Drehgelenk. Die japanische Qualität gilt als Massstab, die Firma wird als Lieferant für Teslas Optimus genannt.",
+      "con": "Chinesische Hersteller wie Leaderdrive und Green Harmonic verkaufen laut Berichten für 40 bis 60 % des japanischen Preises und bauen die Kapazität stark aus. Der Preisdruck ist das Kernrisiko.",
+      "facts": [["Preis chinesischer Wellgetriebe im Vergleich", "40 bis 60 % des japanischen Preises", "guide"], ["Leaderdrive: verkaufte Getriebe 2025", "425'158 Stück (+72 %)", "guide"]],
+      "exit": "Ein grosser westlicher Roboterhersteller wechselt nachweislich zu chinesischen Getrieben.", "next": "Noch nicht recherchiert",
+      "unknown": "Alle Finanzzahlen. Ob die Lieferung an Tesla bestätigt ist (Tesla äussert sich nicht)." },
+    "timken": { "name": "Timken", "tick": "TKR · NYSE", "cat": "kern", "one": "US-Hersteller von Lagern und Antriebstechnik. Von J.P. Morgan als bevorzugter Zulieferer für Antriebe genannt.",
+      "pro": "Etablierter, profitabler Industriekonzern. Wenn die USA wie erwartet 300'000 bis 400'000 Roboter pro Jahr bauen und chinesische Teile meiden wollen, braucht es westliche Lieferanten.",
+      "con": "Roboter sind ein kleiner Teil des Geschäfts. Der Kurs hängt stärker an der allgemeinen Industriekonjunktur als am Roboterthema.",
+      "facts": [["Von J.P. Morgan als bevorzugter Antriebs-Zulieferer genannt", "12. November 2026", "jpm"], ["Erwartete US-Produktion humanoider Roboter bis 2030", "300'000 bis 400'000 pro Jahr", "jpm"]],
+      "exit": "Die Firma nennt Robotik zwei Jahre lang nicht als Wachstumsfeld.", "next": "Jahreszahlen 2026, Anfang 2027",
+      "unknown": "Umsatz, Gewinn und Bewertung. Wie gross das Robotergeschäft heute ist." },
+    "cognex": { "name": "Cognex", "tick": "CGNX · Nasdaq", "cat": "kern", "one": "US-Spezialist für industrielle Bildverarbeitung: Kameras und Software, mit denen Maschinen sehen.",
+      "pro": "Jeder Roboter braucht Augen. Cognex verdient schon heute mit Fabrikautomation und Logistik und wird von J.P. Morgan als Zulieferer für das Sehen genannt.",
+      "con": "J.P. Morgan sieht das Sehen nicht als Engpass, sondern als Bauteil unter vielen. Roboterhersteller entwickeln ihre Bildverarbeitung oft selbst.",
+      "facts": [["Von J.P. Morgan als Zulieferer für Bildverarbeitung genannt", "12. November 2026", "jpm"]],
+      "exit": "Die grossen Roboterhersteller setzen durchwegs auf eigene Kamerasysteme.", "next": "Jahreszahlen 2026, Anfang 2027",
+      "unknown": "Umsatz, Gewinn und Bewertung. Konkrete Aufträge von Roboterherstellern." },
+    "unitree": { "name": "Unitree Robotics", "tick": "688836 · Shanghai STAR", "cat": "wette", "one": "Chinesischer Roboterbauer, seit August 2026 an der Börse. Der erste echte Börsenpreis für die Branche.",
+      "pro": "Liefert tatsächlich in Stückzahlen und verdient Geld: 2025 rund 5500 humanoide Roboter, Umsatz plus 335 %, Bruttomarge 60 %.",
+      "con": "Extrem teuer bewertet. Goldman Sachs rät zum Verkauf und erwartet, dass der Weltmarktanteil von 36 % auf 6 % fällt. Der Gewinn sank zuletzt trotz steigendem Umsatz. Nur rund 10 % der Aktien sind handelbar.",
+      "facts": [["Umsatz 2025", "1.70 Mrd. Yuan (+335 %)", "unitree"], ["Börsenwert nach dem ersten Handelstag", "rund 50.9 Mrd. USD", "unitree"], ["Goldman Sachs: Einstufung und Kursziel", "Verkaufen, 347.1 Yuan", "goldman"], ["3. Quartal 2026: Umsatz und Gewinn", "+70 % und −17.4 %", "goldman"]],
+      "exit": "Gilt bereits: Solange die Bewertung ein Vielfaches der Konkurrenz beträgt, eher beobachten als kaufen.", "next": "Jahreszahlen 2026",
+      "unknown": "Aktueller Kurs. Ob die Aktie für Schweizer Privatanleger überhaupt handelbar ist (chinesische A-Aktie)." },
+    "mobis": { "name": "Hyundai Mobis", "tick": "Korea · Kürzel nicht geprüft", "cat": "kern", "one": "Koreanischer Autozulieferer. Liefert die elektrischen Antriebe für den Roboter Atlas von Boston Dynamics.",
+      "pro": "Vertraglich als Lieferant für die Serienfertigung von Atlas gesetzt. Boston Dynamics gehört zum Hyundai-Konzern, der die Roboter in den eigenen Autowerken einsetzen kann.",
+      "con": "Im Kern ein Autozulieferer. Wie viele Atlas-Roboter wirklich gebaut werden, ist offen.",
+      "facts": [["Liefervertrag für Antriebe des Atlas in Serie", "unterzeichnet", "guide"]],
+      "exit": "Die Serienfertigung von Atlas wird verschoben oder gestrichen.", "next": "Start der Serienfertigung von Atlas",
+      "unknown": "Alle Finanzzahlen, Stückzahlen und Zeitplan. Handelbarkeit bei Saxo." }
+  },
+  "sources": {
+    "goldman": ["ForkLog nach South China Morning Post, 28. November 2026", "https://forklog.com/en/goldman-sachs-sees-48-overvaluation-risk-in-unitree-shares/"],
+    "unitree": ["Tech Times, 21. August 2026", "https://www.techtimes.com/articles/325193/20260821/unitree-ipo-closes-460-valued-50-billion-first-real-price-humanoid-robotics.htm"],
+    "ms": ["TechFastForward zu Morgan Stanley, 24. Juni 2026 (aus zweiter Hand)", "https://techfastforward.com/articles/morgan-stanley-raises-china-humanoid-50k-units-2026"],
+    "jpm": ["Zusammenfassung der J.P.-Morgan-Studie vom 12. November 2026 (aus zweiter Hand)", "https://tramie68.substack.com/p/jp-morgan-identifies-four-bottlenecks"],
+    "guide": ["Humanoid.guide, Übersicht der Antriebs-Zulieferer 2026", "https://humanoid.guide/humanoid-actuator-supplier-landscape/"]
+  }
+}

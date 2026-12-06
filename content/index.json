@@ -6,6 +6,26 @@
       "teaser": "Über eine Milliarde Betroffene, kaum Fachleute."
     },
     {
+      "id": "humanoide-roboter",
+      "title": "Humanoide Roboter",
+      "teaser": "Die Hersteller sind heiss gelaufen. Wer liefert die Gelenke?"
+    },
+    {
+      "id": null,
+      "title": "Quantencomputing",
+      "teaser": "In Recherche."
+    },
+    {
+      "id": null,
+      "title": "Künstliche Intelligenz",
+      "teaser": "In Recherche."
+    },
+    {
+      "id": null,
+      "title": "Krieg und geopolitische Unsicherheit",
+      "teaser": "In Recherche."
+    },
+    {
       "id": null,
       "title": "Klimaanpassung",
       "teaser": "Kühlung, Hochwasserschutz, robuste Infrastruktur."
