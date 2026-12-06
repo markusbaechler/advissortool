@@ -1,0 +1,44 @@
+{
+  "themes": [
+    {
+      "id": "mentale-gesundheit",
+      "title": "Mentale Gesundheit",
+      "teaser": "Über eine Milliarde Betroffene, kaum Fachleute."
+    },
+    {
+      "id": null,
+      "title": "Klimaanpassung",
+      "teaser": "Kühlung, Hochwasserschutz, robuste Infrastruktur."
+    },
+    {
+      "id": null,
+      "title": "Alternde Gesellschaft",
+      "teaser": "Pflege, Demenz, Automatisierung."
+    },
+    {
+      "id": null,
+      "title": "Wasser",
+      "teaser": "Knappheit und veraltete Leitungen."
+    },
+    {
+      "id": null,
+      "title": "Antibiotikaresistenz",
+      "teaser": "Grosse Gefahr, kaputtes Geschäftsmodell."
+    },
+    {
+      "id": null,
+      "title": "Ernährungssicherheit",
+      "teaser": "Mehr Menschen, weniger Ackerland."
+    },
+    {
+      "id": null,
+      "title": "Kritische Rohstoffe",
+      "teaser": "Recycling von Kupfer und Batterien."
+    },
+    {
+      "id": null,
+      "title": "Stromnetze und Speicher",
+      "teaser": "Ohne Netz keine Elektrifizierung."
+    }
+  ]
+}
