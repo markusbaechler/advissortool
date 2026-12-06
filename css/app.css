@@ -105,4 +105,4 @@ table.sb { min-width:820px; } table.sb input { width:96px; padding:5px 8px; } ta
 td select { width:auto; min-width:130px; }
 .brief { max-width:720px; }
 @media print { header, .noprint, .chap { display:none !important; } body { background:#fff; color:#000; } .card { border-color:#bbb; background:#fff; } .sub, .lead, .asof { color:#333; } main { padding:0; } }
-td:last-child .sub { white-space:nowrap; } details.fach td:last-child .sub, td[colspan] .sub { white-space:normal; }
+.nw { white-space:nowrap; }
