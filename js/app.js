@@ -19,8 +19,8 @@
   const dossiers = {};
   const total = () => BUCKETS.reduce((a, [k]) => a + (+state.amounts[k] || 0), 0);
   const basis = () => total() || +state.plan || 0;   // Grundlage für die Grenzen: echtes Vermögen, sonst Planvermögen
-  const limitPct = (idea) => (idea.cat === 'kern' ? state.limits.kern : state.limits.wette);
-  const catPill = (idea) => (idea.cat === 'kern' ? `<span class="pill kern">Kernposition, max. ${state.limits.kern} %</span>` : `<span class="pill wette">Wette, max. ${state.limits.wette} %</span>`);
+  const limitPct = (idea) => (idea.cat === 'fundament' ? 0 : idea.cat === 'kern' ? state.limits.kern : state.limits.wette);
+  const catPill = (idea) => (idea.cat === 'fundament' ? '<span class="pill">Teil des Fundaments</span>' : idea.cat === 'kern' ? `<span class="pill kern">Kernposition, max. ${state.limits.kern} %</span>` : `<span class="pill wette">Wette, max. ${state.limits.wette} %</span>`);
   const key = (t, i) => t + '/' + i;
   const pick = (t, i) => (state.picks[key(t, i)] || {}).status;
   const mark = (t, i) => ({ wette: '<span class="mk" style="color:var(--ok)">Meine Wette</span>', watch: '<span class="mk" style="color:var(--warn)">Beobachte ich</span>', nein: '<span class="mk" style="color:var(--mute)">Passt nicht</span>' }[pick(t, i)] || '');
@@ -69,7 +69,7 @@
       <h3>Fakten</h3><table>${idea.facts.map(([f, v, s]) => `<tr><td>${esc(f)}<div class="sub">${src(d, s)}</div></td><td><b>${esc(v)}</b></td></tr>`).join('')}</table>
       <h3 style="margin-top:16px">Wann liege ich falsch?</h3><p>${esc(idea.exit)} <span class="sub">(Vorschlag)</span></p>
       <h3>Was noch nicht geprüft ist</h3><p class="sub">${esc(idea.unknown)}</p>
-      <p class="sub">Dein Rahmen: höchstens <b>${chf((basis() * pct) / 100)}</b> (${pct} % von ${chf(basis())}${total() ? '' : ', Planvermögen'}). Stand ${date(d.asOf)}.</p></div>
+      <p class="sub">${pct ? `Dein Rahmen: höchstens <b>${chf((basis() * pct) / 100)}</b> (${pct} % von ${chf(basis())}${total() ? '' : ', Planvermögen'}).` : `Wird über die Aufteilung im Fundament gesteuert (Ziel ${state.targets.gold} %).`} Stand ${date(d.asOf)}.</p></div>
       <div class="act">${[['wette', 'Meine Wette', ' pri'], ['watch', 'Beobachten', ''], ['nein', 'Passt nicht', '']].map(([s, l, c]) => `<button class="btn${c}${p === s ? ' sel' : ''}" data-pick="${s}" data-key="${esc(k)}">${l}</button>`).join('')}<button class="btn" data-close style="margin-left:auto">Schliessen</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0;
   }
