@@ -2,77 +2,321 @@
   "id": "quantencomputing",
   "title": "Quantencomputing",
   "asOf": "2026-12-06",
-  "hero": { "lines": ["1 Milliarde Umsatz.", "Bewertet wie eine Weltmacht."], "text": "Quantencomputer könnten Probleme lösen, an denen heutige Rechner scheitern. Die reinen Quantenfirmen kosten an der Börse aber das 150- bis 230-Fache ihres Umsatzes. Wer verdient, auch wenn der Durchbruch länger dauert?" },
+  "hero": {
+    "lines": [
+      "1 Milliarde Umsatz.",
+      "Bewertet wie eine Weltmacht."
+    ],
+    "text": "Quantencomputer könnten Probleme lösen, an denen heutige Rechner scheitern. Die reinen Quantenfirmen kosten an der Börse aber das 150- bis 230-Fache ihres Umsatzes. Wer verdient, auch wenn der Durchbruch länger dauert?"
+  },
   "problem": {
-    "stats": [["> 1 Mrd. USD", "Umsatz der ganzen Branche weltweit im Jahr 2025"], ["12.6 Mrd. USD", "flossen 2025 in Quanten-Start-ups, das 6.3-Fache des Vorjahrs"], ["bis 2.7 Bio. USD", "möglicher wirtschaftlicher Nutzen bis 2035 (Schätzung McKinsey)"], ["> 300", "Organisationen arbeiten bereits mit Quantencomputern"]],
-    "sources": ["mck"],
+    "stats": [
+      [
+        "> 1 Mrd. USD",
+        "Umsatz der ganzen Branche weltweit im Jahr 2025"
+      ],
+      [
+        "12.6 Mrd. USD",
+        "flossen 2025 in Quanten-Start-ups, das 6.3-Fache des Vorjahrs"
+      ],
+      [
+        "bis 2.7 Bio. USD",
+        "möglicher wirtschaftlicher Nutzen bis 2035 (Schätzung McKinsey)"
+      ],
+      [
+        "> 300",
+        "Organisationen arbeiten bereits mit Quantencomputern"
+      ]
+    ],
+    "sources": [
+      "mck"
+    ],
     "view": "Medikamente, Batterien, Materialien, Logistik: Viele Probleme lassen sich mit heutigen Computern nur näherungsweise rechnen. Der Haken ist die Fehlerkorrektur. Erst ein fehlertoleranter Quantencomputer bringt den grossen Nutzen, und den erwarten die Hersteller gegen Ende des Jahrzehnts. McKinsey schreibt selbst, die Zeitpläne seien unsicher."
   },
   "timeline": {
-    "items": [["2025", "Die Investitionen in Quanten-Start-ups versechsfachen sich auf 12.6 Mrd. USD. Die Aktien von Rigetti und D-Wave steigen innert eines Jahres um über 200 %."], ["Mai 2026", "IBM, die Cleveland Clinic und RIKEN simulieren einen Eiweisskomplex aus 12'635 Atomen."], ["1. Quartal 2026", "D-Wave meldet Auftragseingänge von über 33 Mio. USD, ein Rekord."], ["August 2026", "Laut 451 Research planen 53 % der befragten IT-Verantwortlichen Investitionen in Quantentechnik, ein Jahr zuvor waren es 46 %."], ["2027 bis 2030", "Zielkorridor der grossen Hersteller für den ersten fehlertoleranten Quantencomputer."], ["2029", "Frist von Google für die Umstellung auf quantensichere Verschlüsselung."]],
-    "sources": ["mck", "sp", "lambda"]
+    "items": [
+      [
+        "Juni 2025",
+        "Oxford Instruments verkauft sein Quantengeschäft für 60 Mio. Pfund an Quantum Design. Der Bereich setzte rund 59 Mio. Pfund um und verdiente 1 Mio. Pfund."
+      ],
+      [
+        "2025",
+        "Die Investitionen in Quanten-Start-ups versechsfachen sich auf 12.6 Mrd. USD. Die Aktien von Rigetti und D-Wave steigen innert eines Jahres um über 200 %."
+      ],
+      [
+        "Mai 2026",
+        "IBM, die Cleveland Clinic und RIKEN simulieren einen Eiweisskomplex aus 12'635 Atomen."
+      ],
+      [
+        "1. Quartal 2026",
+        "D-Wave meldet Auftragseingänge von über 33 Mio. USD, ein Rekord."
+      ],
+      [
+        "August 2026",
+        "Laut 451 Research planen 53 % der befragten IT-Verantwortlichen Investitionen in Quantentechnik, ein Jahr zuvor waren es 46 %."
+      ],
+      [
+        "2027 bis 2030",
+        "Zielkorridor der grossen Hersteller für den ersten fehlertoleranten Quantencomputer."
+      ],
+      [
+        "2029",
+        "Frist von Google für die Umstellung auf quantensichere Verschlüsselung."
+      ]
+    ],
+    "sources": [
+      "mck",
+      "sp",
+      "lambda",
+      "oxinst"
+    ]
   },
   "lanes": [
-    { "name": "Die Quantenbauer", "desc": "Reine Quantenfirmen. Wenig Umsatz, hohe Verluste, extreme Kursausschläge.", "ideas": ["ionq", "dwave"], "others": [["Rigetti", "Börsenwert rund 2.5 Mrd. USD bei 11 Mio. USD Umsatz"], ["Quantinuum, PsiQuantum", "nicht kotiert, vor dem Börsengang mit 5 bis 6 Mrd. USD bewertet"]] },
-    { "name": "Die Ausrüster", "desc": "Kühlung, Messtechnik, Steuerelektronik. Jeder Quantencomputer braucht sie, egal welche Bauart gewinnt.", "ideas": ["oxford", "keysight", "formfactor"], "others": [["Bluefors (Finnland)", "Marktführer für Kühlsysteme, über 1500 ausgeliefert, nicht kotiert"]] },
-    { "name": "Die Grossen", "desc": "Konzerne mit eigenem Quantenprogramm. Das Thema ist ein kleiner Teil des Ganzen.", "ideas": ["ibm"], "others": [["Alphabet, Microsoft, Amazon", "eigene Chips oder Zugang über die Cloud"], ["Nvidia", "Simulationssoftware, keine Quanten-Hardware"]] }
+    {
+      "name": "Die Quantenbauer",
+      "desc": "Reine Quantenfirmen. Wenig Umsatz, hohe Verluste, extreme Kursausschläge.",
+      "ideas": [
+        "ionq",
+        "dwave"
+      ],
+      "others": [
+        [
+          "Rigetti",
+          "Börsenwert rund 2.5 Mrd. USD bei 11 Mio. USD Umsatz"
+        ],
+        [
+          "Quantinuum, PsiQuantum",
+          "nicht kotiert, vor dem Börsengang mit 5 bis 6 Mrd. USD bewertet"
+        ]
+      ]
+    },
+    {
+      "name": "Die Ausrüster",
+      "desc": "Messtechnik, Prüftechnik, Steuerelektronik. Jeder Quantencomputer braucht sie, egal welche Bauart gewinnt.",
+      "ideas": [
+        "keysight",
+        "formfactor"
+      ],
+      "others": [
+        [
+          "Bluefors (Finnland)",
+          "Marktführer für Kühlsysteme, über 1500 ausgeliefert, nicht kotiert"
+        ],
+        [
+          "Oxford Instruments",
+          "hat sein Quantengeschäft im Juni 2025 für 60 Mio. Pfund verkauft, scheidet damit aus"
+        ]
+      ]
+    },
+    {
+      "name": "Die Grossen",
+      "desc": "Konzerne mit eigenem Quantenprogramm. Das Thema ist ein kleiner Teil des Ganzen.",
+      "ideas": [
+        "ibm"
+      ],
+      "others": [
+        [
+          "Alphabet, Microsoft, Amazon",
+          "eigene Chips oder Zugang über die Cloud"
+        ],
+        [
+          "Nvidia",
+          "Simulationssoftware, keine Quanten-Hardware"
+        ]
+      ]
+    }
   ],
   "hype": {
     "lead": "Bei den reinen Quantenfirmen ist die Erwartung weit vor der Realität.",
-    "parts": [["Quantenbauer", 95, "IonQ, Rigetti und D-Wave waren im Mai 2026 mit dem 150- bis 230-Fachen des Jahresumsatzes bewertet. Jede dieser Aktien ist in den letzten zwei Jahren mindestens einmal um über 60 % gefallen. Sie verhalten sich eher wie Biotech-Wetten als wie Technologiefirmen."], ["Ausrüster", 40, "Hersteller von Kühl- und Messtechnik verdienen ihr Geld mit Forschung und Halbleitern. Quanten ist ein wachsender Zusatz. Nach meiner Einschätzung ist das der weniger beachtete Teil, die Bewertungen habe ich noch nicht geprüft."]],
+    "parts": [
+      [
+        "Quantenbauer",
+        95,
+        "IonQ, Rigetti und D-Wave waren im Mai 2026 mit dem 150- bis 230-Fachen des Jahresumsatzes bewertet. Jede dieser Aktien ist in den letzten zwei Jahren mindestens einmal um über 60 % gefallen. Sie verhalten sich eher wie Biotech-Wetten als wie Technologiefirmen."
+      ],
+      [
+        "Ausrüster",
+        40,
+        "Hersteller von Mess- und Prüftechnik verdienen ihr Geld mit Halbleitern und Telekom. Quanten ist ein wachsender Zusatz. Die spezialisierten Kühltechnik-Anbieter sind nicht an der Börse: Oxford Instruments hat sein Quantengeschäft 2025 verkauft. Es gibt also kaum reine, kotierte Ausrüster."
+      ]
+    ],
     "note": "Die Zeiger sind eine Einschätzung aus Bewertungen und Nachrichtenlage, keine Messung."
   },
   "ways": {
-    "items": [["Die Schaufel-Verkäufer", "Ausrüster: verdienen an jedem Labor und jeder Bauart.", "Oxford Instruments, Keysight, FormFactor"], ["Der Etablierte", "Grosser Konzern mit klarem Fahrplan. Quanten ist nur ein Teil.", "IBM"], ["Die Wette auf den Durchbruch", "Reine Quantenfirma. Totalverlust möglich.", "IonQ, D-Wave"]],
+    "items": [
+      [
+        "Die Schaufel-Verkäufer",
+        "Ausrüster: verdienen an jedem Labor und jeder Bauart.",
+        "Keysight, FormFactor"
+      ],
+      [
+        "Der Etablierte",
+        "Grosser Konzern mit klarem Fahrplan. Quanten ist nur ein Teil.",
+        "IBM"
+      ],
+      [
+        "Die Wette auf den Durchbruch",
+        "Reine Quantenfirma. Totalverlust möglich.",
+        "IonQ, D-Wave"
+      ]
+    ],
     "note": "Die Kennzahlen der Quantenbauer stammen vom Mai 2026 und haben sich seither vermutlich stark bewegt."
   },
   "news": [
-    { "title": "Reine Quantenaktien kosten das 150- bis 230-Fache ihres Umsatzes.", "kind": "fakt", "text": "IonQ war im Mai 2026 rund 9 Mrd. USD wert, bei 40 Mio. USD Jahresumsatz.", "source": "lambda" },
-    { "title": "Die Branche setzt erst 1 Mrd. USD um.", "kind": "fakt", "text": "McKinsey erwartet bis 2028 höchstens 4.4 Mrd. USD Umsatz.", "source": "mck" }
+    {
+      "title": "Reine Quantenaktien kosten das 150- bis 230-Fache ihres Umsatzes.",
+      "kind": "fakt",
+      "text": "IonQ war im Mai 2026 rund 9 Mrd. USD wert, bei 40 Mio. USD Jahresumsatz.",
+      "source": "lambda"
+    },
+    {
+      "title": "Die Branche setzt erst 1 Mrd. USD um.",
+      "kind": "fakt",
+      "text": "McKinsey erwartet bis 2028 höchstens 4.4 Mrd. USD Umsatz.",
+      "source": "mck"
+    }
   ],
   "ideas": {
-    "ionq": { "name": "IonQ", "tick": "IONQ · NYSE", "cat": "wette", "one": "Grösste reine Quantenfirma an der Börse. Baut Rechner mit gefangenen Ionen.",
+    "ionq": {
+      "name": "IonQ",
+      "tick": "IONQ · NYSE",
+      "cat": "wette",
+      "one": "Grösste reine Quantenfirma an der Börse. Baut Rechner mit gefangenen Ionen.",
       "pro": "Marktführer unter den reinen Quantenfirmen mit dem höchsten Umsatz. Arbeitet an über 256 Qubits und an ersten fehlerkorrigierten Recheneinheiten.",
       "con": "Rund 9 Mrd. USD Börsenwert bei 40 Mio. USD Umsatz. Die Firma verbrennt Geld. Der Kurs bildet eine Zukunft ab, die frühestens gegen 2030 eintritt.",
-      "facts": [["Börsenwert im Mai 2026", "rund 9 Mrd. USD", "lambda"], ["Umsatz 2025", "40 Mio. USD", "lambda"], ["Ziel", "über 256 Qubits", "sp"]],
-      "exit": "Der Fahrplan zur Fehlerkorrektur wird um mehr als ein Jahr verschoben.", "next": "Jahreszahlen 2026, Anfang 2027",
-      "unknown": "Aktueller Kurs, Kassenbestand und Verlust. Die Zahlen sind vom Mai 2026." },
-    "dwave": { "name": "D-Wave Quantum", "tick": "QBTS · NYSE", "cat": "wette", "one": "Baut Quantenrechner für Optimierungsaufgaben, eine eigene Bauart, die heute schon eingesetzt wird.",
+      "facts": [
+        [
+          "Börsenwert im Mai 2026",
+          "rund 9 Mrd. USD",
+          "lambda"
+        ],
+        [
+          "Umsatz 2025",
+          "40 Mio. USD",
+          "lambda"
+        ],
+        [
+          "Ziel",
+          "über 256 Qubits",
+          "sp"
+        ]
+      ],
+      "exit": "Der Fahrplan zur Fehlerkorrektur wird um mehr als ein Jahr verschoben.",
+      "next": "Jahreszahlen 2026, Anfang 2027",
+      "unknown": "Aktueller Kurs, Kassenbestand und Verlust. Die Zahlen sind vom Mai 2026."
+    },
+    "dwave": {
+      "name": "D-Wave Quantum",
+      "tick": "QBTS · NYSE",
+      "cat": "wette",
+      "one": "Baut Quantenrechner für Optimierungsaufgaben, eine eigene Bauart, die heute schon eingesetzt wird.",
       "pro": "Die Aufträge ziehen an: über 33 Mio. USD im 1. Quartal 2026, ein Rekord. Die Technik löst bereits praktische Planungsprobleme.",
       "con": "Die Bauart eignet sich nur für bestimmte Aufgaben und ist kein universeller Quantencomputer. 9 Mio. USD Umsatz 2025 bei 1.4 Mrd. USD Börsenwert. Der Kurs stieg in einem Jahr um 310 %.",
-      "facts": [["Auftragseingang 1. Quartal 2026", "über 33 Mio. USD", "sp"], ["Umsatz 2025", "9 Mio. USD", "lambda"], ["Börsenwert im Mai 2026", "rund 1.4 Mrd. USD", "lambda"]],
-      "exit": "Die Aufträge werden nicht zu Umsatz: zwei Quartale in Folge ohne deutliches Umsatzwachstum.", "next": "Jahreszahlen 2026, Anfang 2027",
-      "unknown": "Aktueller Kurs und Kassenbestand. Wie viel vom Auftragseingang 2026 als Umsatz verbucht wurde." },
-    "oxford": { "name": "Oxford Instruments", "tick": "London · Kürzel nicht geprüft", "cat": "kern", "one": "Britischer Hersteller von Mess- und Kühltechnik. Einer von drei führenden Anbietern der Kühlsysteme für Quantenchips.",
-      "pro": "Supraleitende Quantenchips arbeiten nahe am absoluten Nullpunkt. Die Kühlsysteme gelten als wichtigster Engpass der Lieferkette, und nur drei Anbieter dominieren den Markt.",
-      "con": "Marktführer ist die nicht kotierte Bluefors. Quanten ist nur ein Teil des Geschäfts von Oxford Instruments. Setzen sich Bauarten ohne Tiefkühlung durch, schrumpft der Markt.",
-      "facts": [["Dominante Anbieter von Kühlsystemen", "Bluefors, Oxford Instruments, Janis", "wotr"], ["Lieferzeit beim Marktführer", "6 bis 9 Monate", "wotr"]],
-      "exit": "Die Firma verkauft oder schliesst das Quantengeschäft.", "next": "Noch nicht recherchiert",
-      "unknown": "Alle Finanzzahlen. Anteil des Quantengeschäfts am Umsatz. Ob das Quantengeschäft noch im Konzern ist." },
-    "keysight": { "name": "Keysight Technologies", "tick": "KEYS · NYSE", "cat": "kern", "one": "US-Marktführer für elektronische Messtechnik. Liefert die Steuerelektronik, mit der Qubits angesteuert werden.",
+      "facts": [
+        [
+          "Auftragseingang 1. Quartal 2026",
+          "über 33 Mio. USD",
+          "sp"
+        ],
+        [
+          "Umsatz 2025",
+          "9 Mio. USD",
+          "lambda"
+        ],
+        [
+          "Börsenwert im Mai 2026",
+          "rund 1.4 Mrd. USD",
+          "lambda"
+        ]
+      ],
+      "exit": "Die Aufträge werden nicht zu Umsatz: zwei Quartale in Folge ohne deutliches Umsatzwachstum.",
+      "next": "Jahreszahlen 2026, Anfang 2027",
+      "unknown": "Aktueller Kurs und Kassenbestand. Wie viel vom Auftragseingang 2026 als Umsatz verbucht wurde."
+    },
+    "keysight": {
+      "name": "Keysight Technologies",
+      "tick": "KEYS · NYSE",
+      "cat": "kern",
+      "one": "US-Marktführer für elektronische Messtechnik. Liefert die Steuerelektronik, mit der Qubits angesteuert werden.",
       "pro": "Profitabler Konzern mit breitem Geschäft. Jede Bauart braucht präzise Steuer- und Messelektronik, Keysight verdient unabhängig vom Sieger.",
       "con": "Quanten ist ein sehr kleiner Teil des Umsatzes und bewegt den Kurs kaum. Wer Keysight kauft, kauft vor allem Messtechnik für Telekom und Halbleiter.",
-      "facts": [["In der Lieferkette genannt als Anbieter von Steuerelektronik", "The Quantum Insider", "tqi"]],
-      "exit": "Keine eigene Schwelle: Die Aktie ist eher eine solide Industrieposition als eine Quantenwette.", "next": "Jahreszahlen, Termin nicht geprüft",
-      "unknown": "Alle Finanzzahlen und der Anteil des Quantengeschäfts." },
-    "formfactor": { "name": "FormFactor", "tick": "FORM · Nasdaq", "cat": "kern", "one": "US-Hersteller von Prüftechnik für Chips, auch für Tests bei Tiefsttemperaturen.",
+      "facts": [
+        [
+          "In der Lieferkette genannt als Anbieter von Steuerelektronik",
+          "The Quantum Insider",
+          "tqi"
+        ]
+      ],
+      "exit": "Keine eigene Schwelle: Die Aktie ist eher eine solide Industrieposition als eine Quantenwette.",
+      "next": "Jahreszahlen, Termin nicht geprüft",
+      "unknown": "Alle Finanzzahlen und der Anteil des Quantengeschäfts."
+    },
+    "formfactor": {
+      "name": "FormFactor",
+      "tick": "FORM · Nasdaq",
+      "cat": "kern",
+      "one": "US-Hersteller von Prüftechnik für Chips, auch für Tests bei Tiefsttemperaturen.",
       "pro": "Quantenchips müssen kalt getestet werden, bevor sie eingebaut werden. Das Kerngeschäft mit Halbleiter-Prüfkarten läuft unabhängig davon.",
       "con": "Der Kurs hängt am Halbleiterzyklus. Der Quantenanteil ist klein und in den Zahlen kaum sichtbar.",
-      "facts": [["In der Lieferkette genannt für Kühlung und Tests", "The Quantum Insider", "tqi"]],
-      "exit": "Keine eigene Schwelle: eher Halbleiterposition mit Quanten-Option.", "next": "Jahreszahlen, Termin nicht geprüft",
-      "unknown": "Alle Finanzzahlen und der Anteil des Quantengeschäfts." },
-    "ibm": { "name": "IBM", "tick": "IBM · NYSE", "cat": "kern", "one": "Der Konzern mit dem konkretesten öffentlichen Fahrplan zum fehlertoleranten Quantencomputer.",
+      "facts": [
+        [
+          "In der Lieferkette genannt für Kühlung und Tests",
+          "The Quantum Insider",
+          "tqi"
+        ]
+      ],
+      "exit": "Keine eigene Schwelle: eher Halbleiterposition mit Quanten-Option.",
+      "next": "Jahreszahlen, Termin nicht geprüft",
+      "unknown": "Alle Finanzzahlen und der Anteil des Quantengeschäfts."
+    },
+    "ibm": {
+      "name": "IBM",
+      "tick": "IBM · NYSE",
+      "cat": "kern",
+      "one": "Der Konzern mit dem konkretesten öffentlichen Fahrplan zum fehlertoleranten Quantencomputer.",
       "pro": "Laut McKinsey hat IBM einen Weg zur Fehlertoleranz bis Ende des Jahrzehnts skizziert. 2026 plant IBM einen Prozessor für Schaltungen mit 7500 Rechenschritten. Die Firma verdient Geld mit ihrem übrigen Geschäft.",
       "con": "Der Quantenwert steckt tief in den Konzernzahlen und ist nicht einzeln sichtbar. Wer IBM kauft, kauft vor allem Software und Beratung.",
-      "facts": [["Prozessor Nighthawk, geplant für 2026", "Schaltungen mit 7500 Schritten", "sp"], ["Simulation mit Cleveland Clinic und RIKEN, Mai 2026", "12'635 Atome", "sp"]],
-      "exit": "IBM verschiebt den Fahrplan zur Fehlertoleranz deutlich.", "next": "Fahrplan-Update, Termin nicht geprüft",
-      "unknown": "Bewertung und Anteil des Quantengeschäfts am Umsatz." }
+      "facts": [
+        [
+          "Prozessor Nighthawk, geplant für 2026",
+          "Schaltungen mit 7500 Schritten",
+          "sp"
+        ],
+        [
+          "Simulation mit Cleveland Clinic und RIKEN, Mai 2026",
+          "12'635 Atome",
+          "sp"
+        ]
+      ],
+      "exit": "IBM verschiebt den Fahrplan zur Fehlertoleranz deutlich.",
+      "next": "Fahrplan-Update, Termin nicht geprüft",
+      "unknown": "Bewertung und Anteil des Quantengeschäfts am Umsatz."
+    }
   },
   "sources": {
-    "mck": ["McKinsey Quantum Technology Monitor 2026", "https://www.mckinsey.com/capabilities/quantumblack/our-insights/mckinsey-quantum-technology-monitor-2026-a-commercial-tipping-point"],
-    "sp": ["S&P Global / 451 Research, Quantum Quarterly, 17. August 2026", "https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/quantum-quarterly-q2-2026"],
-    "lambda": ["Lambda Finance, 7. Juni 2026 (Kennzahlen bis Mai 2026)", "https://www.lambdafin.com/articles/quantum-computing-stocks-2026"],
-    "wotr": ["War on the Rocks, Engpässe der Quanten-Lieferkette, Oktober 2025", "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/"],
-    "tqi": ["The Quantum Insider, Lieferkette, März 2025", "https://thequantuminsider.com/2025/03/19/the-quantum-supply-chain-mapping-the-market-and-key-players/"]
+    "mck": [
+      "McKinsey Quantum Technology Monitor 2026",
+      "https://www.mckinsey.com/capabilities/quantumblack/our-insights/mckinsey-quantum-technology-monitor-2026-a-commercial-tipping-point"
+    ],
+    "sp": [
+      "S&P Global / 451 Research, Quantum Quarterly, 17. August 2026",
+      "https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/quantum-quarterly-q2-2026"
+    ],
+    "lambda": [
+      "Lambda Finance, 7. Juni 2026 (Kennzahlen bis Mai 2026)",
+      "https://www.lambdafin.com/articles/quantum-computing-stocks-2026"
+    ],
+    "wotr": [
+      "War on the Rocks, Engpässe der Quanten-Lieferkette, Oktober 2025",
+      "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/"
+    ],
+    "tqi": [
+      "The Quantum Insider, Lieferkette, März 2025",
+      "https://thequantuminsider.com/2025/03/19/the-quantum-supply-chain-mapping-the-market-and-key-players/"
+    ],
+    "oxinst": [
+      "Oxford Instruments, Mitteilung vom 10. Juni 2025",
+      "https://www.oxinst.com/news/sale-of-oxford-instruments%E2%80%99-quantum-business,-nanoscience/"
+    ]
   }
 }
