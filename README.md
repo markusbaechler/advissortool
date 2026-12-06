@@ -17,3 +17,9 @@ python3 -m http.server 8000
 ```
 
 Dann `http://localhost:8000` öffnen.
+
+## Top 10 und Fundament-Genius
+
+- `tools/ranking_data.py` enthält die Rohdaten der Ranglisten (stockanalysis.com, Datum je Titel). `python3 tools/build_ranking.py` rechnet die Punkte und schreibt den Block `ranking` in die Dossiers.
+- `content/fundament.json` enthält Lagebild, ETF-Auswahl, Stresstest und Kosten für den Fundament-Genius, je mit Quelle und Datum.
+- `node tools/check.js` prüft alle Inhalte.

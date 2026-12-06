@@ -1,77 +1,672 @@
 {
-  "id": "kuenstliche-intelligenz",
-  "title": "Künstliche Intelligenz",
-  "asOf": "2026-12-06",
-  "hero": { "lines": ["725 Milliarden Dollar pro Jahr.", "Wer bekommt das Geld?"], "text": "Kein Thema ist stärker gehypt. Fünf Konzerne geben 2026 zusammen rund 725 Mrd. USD für Rechenzentren aus. Die Frage ist nicht mehr, ob KI gross wird, sondern wo der nächste Engpass liegt und ob die Rechnung aufgeht." },
-  "problem": {
-    "stats": [["725 Mrd. USD", "Investitionen der fünf grössten Cloud-Konzerne 2026, plus 77 % zum Vorjahr"], ["950 TWh", "Stromverbrauch der Rechenzentren bis 2030, fast doppelt so viel wie 2025 (IEA)"], ["95 %", "von über 300 KI-Projekten in Firmen zeigten keinen messbaren Gewinnbeitrag (MIT, Juli 2025)"], ["34 %", "des Umsatzes fliessen in Investitionen, mehr als auf dem Höhepunkt der Dotcom-Blase (Morgan Stanley)"]],
-    "sources": ["capex", "bottle"],
-    "view": "Die Nachfrage nach Rechenleistung ist real und wächst schnell. Offen ist, ob die Kunden damit genug verdienen, um die Investitionen zu rechtfertigen. Der Engpass wandert dabei weiter: von den Chips zum Speicher, zu den Verbindungen, zum Strom und zur Kühlung. Wer am aktuellen Engpass sitzt, verdient am meisten, aber nur solange er besteht."
-  },
-  "timeline": {
-    "items": [["27. Januar 2025", "Ein günstiges chinesisches KI-Modell (DeepSeek) lässt Nvidia an einem Tag 589 Mrd. USD Börsenwert verlieren. Ein Vorgeschmack darauf, wie nervös der Markt ist."], ["April 2026", "Bloom Energy erweitert den Vertrag mit Oracle auf bis zu 2.8 Gigawatt Strom direkt am Rechenzentrum."], ["Mai 2026", "OpenAI erreicht hochgerechnet rund 33 Mrd. USD Jahresumsatz."], ["August 2026", "Die Konzerne erhöhen ihre Budgets nochmals: Amazon auf rund 220 Mrd. USD, Alphabet auf 195 bis 205 Mrd. USD."], ["Oktober 2026", "Der Engpass hat sich von den Chips zu Speicher, optischen Verbindungen, Strom und Kühlung verschoben."], ["November 2026", "Die Knappheit bei Hochleistungsspeicher soll laut Beobachtern bis mindestens Ende 2027 anhalten."]],
-    "sources": ["capex", "fool", "bottle"]
-  },
-  "lanes": [
-    { "name": "Speicher", "desc": "Der Engpass, der sich 2026 am sichtbarsten verschärft hat.", "ideas": ["micron"], "others": [["SK Hynix, Samsung (Korea)", "die beiden anderen grossen Speicherhersteller"]] },
-    { "name": "Verbindungen", "desc": "Licht statt Kupfer: Laser und Glasfaser verbinden Tausende Chips zu einem Rechner.", "ideas": ["lumentum", "coherent"], "others": [["Broadcom, Arista", "Netzwerkchips und Switches"]] },
-    { "name": "Strom und Kühlung", "desc": "Laut Beobachtern die härteste Grenze in der realen Welt.", "ideas": ["gev", "vertiv", "bloom"], "others": [] },
-    { "name": "Die Bekannten", "desc": "Hier ist am meisten Erwartung eingepreist.", "ideas": [], "others": [["Nvidia", "KI-Chips, weiterhin ausverkauft"], ["Amazon, Microsoft, Alphabet, Meta", "bauen und vermieten die Rechenzentren"]] }
+ "id": "kuenstliche-intelligenz",
+ "title": "Künstliche Intelligenz",
+ "asOf": "2026-12-06",
+ "hero": {
+  "lines": [
+   "725 Milliarden Dollar pro Jahr.",
+   "Wer bekommt das Geld?"
   ],
-  "hype": {
-    "lead": "Hier gibt es nichts Unentdecktes. Die Frage ist, wie viel Erwartung schon im Kurs steckt.",
-    "parts": [["Chips und Speicher", 92, "Micron hat sich 2026 mehr als verdreifacht. Speicher ist ein zyklisches Geschäft: Auf Knappheit folgten bisher immer Überkapazität und Preiszerfall."], ["Strom, Kühlung, Verbindungen", 78, "Auch diese Titel sind stark gestiegen. Der Unterschied: Stromnetze und Turbinen werden auch ohne KI gebraucht, die Nachfrage steht auf mehreren Beinen."]],
-    "note": "Die Zeiger sind eine Einschätzung. Mehrere bekannte Stimmen, darunter der frühere Intel-Chef Pat Gelsinger und OpenAI-Chef Sam Altman, sprechen selbst von einer Blase."
-  },
-  "ways": {
-    "items": [["Der aktuelle Engpass", "Speicher und optische Verbindungen. Höchste Gewinne, aber nur solange die Knappheit anhält.", "Micron, Lumentum, Coherent"], ["Die harte Grenze", "Strom und Kühlung. Langsamer, dafür auch ohne KI gefragt.", "GE Vernova, Vertiv, Bloom Energy"], ["Schon im Basisplan", "Die grossen Namen machen bereits einen grossen Teil jedes Welt-ETF aus.", "Nvidia, Microsoft, Alphabet, Amazon, Meta"]],
-    "note": "Wer einen Welt-ETF hält, ist bereits stark in KI investiert. Zusätzliche Einzeltitel erhöhen dieses Klumpenrisiko."
-  },
-  "news": [
-    { "title": "Die KI-Investitionen übertreffen die Dotcom-Zeit.", "kind": "fakt", "text": "Laut Morgan Stanley fliessen rund 34 % des Umsatzes in Investitionen, auf dem Höhepunkt im Jahr 2000 waren es rund 32 %.", "source": "capex" },
-    { "title": "Strom ist der neue Engpass.", "kind": "einschaetzung", "text": "Beobachter sehen in der Stromversorgung die grösste Verschiebung des letzten Jahres. Der Verbrauch der Rechenzentren soll sich bis 2030 fast verdoppeln." }
+  "text": "Kein Thema ist stärker gehypt. Fünf Konzerne geben 2026 zusammen rund 725 Mrd. USD für Rechenzentren aus. Die Frage ist nicht mehr, ob KI gross wird, sondern wo der nächste Engpass liegt und ob die Rechnung aufgeht."
+ },
+ "problem": {
+  "stats": [
+   [
+    "725 Mrd. USD",
+    "Investitionen der fünf grössten Cloud-Konzerne 2026, plus 77 % zum Vorjahr"
+   ],
+   [
+    "950 TWh",
+    "Stromverbrauch der Rechenzentren bis 2030, fast doppelt so viel wie 2025 (IEA)"
+   ],
+   [
+    "95 %",
+    "von über 300 KI-Projekten in Firmen zeigten keinen messbaren Gewinnbeitrag (MIT, Juli 2025)"
+   ],
+   [
+    "34 %",
+    "des Umsatzes fliessen in Investitionen, mehr als auf dem Höhepunkt der Dotcom-Blase (Morgan Stanley)"
+   ]
   ],
-  "ideas": {
-    "micron": { "name": "Micron Technology", "tick": "MU · Nasdaq", "cat": "wette", "one": "US-Hersteller von Speicherchips, darunter der Hochleistungsspeicher für KI-Prozessoren.",
-      "pro": "Der Umsatz hat sich innert eines Jahres fast verfünffacht. Die Knappheit bei Hochleistungsspeicher soll bis mindestens Ende 2027 anhalten.",
-      "con": "Die Aktie hat sich 2026 mehr als verdreifacht. Speicher ist das zyklischste Geschäft der Chipbranche: Sobald genug Kapazität da ist, fallen die Preise schnell. Der Engpass wandert weiter.",
-      "facts": [["Quartalsumsatz (4. Geschäftsquartal 2026)", "54.23 Mrd. USD, Vorjahr 11.32 Mrd. USD", "fool"], ["Kursentwicklung 2026 bis Oktober", "über +200 %", "fool"]],
-      "exit": "Die Speicherpreise fallen zwei Quartale in Folge, oder ein Konkurrent meldet grosse neue Kapazität.", "next": "Nächste Quartalszahlen, Termin nicht geprüft",
-      "unknown": "Aktuelle Bewertung und Gewinn. Wie viel der Knappheit schon im Kurs steckt." },
-    "lumentum": { "name": "Lumentum", "tick": "LITE · Nasdaq", "cat": "wette", "one": "Stellt Laser und optische Bauteile her, die KI-Chips über Glasfaser verbinden.",
-      "pro": "Je grösser die Rechnerverbünde, desto mehr optische Verbindungen braucht es. Der Quartalsumsatz überschritt 1 Mrd. USD, die Prognose für das Folgequartal liegt rund 25 % höher.",
-      "con": "Wenige Grosskunden bestimmen das Geschäft. Die Branche hat schon mehrere Zyklen aus Boom und Überkapazität erlebt.",
-      "facts": [["Quartalsumsatz (4. Geschäftsquartal 2026)", "1.01 Mrd. USD", "fool"], ["Prognose für das Folgequartal", "1.225 bis 1.275 Mrd. USD", "fool"]],
-      "exit": "Die Firma senkt die Prognose, oder ein Grosskunde kürzt die Bestellungen.", "next": "Nächste Quartalszahlen, Termin nicht geprüft",
-      "unknown": "Gewinn, Bewertung und Kundenkonzentration." },
-    "coherent": { "name": "Coherent", "tick": "COHR · NYSE", "cat": "kern", "one": "Laser und optische Technik für Rechenzentren, Industrie und Forschung.",
-      "pro": "Das Geschäft mit Rechenzentren wuchs im Jahresvergleich um rund 59 %. Coherent ist breiter aufgestellt als Lumentum und liefert auch an Industrie und Forschung.",
-      "con": "Gleicher Zyklus wie die ganze Optikbranche. Das Industriegeschäft hängt an der Konjunktur.",
-      "facts": [["Umsatz Rechenzentren und Kommunikation (4. Geschäftsquartal 2026)", "1.615 Mrd. USD, Vorjahr 1.018 Mrd. USD", "fool"]],
-      "exit": "Das Rechenzentrumsgeschäft wächst zwei Quartale in Folge nicht mehr.", "next": "Nächste Quartalszahlen, Termin nicht geprüft",
-      "unknown": "Gewinn, Verschuldung und Bewertung." },
-    "gev": { "name": "GE Vernova", "tick": "GEV · NYSE", "cat": "kern", "one": "Baut Gasturbinen und Netztechnik. Liefert den Strom, ohne den kein Rechenzentrum läuft.",
-      "pro": "Die Bestellungen stiegen im 2. Quartal 2026 um 88 %. Turbinen sind auf Jahre ausgebucht. Die Nachfrage kommt nicht nur von KI, sondern auch von der Elektrifizierung.",
-      "con": "Grossprojekte mit langen Lieferzeiten und Ausführungsrisiken. Kürzen die Cloud-Konzerne ihre Budgets, werden Reservationen storniert.",
-      "facts": [["Bestellungen 2. Quartal 2026", "24.2 Mrd. USD (+88 %)", "fool"], ["Auftragsbestand und Reservationen Gas", "116 Gigawatt", "fool"]],
-      "exit": "Die Bestellungen fallen zwei Quartale in Folge, oder Reservationen werden in grossem Umfang storniert.", "next": "Jahreszahlen 2026, Anfang 2027",
-      "unknown": "Gewinn und Bewertung. Welcher Anteil der Bestellungen von Rechenzentren stammt." },
-    "vertiv": { "name": "Vertiv", "tick": "VRT · NYSE", "cat": "kern", "one": "Kühlung und Stromverteilung im Rechenzentrum.",
-      "pro": "Die Leistungsdichte von KI-Servern stieg von 2020 bis 2025 um das Elffache, bis 2027 soll sie sich nochmals vervierfachen. Ohne Flüssigkühlung geht es nicht mehr.",
-      "con": "Die Produktion schnell genug auszubauen und komplexe Projekte zu liefern, ist laut Beobachtern eine Herausforderung. Das Geschäft hängt fast ganz an Rechenzentren.",
-      "facts": [["Leistungsdichte von KI-Servern 2020 bis 2025", "elfmal höher", "bottle"]],
-      "exit": "Lieferverzögerungen drücken zwei Quartale in Folge die Marge.", "next": "Jahreszahlen 2026, Anfang 2027",
-      "unknown": "Umsatz, Gewinn, Auftragsbestand und Bewertung." },
-    "bloom": { "name": "Bloom Energy", "tick": "BE · NYSE", "cat": "wette", "one": "Brennstoffzellen, die Strom direkt neben dem Rechenzentrum erzeugen, ohne auf den Netzanschluss zu warten.",
-      "pro": "Ein Netzanschluss dauert oft Jahre. Bloom liefert schneller. Der Vertrag mit Oracle umfasst bis zu 2.8 Gigawatt, davon 1.2 Gigawatt fest.",
-      "con": "Starke Abhängigkeit von wenigen Grosskunden. Die Zellen laufen meist mit Erdgas. Sobald das Netz nachzieht, fällt der Zeitvorteil weg.",
-      "facts": [["Vertrag mit Oracle, April 2026", "bis 2.8 GW, davon 1.2 GW fest", "fool"]],
-      "exit": "Oracle oder ein anderer Grosskunde reduziert den Vertrag.", "next": "Jahreszahlen 2026, Anfang 2027",
-      "unknown": "Umsatz, Gewinn und Bewertung." }
+  "sources": [
+   "capex",
+   "bottle"
+  ],
+  "view": "Die Nachfrage nach Rechenleistung ist real und wächst schnell. Offen ist, ob die Kunden damit genug verdienen, um die Investitionen zu rechtfertigen. Der Engpass wandert dabei weiter: von den Chips zum Speicher, zu den Verbindungen, zum Strom und zur Kühlung. Wer am aktuellen Engpass sitzt, verdient am meisten, aber nur solange er besteht."
+ },
+ "timeline": {
+  "items": [
+   [
+    "27. Januar 2025",
+    "Ein günstiges chinesisches KI-Modell (DeepSeek) lässt Nvidia an einem Tag 589 Mrd. USD Börsenwert verlieren. Ein Vorgeschmack darauf, wie nervös der Markt ist."
+   ],
+   [
+    "April 2026",
+    "Bloom Energy erweitert den Vertrag mit Oracle auf bis zu 2.8 Gigawatt Strom direkt am Rechenzentrum."
+   ],
+   [
+    "Mai 2026",
+    "OpenAI erreicht hochgerechnet rund 33 Mrd. USD Jahresumsatz."
+   ],
+   [
+    "August 2026",
+    "Die Konzerne erhöhen ihre Budgets nochmals: Amazon auf rund 220 Mrd. USD, Alphabet auf 195 bis 205 Mrd. USD."
+   ],
+   [
+    "Oktober 2026",
+    "Der Engpass hat sich von den Chips zu Speicher, optischen Verbindungen, Strom und Kühlung verschoben."
+   ],
+   [
+    "November 2026",
+    "Die Knappheit bei Hochleistungsspeicher soll laut Beobachtern bis mindestens Ende 2027 anhalten."
+   ]
+  ],
+  "sources": [
+   "capex",
+   "fool",
+   "bottle"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Speicher",
+   "desc": "Der Engpass, der sich 2026 am sichtbarsten verschärft hat.",
+   "ideas": [
+    "micron"
+   ],
+   "others": [
+    [
+     "SK Hynix, Samsung (Korea)",
+     "die beiden anderen grossen Speicherhersteller"
+    ]
+   ]
   },
-  "sources": {
-    "capex": ["ToolDirectory.AI, Zusammenstellung der KI-Investitionen, Stand 5. Dezember 2026 (aus zweiter Hand)", "https://tooldirectory.ai/blog/ai-capex-bubble-2026-where-the-revenue-actually-is"],
-    "fool": ["The Motley Fool, 23. Oktober 2026", "https://fool.com/investing/2026/10/23/ai-bottleneck-easing-stocks-benefit-be-cohr-gev/"],
-    "bottle": ["Adaptive Asset Analytics, 4. November 2026, mit Zahlen der IEA", "https://adamniedbalski.substack.com/p/the-6-ai-infrastructure-bottlenecks-9d9"]
+  {
+   "name": "Verbindungen",
+   "desc": "Licht statt Kupfer: Laser und Glasfaser verbinden Tausende Chips zu einem Rechner.",
+   "ideas": [
+    "lumentum",
+    "coherent"
+   ],
+   "others": [
+    [
+     "Broadcom, Arista",
+     "Netzwerkchips und Switches"
+    ]
+   ]
+  },
+  {
+   "name": "Strom und Kühlung",
+   "desc": "Laut Beobachtern die härteste Grenze in der realen Welt.",
+   "ideas": [
+    "gev",
+    "vertiv",
+    "bloom"
+   ],
+   "others": []
+  },
+  {
+   "name": "Die Bekannten",
+   "desc": "Hier ist am meisten Erwartung eingepreist.",
+   "ideas": [],
+   "others": [
+    [
+     "Nvidia",
+     "KI-Chips, weiterhin ausverkauft"
+    ],
+    [
+     "Amazon, Microsoft, Alphabet, Meta",
+     "bauen und vermieten die Rechenzentren"
+    ]
+   ]
   }
+ ],
+ "hype": {
+  "lead": "Hier gibt es nichts Unentdecktes. Die Frage ist, wie viel Erwartung schon im Kurs steckt.",
+  "parts": [
+   [
+    "Chips und Speicher",
+    92,
+    "Micron hat sich 2026 mehr als verdreifacht. Speicher ist ein zyklisches Geschäft: Auf Knappheit folgten bisher immer Überkapazität und Preiszerfall."
+   ],
+   [
+    "Strom, Kühlung, Verbindungen",
+    78,
+    "Auch diese Titel sind stark gestiegen. Der Unterschied: Stromnetze und Turbinen werden auch ohne KI gebraucht, die Nachfrage steht auf mehreren Beinen."
+   ]
+  ],
+  "note": "Die Zeiger sind eine Einschätzung. Mehrere bekannte Stimmen, darunter der frühere Intel-Chef Pat Gelsinger und OpenAI-Chef Sam Altman, sprechen selbst von einer Blase."
+ },
+ "ways": {
+  "items": [
+   [
+    "Der aktuelle Engpass",
+    "Speicher und optische Verbindungen. Höchste Gewinne, aber nur solange die Knappheit anhält.",
+    "Micron, Lumentum, Coherent"
+   ],
+   [
+    "Die harte Grenze",
+    "Strom und Kühlung. Langsamer, dafür auch ohne KI gefragt.",
+    "GE Vernova, Vertiv, Bloom Energy"
+   ],
+   [
+    "Schon im Basisplan",
+    "Die grossen Namen machen bereits einen grossen Teil jedes Welt-ETF aus.",
+    "Nvidia, Microsoft, Alphabet, Amazon, Meta"
+   ]
+  ],
+  "note": "Wer einen Welt-ETF hält, ist bereits stark in KI investiert. Zusätzliche Einzeltitel erhöhen dieses Klumpenrisiko."
+ },
+ "news": [
+  {
+   "title": "Die KI-Investitionen übertreffen die Dotcom-Zeit.",
+   "kind": "fakt",
+   "text": "Laut Morgan Stanley fliessen rund 34 % des Umsatzes in Investitionen, auf dem Höhepunkt im Jahr 2000 waren es rund 32 %.",
+   "source": "capex"
+  },
+  {
+   "title": "Strom ist der neue Engpass.",
+   "kind": "einschaetzung",
+   "text": "Beobachter sehen in der Stromversorgung die grösste Verschiebung des letzten Jahres. Der Verbrauch der Rechenzentren soll sich bis 2030 fast verdoppeln."
+  }
+ ],
+ "ideas": {
+  "micron": {
+   "name": "Micron Technology",
+   "tick": "MU · Nasdaq",
+   "cat": "wette",
+   "one": "US-Hersteller von Speicherchips, darunter der Hochleistungsspeicher für KI-Prozessoren.",
+   "pro": "Der Umsatz hat sich innert eines Jahres fast verfünffacht. Die Knappheit bei Hochleistungsspeicher soll bis mindestens Ende 2027 anhalten.",
+   "con": "Die Aktie hat sich 2026 mehr als verdreifacht. Speicher ist das zyklischste Geschäft der Chipbranche: Sobald genug Kapazität da ist, fallen die Preise schnell. Der Engpass wandert weiter.",
+   "facts": [
+    [
+     "Quartalsumsatz (4. Geschäftsquartal 2026)",
+     "54.23 Mrd. USD, Vorjahr 11.32 Mrd. USD",
+     "fool"
+    ],
+    [
+     "Kursentwicklung 2026 bis Oktober",
+     "über +200 %",
+     "fool"
+    ]
+   ],
+   "exit": "Die Speicherpreise fallen zwei Quartale in Folge, oder ein Konkurrent meldet grosse neue Kapazität.",
+   "next": "Nächste Quartalszahlen, Termin nicht geprüft",
+   "unknown": "Aktuelle Bewertung und Gewinn. Wie viel der Knappheit schon im Kurs steckt."
+  },
+  "lumentum": {
+   "name": "Lumentum",
+   "tick": "LITE · Nasdaq",
+   "cat": "wette",
+   "one": "Stellt Laser und optische Bauteile her, die KI-Chips über Glasfaser verbinden.",
+   "pro": "Je grösser die Rechnerverbünde, desto mehr optische Verbindungen braucht es. Der Quartalsumsatz überschritt 1 Mrd. USD, die Prognose für das Folgequartal liegt rund 25 % höher.",
+   "con": "Wenige Grosskunden bestimmen das Geschäft. Die Branche hat schon mehrere Zyklen aus Boom und Überkapazität erlebt.",
+   "facts": [
+    [
+     "Quartalsumsatz (4. Geschäftsquartal 2026)",
+     "1.01 Mrd. USD",
+     "fool"
+    ],
+    [
+     "Prognose für das Folgequartal",
+     "1.225 bis 1.275 Mrd. USD",
+     "fool"
+    ]
+   ],
+   "exit": "Die Firma senkt die Prognose, oder ein Grosskunde kürzt die Bestellungen.",
+   "next": "Nächste Quartalszahlen, Termin nicht geprüft",
+   "unknown": "Gewinn, Bewertung und Kundenkonzentration."
+  },
+  "coherent": {
+   "name": "Coherent",
+   "tick": "COHR · NYSE",
+   "cat": "kern",
+   "one": "Laser und optische Technik für Rechenzentren, Industrie und Forschung.",
+   "pro": "Das Geschäft mit Rechenzentren wuchs im Jahresvergleich um rund 59 %. Coherent ist breiter aufgestellt als Lumentum und liefert auch an Industrie und Forschung.",
+   "con": "Gleicher Zyklus wie die ganze Optikbranche. Das Industriegeschäft hängt an der Konjunktur.",
+   "facts": [
+    [
+     "Umsatz Rechenzentren und Kommunikation (4. Geschäftsquartal 2026)",
+     "1.615 Mrd. USD, Vorjahr 1.018 Mrd. USD",
+     "fool"
+    ]
+   ],
+   "exit": "Das Rechenzentrumsgeschäft wächst zwei Quartale in Folge nicht mehr.",
+   "next": "Nächste Quartalszahlen, Termin nicht geprüft",
+   "unknown": "Gewinn, Verschuldung und Bewertung."
+  },
+  "gev": {
+   "name": "GE Vernova",
+   "tick": "GEV · NYSE",
+   "cat": "kern",
+   "one": "Baut Gasturbinen und Netztechnik. Liefert den Strom, ohne den kein Rechenzentrum läuft.",
+   "pro": "Die Bestellungen stiegen im 2. Quartal 2026 um 88 %. Turbinen sind auf Jahre ausgebucht. Die Nachfrage kommt nicht nur von KI, sondern auch von der Elektrifizierung.",
+   "con": "Grossprojekte mit langen Lieferzeiten und Ausführungsrisiken. Kürzen die Cloud-Konzerne ihre Budgets, werden Reservationen storniert.",
+   "facts": [
+    [
+     "Bestellungen 2. Quartal 2026",
+     "24.2 Mrd. USD (+88 %)",
+     "fool"
+    ],
+    [
+     "Auftragsbestand und Reservationen Gas",
+     "116 Gigawatt",
+     "fool"
+    ]
+   ],
+   "exit": "Die Bestellungen fallen zwei Quartale in Folge, oder Reservationen werden in grossem Umfang storniert.",
+   "next": "Jahreszahlen 2026, Anfang 2027",
+   "unknown": "Gewinn und Bewertung. Welcher Anteil der Bestellungen von Rechenzentren stammt."
+  },
+  "vertiv": {
+   "name": "Vertiv",
+   "tick": "VRT · NYSE",
+   "cat": "kern",
+   "one": "Kühlung und Stromverteilung im Rechenzentrum.",
+   "pro": "Die Leistungsdichte von KI-Servern stieg von 2020 bis 2025 um das Elffache, bis 2027 soll sie sich nochmals vervierfachen. Ohne Flüssigkühlung geht es nicht mehr.",
+   "con": "Die Produktion schnell genug auszubauen und komplexe Projekte zu liefern, ist laut Beobachtern eine Herausforderung. Das Geschäft hängt fast ganz an Rechenzentren.",
+   "facts": [
+    [
+     "Leistungsdichte von KI-Servern 2020 bis 2025",
+     "elfmal höher",
+     "bottle"
+    ]
+   ],
+   "exit": "Lieferverzögerungen drücken zwei Quartale in Folge die Marge.",
+   "next": "Jahreszahlen 2026, Anfang 2027",
+   "unknown": "Umsatz, Gewinn, Auftragsbestand und Bewertung."
+  },
+  "bloom": {
+   "name": "Bloom Energy",
+   "tick": "BE · NYSE",
+   "cat": "wette",
+   "one": "Brennstoffzellen, die Strom direkt neben dem Rechenzentrum erzeugen, ohne auf den Netzanschluss zu warten.",
+   "pro": "Ein Netzanschluss dauert oft Jahre. Bloom liefert schneller. Der Vertrag mit Oracle umfasst bis zu 2.8 Gigawatt, davon 1.2 Gigawatt fest.",
+   "con": "Starke Abhängigkeit von wenigen Grosskunden. Die Zellen laufen meist mit Erdgas. Sobald das Netz nachzieht, fällt der Zeitvorteil weg.",
+   "facts": [
+    [
+     "Vertrag mit Oracle, April 2026",
+     "bis 2.8 GW, davon 1.2 GW fest",
+     "fool"
+    ]
+   ],
+   "exit": "Oracle oder ein anderer Grosskunde reduziert den Vertrag.",
+   "next": "Jahreszahlen 2026, Anfang 2027",
+   "unknown": "Umsatz, Gewinn und Bewertung."
+  }
+ },
+ "sources": {
+  "capex": [
+   "ToolDirectory.AI, Zusammenstellung der KI-Investitionen, Stand 5. Dezember 2026 (aus zweiter Hand)",
+   "https://tooldirectory.ai/blog/ai-capex-bubble-2026-where-the-revenue-actually-is"
+  ],
+  "fool": [
+   "The Motley Fool, 23. Oktober 2026",
+   "https://fool.com/investing/2026/10/23/ai-bottleneck-easing-stocks-benefit-be-cohr-gev/"
+  ],
+  "bottle": [
+   "Adaptive Asset Analytics, 4. November 2026, mit Zahlen der IEA",
+   "https://adamniedbalski.substack.com/p/the-6-ai-infrastructure-bottlenecks-9d9"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-06",
+  "note": "Alle zehn Titel sind bekannt und werden fast einhellig zum Kauf empfohlen. Wenn alle derselben Meinung sind, steckt sie im Kurs. Die Rangliste zeigt, wer im Vergleich am besten dasteht, nicht, ob das Thema als Ganzes zu teuer ist.",
+  "stocks": [
+   {
+    "id": "nvidia",
+    "name": "Nvidia",
+    "tick": "NVDA · Nasdaq",
+    "role": "KI-Chips, Marktführer",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/nvda/forecast/",
+    "s": {
+     "wachstum": 25,
+     "bewertung": 25,
+     "analysten": 22,
+     "themenbezug": 25,
+     "total": 97
+    },
+    "date": "2026-12-04",
+    "price": 138.81,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 63,
+    "target": 239.11,
+    "low": 130,
+    "high": 369,
+    "upside": 72.26,
+    "sb": 39,
+    "buy": 10,
+    "hold": 12,
+    "sell": 0,
+    "revG": 96.26,
+    "revG2": 71.55,
+    "epsG": 102.44,
+    "epsG2": 71.97,
+    "fpe": 14.38
+   },
+   {
+    "id": "lumentum",
+    "name": "Lumentum",
+    "tick": "LITE · Nasdaq",
+    "role": "Laser für optische Verbindungen",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/lite/forecast/",
+    "s": {
+     "wachstum": 24,
+     "bewertung": 25,
+     "analysten": 22,
+     "themenbezug": 25,
+     "total": 96
+    },
+    "date": "2026-12-02",
+    "price": 577.87,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 1026,
+    "low": 638,
+    "high": 1400,
+    "upside": 77.55,
+    "sb": 17,
+    "buy": 3,
+    "hold": 6,
+    "sell": 0,
+    "revG": 120.31,
+    "revG2": 58.51,
+    "epsG": 188.8,
+    "epsG2": 60.13,
+    "fpe": 23.08
+   },
+   {
+    "id": "broadcom",
+    "name": "Broadcom",
+    "tick": "AVGO · Nasdaq",
+    "role": "Netzwerkchips und massgeschneiderte KI-Chips",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/avgo/forecast/",
+    "s": {
+     "wachstum": 25,
+     "bewertung": 25,
+     "analysten": 24,
+     "themenbezug": 20,
+     "total": 94
+    },
+    "date": "2026-12-04",
+    "price": 317.18,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 50,
+    "target": 519.17,
+    "low": 398.47,
+    "high": 660,
+    "upside": 63.68,
+    "sb": 39,
+    "buy": 8,
+    "hold": 3,
+    "sell": 0,
+    "revG": 65.86,
+    "revG2": 64.54,
+    "epsG": 70.85,
+    "epsG2": 65.4,
+    "fpe": 27.22
+   },
+   {
+    "id": "bloom",
+    "name": "Bloom Energy",
+    "tick": "BE · NYSE",
+    "role": "Strom direkt am Rechenzentrum",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/be/forecast/",
+    "s": {
+     "wachstum": 24,
+     "bewertung": 22,
+     "analysten": 19,
+     "themenbezug": 20,
+     "total": 86
+    },
+    "date": "2026-11-24",
+    "price": 163.02,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 29,
+    "target": 279.31,
+    "low": 102,
+    "high": 380,
+    "upside": 71.33,
+    "sb": 11,
+    "buy": 6,
+    "hold": 11,
+    "sell": 0,
+    "revG": 123.61,
+    "revG2": 58.8,
+    "epsG": 330.08,
+    "epsG2": 63.8,
+    "fpe": 49.87
+   },
+   {
+    "id": "vertiv",
+    "name": "Vertiv",
+    "tick": "VRT · NYSE",
+    "role": "Kühlung und Stromverteilung",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/vrt/forecast/",
+    "s": {
+     "wachstum": 14,
+     "bewertung": 23,
+     "analysten": 23,
+     "themenbezug": 25,
+     "total": 84
+    },
+    "date": "2026-12-04",
+    "price": 191.86,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 32,
+    "target": 323.12,
+    "low": 200,
+    "high": 416,
+    "upside": 68.41,
+    "sb": 23,
+    "buy": 4,
+    "hold": 5,
+    "sell": 0,
+    "revG": 43.87,
+    "revG2": 33.11,
+    "epsG": 71.21,
+    "epsG2": 37.76,
+    "fpe": 26.68
+   },
+   {
+    "id": "tsmc",
+    "name": "TSMC",
+    "tick": "TSM · NYSE",
+    "role": "Fertigt fast alle KI-Chips",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/tsm/forecast/",
+    "s": {
+     "wachstum": 16,
+     "bewertung": 24,
+     "analysten": 24,
+     "themenbezug": 20,
+     "total": 84
+    },
+    "date": "2026-11-27",
+    "price": 353.34,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 21,
+    "target": 586.69,
+    "low": 440,
+    "high": 1000,
+    "upside": 66.04,
+    "sb": 14,
+    "buy": 6,
+    "hold": 1,
+    "sell": 0,
+    "revG": 46.67,
+    "revG2": 38.09,
+    "epsG": 66.98,
+    "epsG2": 35.55,
+    "fpe": 21.08
+   },
+   {
+    "id": "coherent",
+    "name": "Coherent",
+    "tick": "COHR · NYSE",
+    "role": "Laser und Optik für Rechenzentren",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/cohr/forecast/",
+    "s": {
+     "wachstum": 16,
+     "bewertung": 25,
+     "analysten": 23,
+     "themenbezug": 20,
+     "total": 84
+    },
+    "date": "2026-11-17",
+    "price": 187.22,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 27,
+    "target": 371.92,
+    "low": 228,
+    "high": 524.96,
+    "upside": 98.65,
+    "sb": 18,
+    "buy": 5,
+    "hold": 4,
+    "sell": 0,
+    "revG": 57.41,
+    "revG2": 39.06,
+    "epsG": 84.9,
+    "epsG2": 52.12,
+    "fpe": 18.05
+   },
+   {
+    "id": "micron",
+    "name": "Micron Technology",
+    "tick": "MU · Nasdaq",
+    "role": "Hochleistungsspeicher",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/mu/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 25,
+     "analysten": 24,
+     "themenbezug": 20,
+     "total": 75
+    },
+    "date": "2026-12-04",
+    "price": 727.08,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 49,
+    "target": 1500,
+    "low": 361,
+    "high": 3000,
+    "upside": 106.26,
+    "sb": 37,
+    "buy": 8,
+    "hold": 4,
+    "sell": 0,
+    "revG": 106.31,
+    "revG2": 14.74,
+    "epsG": 131.23,
+    "epsG2": 16.76,
+    "fpe": 4.16
+   },
+   {
+    "id": "arista",
+    "name": "Arista Networks",
+    "tick": "ANET · NYSE",
+    "role": "Netzwerk-Switches für Rechenzentren",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/anet/forecast/",
+    "s": {
+     "wachstum": 12,
+     "bewertung": 14,
+     "analysten": 21,
+     "themenbezug": 20,
+     "total": 68
+    },
+    "date": "2026-10-26",
+    "price": 172.37,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 32,
+    "target": 243.59,
+    "low": 190,
+    "high": 290,
+    "upside": 41.32,
+    "sb": 24,
+    "buy": 7,
+    "hold": 1,
+    "sell": 0,
+    "revG": 40.81,
+    "revG2": 29.03,
+    "epsG": 38.15,
+    "epsG2": 26.86,
+    "fpe": 41.87
+   },
+   {
+    "id": "gev",
+    "name": "GE Vernova",
+    "tick": "GEV · NYSE",
+    "role": "Gasturbinen und Netztechnik",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/gev/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 22,
+     "analysten": 19,
+     "themenbezug": 15,
+     "total": 61
+    },
+    "date": "2026-10-30",
+    "price": 857.87,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 38,
+    "target": 1191,
+    "low": 940,
+    "high": 1450,
+    "upside": 38.81,
+    "sb": 26,
+    "buy": 6,
+    "hold": 6,
+    "sell": 0,
+    "revG": 23.28,
+    "revG2": 13.94,
+    "epsG": -6.29,
+    "epsG2": 65.09,
+    "fpe": 54.91
+   }
+  ],
+  "top3": [
+   {
+    "id": "nvidia",
+    "why": "Höchste Punktzahl im Feld: Umsatz und Gewinn wachsen laut Schätzungen um rund 70 %, bei einem erwarteten KGV von 14. Gegenargument: Das ist der bekannteste Titel des Themas, hier weisst du nichts, was der Markt nicht weiss."
+   },
+   {
+    "id": "lumentum",
+    "why": "Umsatz und Gewinn sollen um rund 60 % wachsen, bei engem Bezug zum Thema. Gegenargument: Der Kurs schwankt stark, und 6 von 26 Analysten raten nur zum Halten."
+   },
+   {
+    "id": "broadcom",
+    "why": "Breiter aufgestellt als Nvidia, 47 von 50 Analysten raten zum Kauf. Gegenargument: Die Bewertung setzt voraus, dass die grossen Rechenzentrumsbetreiber weiter so viel bestellen."
+   }
+  ]
+ }
 }

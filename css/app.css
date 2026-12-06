@@ -69,5 +69,25 @@ ul.src { padding-left:18px; font-size:14px; color:var(--mute); } ul.src li { mar
 @media (max-width:700px) {
   h1 { font-size:25px; } header { padding:10px 14px; }
   nav { position:fixed; bottom:0; left:0; right:0; background:rgba(11,15,26,.96); border-top:1px solid var(--line); padding:8px; justify-content:space-around; }
-  .vs { grid-template-columns:1fr; } .chap { top:45px; } .frow { grid-template-columns:90px 1fr 70px; }
+  nav button { padding:8px 9px; font-size:15px; } .vs { grid-template-columns:1fr; } .chap { top:45px; } .frow { grid-template-columns:90px 1fr 70px; }
 }
+/* Ranglisten, Fundament-Genius */
+.rkwrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+table.rk { min-width:860px; font-size:14px; } table.rk th { text-align:right; font-weight:600; color:var(--mute); font-size:12.5px; padding:8px 8px; vertical-align:bottom; white-space:nowrap; }
+table.rk th:nth-child(-n+2), table.rk td:nth-child(-n+2) { text-align:left; } table.rk th button { all:unset; cursor:pointer; white-space:normal; } table.rk th button.on { color:var(--acc); }
+table.rk td { padding:9px 8px; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; } table.rk td:last-child { padding-left:8px; padding-right:12px; } table.rk td:first-child, table.rk th:first-child { padding-left:12px; color:var(--mute); }
+table.rk td:nth-child(2) { white-space:normal; position:sticky; left:0; background:var(--card); min-width:190px; max-width:260px; } table.rk tr.top td { background:#18203a; }
+.lnk { all:unset; cursor:pointer; font-weight:700; color:var(--ink); } .lnk:hover { color:var(--acc); }
+.seg { display:flex; width:70px; height:6px; margin:4px 0 0 auto; border-radius:3px; background:var(--card2); overflow:hidden; } .seg i { display:block; height:100%; }
+.dots { color:var(--acc2); letter-spacing:1px; font-size:11px; } .dots span { color:var(--line); }
+.risk { font-size:12px; font-weight:700; padding:2px 8px; border-radius:20px; white-space:nowrap; } .risk.r1 { background:#173528; color:var(--ok); } .risk.r2 { background:#1b2338; color:var(--mute); } .risk.r3 { background:#3a2f15; color:var(--warn); } .risk.r4 { background:#3d1f2b; color:#ff9db0; }
+.top3 { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin:12px 0; } .top3 .card { display:flex; gap:12px; align-items:flex-start; } .top3 p { font-size:14.5px; margin:8px 0 10px; }
+details.fach { margin:12px 0; border:1px dashed var(--line); border-radius:12px; padding:10px 14px; } details.fach summary { cursor:pointer; color:var(--acc); font-weight:600; font-size:14px; } details.fach td:last-child { text-align:left; padding-left:0; }
+details.fach .rkwrap { margin-top:10px; } details.fach table.rk { min-width:640px; } details.fach table.rk td:last-child { text-align:right; }
+.abar { display:flex; height:12px; border-radius:6px; overflow:hidden; background:var(--card2); } .abar i { display:block; height:100%; }
+.lage { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); } ul.facts { padding-left:18px; font-size:14.5px; margin:8px 0; } ul.facts li { margin-bottom:6px; }
+.stack { display:flex; height:26px; border-radius:8px; overflow:hidden; margin-bottom:12px; } .stack i { display:block; height:100%; }
+.sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
+.pickd { display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; background:var(--card2); border-radius:12px; padding:12px 14px; } .ter { font-size:26px; font-weight:800; text-align:right; color:var(--ok); line-height:1; } .ter small { display:block; font-size:12px; font-weight:400; color:var(--mute); margin-top:4px; }
+select, textarea { font:inherit; background:var(--card2); border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:8px 10px; width:100%; } textarea { resize:vertical; } p select { width:auto; padding:3px 6px; }
+.btn[disabled] { opacity:.5; cursor:default; }

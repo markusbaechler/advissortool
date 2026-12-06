@@ -1,384 +1,744 @@
 {
-  "id": "mentale-gesundheit",
-  "title": "Mentale Gesundheit",
-  "asOf": "2026-12-06",
-  "hero": {
-    "lines": [
-      "Über eine Milliarde Menschen.",
-      "Und fast niemand, der hilft."
-    ],
-    "text": "Mentale Gesundheit ist eines der grössten ungelösten Probleme der Menschheit. 2026 ist das Jahr, in dem erstmals völlig neue Therapien vor der Zulassung stehen. Wer löst es, und wer verdient daran?"
-  },
-  "problem": {
-    "stats": [
-      [
-        "> 1 Mrd.",
-        "Menschen leben mit einer psychischen Erkrankung"
-      ],
-      [
-        "1 Bio. USD",
-        "kosten Depression und Angst die Weltwirtschaft pro Jahr"
-      ],
-      [
-        "2 %",
-        "der Gesundheitsbudgets fliessen in mentale Gesundheit, unverändert seit 2017"
-      ],
-      [
-        "13",
-        "Fachleute pro 100'000 Menschen (weltweiter Mittelwert)"
-      ]
-    ],
-    "sources": [
-      "who"
-    ],
-    "view": "Riesiger Bedarf, wenig Geld, zu wenig Fachleute. Die heutigen Medikamente wirken bei vielen Patienten nur teilweise und müssen täglich genommen werden. Wer eine Therapie findet, die schnell wirkt und mit wenig Personal auskommt, trifft auf einen fast leeren Markt."
-  },
-  "timeline": {
-    "items": [
-      [
-        "März 2019",
-        "Johnson & Johnson erhält die Zulassung für Spravato, einen Nasenspray gegen therapieresistente Depression. Der erste neue Ansatz seit Jahrzehnten."
-      ],
-      [
-        "Februar 2026",
-        "Compass Pathways meldet die zweite positive Studie mit Psilocybin."
-      ],
-      [
-        "April 2026",
-        "Eine Verfügung des US-Präsidenten soll Therapien gegen schwere psychische Erkrankungen beschleunigen."
-      ],
-      [
-        "Juni 2026",
-        "Definium meldet positive Resultate mit LSD bei Depression."
-      ],
-      [
-        "Juli 2026",
-        "Eli Lilly kündigt an, AtaiBeckley für bis zu 3.8 Mrd. USD zu kaufen. Der erste Pharmariese steigt ein."
-      ],
-      [
-        "November 2026",
-        "Compass reicht das Zulassungsgesuch ein. Helus Pharma meldet eine klar positive Studie."
-      ]
-    ],
-    "sources": [
-      "pt",
-      "cmps",
-      "helus"
-    ]
-  },
-  "lanes": [
-    {
-      "name": "Neue Medikamente",
-      "desc": "Psychedelische Wirkstoffe, die nach ein bis zwei Sitzungen wirken sollen. Hohes Risiko, hohe Chance.",
-      "ideas": [
-        "helus",
-        "compass",
-        "definium"
-      ],
-      "others": []
-    },
-    {
-      "name": "Versorgung",
-      "desc": "Praxen, Kliniken, Online-Therapie. Hier fehlen die Fachleute, und hier landen alle neuen Therapien.",
-      "ideas": [
-        "lifestance",
-        "uhs"
-      ],
-      "others": []
-    },
-    {
-      "name": "Geräte",
-      "desc": "Stimulation des Gehirns ohne Medikament.",
-      "ideas": [
-        "neuronetics"
-      ],
-      "others": []
-    },
-    {
-      "name": "Die Grossen",
-      "desc": "Etablierte Konzerne. Sie kaufen sich ein, sobald etwas funktioniert.",
-      "ideas": [],
-      "others": [
-        [
-          "Johnson & Johnson",
-          "Spravato, seit 2019 zugelassen"
-        ],
-        [
-          "Eli Lilly",
-          "kauft AtaiBeckley, damit nicht mehr einzeln investierbar"
-        ],
-        [
-          "Axsome Therapeutics",
-          "Depressionsmittel Auvelity, Börsenwert rund 12 Mrd. USD"
-        ]
-      ]
-    }
+ "id": "mentale-gesundheit",
+ "title": "Mentale Gesundheit",
+ "asOf": "2026-12-06",
+ "hero": {
+  "lines": [
+   "Über eine Milliarde Menschen.",
+   "Und fast niemand, der hilft."
   ],
-  "hype": {
-    "lead": "Das Thema ist nicht mehr unentdeckt, aber gespalten.",
-    "parts": [
-      [
-        "Neue Medikamente",
-        68,
-        "2021 gab es einen ersten Hype um Psychedelika mit anschliessendem Absturz. Seit dem Einstieg von Eli Lilly und den Studienerfolgen 2026 ist die Aufmerksamkeit zurück. Helus Pharma ist kein Geheimtipp mehr."
-      ],
-      [
-        "Versorgung und Geräte",
-        30,
-        "Praxisketten und Kliniken gelten als langweilig. Dabei brauchen alle neuen Therapien betreute Sitzungen. Hier liegt nach meiner Einschätzung der weniger beachtete Teil."
-      ]
-    ],
-    "note": "Die Zeiger sind eine Einschätzung aus Nachrichtenlage und Übernahmen, keine Messung."
-  },
-  "ways": {
-    "items": [
-      [
-        "Die Schaufel-Verkäufer",
-        "Versorgung: verdient, egal welches Medikament gewinnt. Ruhiger.",
-        "LifeStance, UHS"
-      ],
-      [
-        "Der Favorit",
-        "Am nächsten an der Zulassung, aber aufwendige Behandlung.",
-        "Compass"
-      ],
-      [
-        "Der Herausforderer",
-        "Starke Daten, aber zweite Studie erst Ende 2027.",
-        "Helus"
-      ]
-    ],
-    "note": "Bei Wetten auf einzelne Medikamente ist ein Totalverlust möglich. Darum die Grenze von 1 % pro Wette."
-  },
-  "news": [
-    {
-      "title": "Helus Pharma hat frisches Geld geholt.",
-      "kind": "fakt",
-      "text": "Am 3. Dezember schloss die Firma eine Kapitalerhöhung über 143.8 Mio. USD ab, zwei Wochen nach den positiven Studienresultaten. Gut für die Kasse, schlecht für bestehende Aktionäre.",
-      "source": "helusQuote"
-    },
-    {
-      "title": "Das erste Psilocybin-Medikament liegt bei der Behörde.",
-      "kind": "fakt",
-      "text": "Compass Pathways hat das Zulassungsgesuch am 9. November eingereicht.",
-      "source": "cmps"
-    },
-    {
-      "title": "Der Zeitplan wackelt.",
-      "kind": "einschaetzung",
-      "text": "Laut Berichten wurde das beschleunigte Prüfverfahren der US-Behörde gestoppt. Bestätigt ist das nicht. Trifft es zu, verschieben sich Zulassungen um Monate."
-    }
+  "text": "Mentale Gesundheit ist eines der grössten ungelösten Probleme der Menschheit. 2026 ist das Jahr, in dem erstmals völlig neue Therapien vor der Zulassung stehen. Wer löst es, und wer verdient daran?"
+ },
+ "problem": {
+  "stats": [
+   [
+    "> 1 Mrd.",
+    "Menschen leben mit einer psychischen Erkrankung"
+   ],
+   [
+    "1 Bio. USD",
+    "kosten Depression und Angst die Weltwirtschaft pro Jahr"
+   ],
+   [
+    "2 %",
+    "der Gesundheitsbudgets fliessen in mentale Gesundheit, unverändert seit 2017"
+   ],
+   [
+    "13",
+    "Fachleute pro 100'000 Menschen (weltweiter Mittelwert)"
+   ]
   ],
-  "ideas": {
-    "helus": {
-      "name": "Helus Pharma",
-      "tick": "HELP · Nasdaq",
-      "cat": "wette",
-      "one": "Entwickelt einen Wirkstoff auf Basis von Psilocin gegen schwere Depression. Hiess bis Januar 2026 Cybin.",
-      "pro": "Die erste von zwei entscheidenden Studien war klar positiv: Nach 6 Wochen waren 51 % der Behandelten beschwerdefrei, mit Scheinmedikament 18 %. Die Wirkung setzte am zweiten Tag ein und hielt 12 Wochen.",
-      "con": "Die zweite Studie liefert erst Ende 2027 Resultate. Bis dahin kein Umsatz, dafür neue Aktien: Anfang Dezember 2026 hat die Firma 143.8 Mio. USD aufgenommen. Konkurrent Compass ist rund ein Jahr voraus.",
-      "facts": [
-        [
-          "Studie APPROACH, 222 Patienten: Verbesserung gegenüber Placebo",
-          "7.6 Punkte (MADRS), p < 0.0001",
-          "helus"
-        ],
-        [
-          "Zweite Studie EMBRACE, Resultat erwartet",
-          "4. Quartal 2027",
-          "helus"
-        ],
-        [
-          "Kurs am 4. Dezember 2026",
-          "8.77 USD",
-          "helusQuote"
-        ],
-        [
-          "Börsenwert",
-          "852 Mio. USD",
-          "helusQuote"
-        ],
-        [
-          "Kapitalerhöhung, abgeschlossen 3. Dezember 2026",
-          "143.8 Mio. USD",
-          "helusQuote"
-        ]
-      ],
-      "exit": "EMBRACE verfehlt das Hauptziel, oder die Behörde verlangt eine zusätzliche Studie.",
-      "next": "Resultat der Studie EMBRACE, 4. Quartal 2027",
-      "unknown": "Aktueller Kassenbestand und wie lange er reicht. Ob der Titel bei Saxo handelbar ist."
-    },
-    "compass": {
-      "name": "Compass Pathways",
-      "tick": "CMPS · Nasdaq",
-      "cat": "wette",
-      "one": "Am weitesten: Zulassungsgesuch für Psilocybin gegen therapieresistente Depression ist eingereicht.",
-      "pro": "Zwei positive Studien mit zusammen über 1000 Teilnehmern. Das Gesuch bei der US-Behörde ist seit November 2026 vollständig, die Firma rechnet mit dem Verkaufsstart im ersten Halbjahr 2027. Wer zuerst kommt, baut das Netz der Behandlungszentren.",
-      "con": "Eine Sitzung dauert 6 bis 8 Stunden unter Aufsicht, das ist teuer und schwer zu skalieren. Die Vergütung durch Krankenkassen ist ungeklärt. Das beschleunigte Prüfverfahren der Behörde wurde laut Berichten gestoppt, der Zeitplan ist damit unsicher.",
-      "facts": [
-        [
-          "Zulassungsgesuch vollständig eingereicht",
-          "9. November 2026",
-          "cmps"
-        ],
-        [
-          "Erwarteter Verkaufsstart laut Firma",
-          "1. Halbjahr 2027",
-          "cmps"
-        ],
-        [
-          "Dauer einer Behandlungssitzung",
-          "6 bis 8 Stunden",
-          "pt"
-        ]
-      ],
-      "exit": "Die Behörde lehnt ab oder verlangt weitere Studien. Oder ein Jahr nach Start übernehmen die grossen Krankenkassen die Kosten nicht.",
-      "next": "Entscheid der US-Arzneimittelbehörde, erwartet 2027",
-      "unknown": "Aktueller Kurs, Börsenwert und Kassenbestand. Handelbarkeit bei Saxo."
-    },
-    "definium": {
-      "name": "Definium Therapeutics",
-      "tick": "Ticker nicht geprüft",
-      "cat": "wette",
-      "one": "LSD als Schmelztablette gegen Depression, positive Studie der letzten Phase im Juni 2026.",
-      "pro": "Positive Resultate der entscheidenden Studie «Emerge» bei schwerer Depression. Ein dritter Wirkstoff neben Psilocybin und DMT, also eine eigene Chance.",
-      "con": "LSD wirkt lange, die Sitzungen dürften noch aufwendiger sein als bei der Konkurrenz. Zu Finanzen und Zeitplan habe ich noch keine geprüften Angaben.",
-      "facts": [
-        [
-          "Positive Resultate der Studie Emerge (Wirkstoff DT120)",
-          "22. Juni 2026",
-          "pt"
-        ]
-      ],
-      "exit": "Noch offen, zuerst Zahlen prüfen.",
-      "next": "Noch nicht recherchiert",
-      "unknown": "Fast alles Finanzielle: Börsenplatz, Kurs, Kasse, Zeitplan der Zulassung."
-    },
-    "lifestance": {
-      "name": "LifeStance Health",
-      "tick": "LFST · Nasdaq",
-      "cat": "kern",
-      "one": "Grosse US-Kette für ambulante Psychotherapie und Psychiatrie, vor Ort und per Video. Verdient bereits Geld.",
-      "pro": "Wächst mit der Nachfrage, ohne dass ein einzelnes Medikament gelingen muss: Umsatz plus 25 %, 8863 Therapeutinnen und Therapeuten, 2.7 Mio. Sitzungen im Quartal. Neue Therapien wie Psilocybin brauchen genau solche Praxen.",
-      "con": "Die Aktie stand im November nahe ihrem Höchst, das Wachstum kommt zunehmend über höhere Preise. Die Tarife bestimmen die Krankenkassen. Für 2027 belastet eine Umstellung der Praxis-Software.",
-      "facts": [
-        [
-          "Umsatz 3. Quartal 2026",
-          "455.9 Mio. USD (+25 %)",
-          "lfst"
-        ],
-        [
-          "Reingewinn 3. Quartal 2026",
-          "22.4 Mio. USD",
-          "lfst"
-        ],
-        [
-          "Therapeutinnen und Therapeuten",
-          "8863 (+11 %)",
-          "lfst"
-        ],
-        [
-          "Börsenwert im Juli 2026",
-          "rund 4.3 Mrd. USD",
-          "swst"
-        ]
-      ],
-      "exit": "Zwei Quartale in Folge sinkt die Zahl der Therapeuten, oder ein grosser Versicherer kürzt die Tarife deutlich.",
-      "next": "Jahreszahlen 2026, voraussichtlich Februar 2027",
-      "unknown": "Aktuelle Bewertung (Kurs-Gewinn-Verhältnis). Handelbarkeit bei Saxo."
-    },
-    "uhs": {
-      "name": "Universal Health Services",
-      "tick": "UHS · NYSE",
-      "cat": "kern",
-      "one": "Spitalkonzern mit grossem Psychiatrie-Teil, kauft den Online-Therapie-Anbieter Talkspace.",
-      "pro": "Verbindet stationäre Psychiatrie mit Online-Therapie: Talkspace bringt rund 6000 Therapeuten. Etabliert und breit abgestützt, also die ruhige Art, am Thema teilzuhaben.",
-      "con": "Mentale Gesundheit ist nur ein Teil des Geschäfts, das Thema wird verdünnt. Spitäler hängen stark an staatlichen Tarifen.",
-      "facts": [
-        [
-          "Kaufpreis für Talkspace",
-          "835 Mio. USD",
-          "bhb"
-        ],
-        [
-          "Therapeuten bei Talkspace",
-          "rund 6000",
-          "bhb"
-        ]
-      ],
-      "exit": "Der Psychiatrie-Teil wächst langsamer als das übrige Geschäft.",
-      "next": "Abschluss der Talkspace-Übernahme",
-      "unknown": "Ob die Übernahme abgeschlossen ist. Anteil der Psychiatrie am Gewinn. Aktuelle Bewertung."
-    },
-    "neuronetics": {
-      "name": "Neuronetics",
-      "tick": "STIM · Nasdaq",
-      "cat": "wette",
-      "one": "Stellt Geräte für Magnetstimulation gegen Depression her und betreibt eigene Kliniken.",
-      "pro": "Magnetstimulation wirkt ohne Medikament und ist zugelassen. Ein Aktionär drängt auf eine Aufspaltung in Geräte und Kliniken, das könnte Wert freilegen.",
-      "con": "Schwaches Wachstum, anhaltende Verluste, knappe Kasse und ein Wechsel in der Finanzleitung. Der Chef sagte selbst, man habe zuletzt unter den eigenen Möglichkeiten abgeschnitten.",
-      "facts": [
-        [
-          "Umsatz 1. Quartal 2026",
-          "34.5 Mio. USD (+8 %)",
-          "stim"
-        ],
-        [
-          "Verlust 1. Quartal 2026",
-          "10.8 Mio. USD",
-          "stim"
-        ],
-        [
-          "Kasse Ende März 2026",
-          "19 Mio. USD",
-          "stim"
-        ]
-      ],
-      "exit": "Neue Kapitalerhöhung ohne erkennbare Wende im Geschäft.",
-      "next": "Entscheid über die Aufspaltung",
-      "unknown": "Zahlen ab dem 2. Quartal 2026."
-    }
+  "sources": [
+   "who"
+  ],
+  "view": "Riesiger Bedarf, wenig Geld, zu wenig Fachleute. Die heutigen Medikamente wirken bei vielen Patienten nur teilweise und müssen täglich genommen werden. Wer eine Therapie findet, die schnell wirkt und mit wenig Personal auskommt, trifft auf einen fast leeren Markt."
+ },
+ "timeline": {
+  "items": [
+   [
+    "März 2019",
+    "Johnson & Johnson erhält die Zulassung für Spravato, einen Nasenspray gegen therapieresistente Depression. Der erste neue Ansatz seit Jahrzehnten."
+   ],
+   [
+    "Februar 2026",
+    "Compass Pathways meldet die zweite positive Studie mit Psilocybin."
+   ],
+   [
+    "April 2026",
+    "Eine Verfügung des US-Präsidenten soll Therapien gegen schwere psychische Erkrankungen beschleunigen."
+   ],
+   [
+    "Juni 2026",
+    "Definium meldet positive Resultate mit LSD bei Depression."
+   ],
+   [
+    "Juli 2026",
+    "Eli Lilly kündigt an, AtaiBeckley für bis zu 3.8 Mrd. USD zu kaufen. Der erste Pharmariese steigt ein."
+   ],
+   [
+    "November 2026",
+    "Compass reicht das Zulassungsgesuch ein. Helus Pharma meldet eine klar positive Studie."
+   ]
+  ],
+  "sources": [
+   "pt",
+   "cmps",
+   "helus"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Neue Medikamente",
+   "desc": "Psychedelische Wirkstoffe, die nach ein bis zwei Sitzungen wirken sollen. Hohes Risiko, hohe Chance.",
+   "ideas": [
+    "helus",
+    "compass",
+    "definium"
+   ],
+   "others": []
   },
-  "sources": {
-    "who": [
-      "WHO, 2. September 2025",
-      "https://www.who.int/news/item/02-09-2025-over-a-billion-people-living-with-mental-health-conditions-services-require-urgent-scale-up"
+  {
+   "name": "Versorgung",
+   "desc": "Praxen, Kliniken, Online-Therapie. Hier fehlen die Fachleute, und hier landen alle neuen Therapien.",
+   "ideas": [
+    "lifestance",
+    "uhs"
+   ],
+   "others": []
+  },
+  {
+   "name": "Geräte",
+   "desc": "Stimulation des Gehirns ohne Medikament.",
+   "ideas": [
+    "neuronetics"
+   ],
+   "others": []
+  },
+  {
+   "name": "Die Grossen",
+   "desc": "Etablierte Konzerne. Sie kaufen sich ein, sobald etwas funktioniert.",
+   "ideas": [],
+   "others": [
+    [
+     "Johnson & Johnson",
+     "Spravato, seit 2019 zugelassen"
     ],
-    "helus": [
-      "Helus Pharma, Medienmitteilung 16. November 2026",
-      "https://ir.helus.com/news-releases/news-release-details/helus-pharma-announces-positive-topline-results-phase-3-approach"
+    [
+     "Eli Lilly",
+     "kauft AtaiBeckley, damit nicht mehr einzeln investierbar"
     ],
-    "helusName": [
-      "SEC-Meldung zur Umbenennung, 5. Januar 2026",
-      "https://www.sec.gov/Archives/edgar/data/1833141/000183314126000002/helusrebrandprfinal.htm"
-    ],
-    "helusQuote": [
-      "Stock Titan, Kursübersicht HELP",
-      "https://www.stocktitan.net/overview/HELP/"
-    ],
-    "pt": [
-      "Psychiatric Times, 30. September 2026",
-      "https://www.psychiatrictimes.com/view/psychedelics-as-a-catalyst-for-change-the-evolving-competitive-landscape-in-depression"
-    ],
-    "cmps": [
-      "Psychiatric Times, 9. November 2026",
-      "https://www.psychiatrictimes.com/view/nda-submission-complete-comp360-psilocybin-for-treatment-resistant-depression"
-    ],
-    "lfst": [
-      "LifeStance, Quartalsbericht an die SEC, 5. November 2026",
-      "https://www.sec.gov/Archives/edgar/data/0001845257/000119312526447943/lfst-ex99_1.htm"
-    ],
-    "bhb": [
-      "Behavioral Health Business, 4. August 2026",
-      "https://bhbusiness.com/2026/08/04/5-mental-health-companies-to-watch-in-2026-and-beyond/"
-    ],
-    "stim": [
-      "Neuronetics, Telefonkonferenz 1. Quartal 2026 (Motley Fool)",
-      "https://www.fool.com/earnings/call-transcripts/2026/05/05/neuronetics-stim-q1-2026-earnings-transcript/"
-    ],
-    "swst": [
-      "Simply Wall St via Webull, Juli 2026",
-      "https://www.webull.com/news/15239914584826880"
+    [
+     "Axsome Therapeutics",
+     "Depressionsmittel Auvelity, Börsenwert rund 12 Mrd. USD"
     ]
+   ]
   }
+ ],
+ "hype": {
+  "lead": "Das Thema ist nicht mehr unentdeckt, aber gespalten.",
+  "parts": [
+   [
+    "Neue Medikamente",
+    68,
+    "2021 gab es einen ersten Hype um Psychedelika mit anschliessendem Absturz. Seit dem Einstieg von Eli Lilly und den Studienerfolgen 2026 ist die Aufmerksamkeit zurück. Helus Pharma ist kein Geheimtipp mehr."
+   ],
+   [
+    "Versorgung und Geräte",
+    30,
+    "Praxisketten und Kliniken gelten als langweilig. Dabei brauchen alle neuen Therapien betreute Sitzungen. Hier liegt nach meiner Einschätzung der weniger beachtete Teil."
+   ]
+  ],
+  "note": "Die Zeiger sind eine Einschätzung aus Nachrichtenlage und Übernahmen, keine Messung."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die Schaufel-Verkäufer",
+    "Versorgung: verdient, egal welches Medikament gewinnt. Ruhiger.",
+    "LifeStance, UHS"
+   ],
+   [
+    "Der Favorit",
+    "Am nächsten an der Zulassung, aber aufwendige Behandlung.",
+    "Compass"
+   ],
+   [
+    "Der Herausforderer",
+    "Starke Daten, aber zweite Studie erst Ende 2027.",
+    "Helus"
+   ]
+  ],
+  "note": "Bei Wetten auf einzelne Medikamente ist ein Totalverlust möglich. Darum die Grenze von 1 % pro Wette."
+ },
+ "news": [
+  {
+   "title": "Helus Pharma hat frisches Geld geholt.",
+   "kind": "fakt",
+   "text": "Am 3. Dezember schloss die Firma eine Kapitalerhöhung über 143.8 Mio. USD ab, zwei Wochen nach den positiven Studienresultaten. Gut für die Kasse, schlecht für bestehende Aktionäre.",
+   "source": "helusQuote"
+  },
+  {
+   "title": "Das erste Psilocybin-Medikament liegt bei der Behörde.",
+   "kind": "fakt",
+   "text": "Compass Pathways hat das Zulassungsgesuch am 9. November eingereicht.",
+   "source": "cmps"
+  },
+  {
+   "title": "Der Zeitplan wackelt.",
+   "kind": "einschaetzung",
+   "text": "Laut Berichten wurde das beschleunigte Prüfverfahren der US-Behörde gestoppt. Bestätigt ist das nicht. Trifft es zu, verschieben sich Zulassungen um Monate."
+  }
+ ],
+ "ideas": {
+  "helus": {
+   "name": "Helus Pharma",
+   "tick": "HELP · Nasdaq",
+   "cat": "wette",
+   "one": "Entwickelt einen Wirkstoff auf Basis von Psilocin gegen schwere Depression. Hiess bis Januar 2026 Cybin.",
+   "pro": "Die erste von zwei entscheidenden Studien war klar positiv: Nach 6 Wochen waren 51 % der Behandelten beschwerdefrei, mit Scheinmedikament 18 %. Die Wirkung setzte am zweiten Tag ein und hielt 12 Wochen.",
+   "con": "Die zweite Studie liefert erst Ende 2027 Resultate. Bis dahin kein Umsatz, dafür neue Aktien: Anfang Dezember 2026 hat die Firma 143.8 Mio. USD aufgenommen. Konkurrent Compass ist rund ein Jahr voraus.",
+   "facts": [
+    [
+     "Studie APPROACH, 222 Patienten: Verbesserung gegenüber Placebo",
+     "7.6 Punkte (MADRS), p < 0.0001",
+     "helus"
+    ],
+    [
+     "Zweite Studie EMBRACE, Resultat erwartet",
+     "4. Quartal 2027",
+     "helus"
+    ],
+    [
+     "Kurs am 4. Dezember 2026",
+     "8.77 USD",
+     "helusQuote"
+    ],
+    [
+     "Börsenwert",
+     "852 Mio. USD",
+     "helusQuote"
+    ],
+    [
+     "Kapitalerhöhung, abgeschlossen 3. Dezember 2026",
+     "143.8 Mio. USD",
+     "helusQuote"
+    ]
+   ],
+   "exit": "EMBRACE verfehlt das Hauptziel, oder die Behörde verlangt eine zusätzliche Studie.",
+   "next": "Resultat der Studie EMBRACE, 4. Quartal 2027",
+   "unknown": "Aktueller Kassenbestand und wie lange er reicht. Ob der Titel bei Saxo handelbar ist."
+  },
+  "compass": {
+   "name": "Compass Pathways",
+   "tick": "CMPS · Nasdaq",
+   "cat": "wette",
+   "one": "Am weitesten: Zulassungsgesuch für Psilocybin gegen therapieresistente Depression ist eingereicht.",
+   "pro": "Zwei positive Studien mit zusammen über 1000 Teilnehmern. Das Gesuch bei der US-Behörde ist seit November 2026 vollständig, die Firma rechnet mit dem Verkaufsstart im ersten Halbjahr 2027. Wer zuerst kommt, baut das Netz der Behandlungszentren.",
+   "con": "Eine Sitzung dauert 6 bis 8 Stunden unter Aufsicht, das ist teuer und schwer zu skalieren. Die Vergütung durch Krankenkassen ist ungeklärt. Das beschleunigte Prüfverfahren der Behörde wurde laut Berichten gestoppt, der Zeitplan ist damit unsicher.",
+   "facts": [
+    [
+     "Zulassungsgesuch vollständig eingereicht",
+     "9. November 2026",
+     "cmps"
+    ],
+    [
+     "Erwarteter Verkaufsstart laut Firma",
+     "1. Halbjahr 2027",
+     "cmps"
+    ],
+    [
+     "Dauer einer Behandlungssitzung",
+     "6 bis 8 Stunden",
+     "pt"
+    ]
+   ],
+   "exit": "Die Behörde lehnt ab oder verlangt weitere Studien. Oder ein Jahr nach Start übernehmen die grossen Krankenkassen die Kosten nicht.",
+   "next": "Entscheid der US-Arzneimittelbehörde, erwartet 2027",
+   "unknown": "Aktueller Kurs, Börsenwert und Kassenbestand. Handelbarkeit bei Saxo."
+  },
+  "definium": {
+   "name": "Definium Therapeutics",
+   "tick": "Ticker nicht geprüft",
+   "cat": "wette",
+   "one": "LSD als Schmelztablette gegen Depression, positive Studie der letzten Phase im Juni 2026.",
+   "pro": "Positive Resultate der entscheidenden Studie «Emerge» bei schwerer Depression. Ein dritter Wirkstoff neben Psilocybin und DMT, also eine eigene Chance.",
+   "con": "LSD wirkt lange, die Sitzungen dürften noch aufwendiger sein als bei der Konkurrenz. Zu Finanzen und Zeitplan habe ich noch keine geprüften Angaben.",
+   "facts": [
+    [
+     "Positive Resultate der Studie Emerge (Wirkstoff DT120)",
+     "22. Juni 2026",
+     "pt"
+    ]
+   ],
+   "exit": "Noch offen, zuerst Zahlen prüfen.",
+   "next": "Noch nicht recherchiert",
+   "unknown": "Fast alles Finanzielle: Börsenplatz, Kurs, Kasse, Zeitplan der Zulassung."
+  },
+  "lifestance": {
+   "name": "LifeStance Health",
+   "tick": "LFST · Nasdaq",
+   "cat": "kern",
+   "one": "Grosse US-Kette für ambulante Psychotherapie und Psychiatrie, vor Ort und per Video. Verdient bereits Geld.",
+   "pro": "Wächst mit der Nachfrage, ohne dass ein einzelnes Medikament gelingen muss: Umsatz plus 25 %, 8863 Therapeutinnen und Therapeuten, 2.7 Mio. Sitzungen im Quartal. Neue Therapien wie Psilocybin brauchen genau solche Praxen.",
+   "con": "Die Aktie stand im November nahe ihrem Höchst, das Wachstum kommt zunehmend über höhere Preise. Die Tarife bestimmen die Krankenkassen. Für 2027 belastet eine Umstellung der Praxis-Software.",
+   "facts": [
+    [
+     "Umsatz 3. Quartal 2026",
+     "455.9 Mio. USD (+25 %)",
+     "lfst"
+    ],
+    [
+     "Reingewinn 3. Quartal 2026",
+     "22.4 Mio. USD",
+     "lfst"
+    ],
+    [
+     "Therapeutinnen und Therapeuten",
+     "8863 (+11 %)",
+     "lfst"
+    ],
+    [
+     "Börsenwert im Juli 2026",
+     "rund 4.3 Mrd. USD",
+     "swst"
+    ]
+   ],
+   "exit": "Zwei Quartale in Folge sinkt die Zahl der Therapeuten, oder ein grosser Versicherer kürzt die Tarife deutlich.",
+   "next": "Jahreszahlen 2026, voraussichtlich Februar 2027",
+   "unknown": "Aktuelle Bewertung (Kurs-Gewinn-Verhältnis). Handelbarkeit bei Saxo."
+  },
+  "uhs": {
+   "name": "Universal Health Services",
+   "tick": "UHS · NYSE",
+   "cat": "kern",
+   "one": "Spitalkonzern mit grossem Psychiatrie-Teil, kauft den Online-Therapie-Anbieter Talkspace.",
+   "pro": "Verbindet stationäre Psychiatrie mit Online-Therapie: Talkspace bringt rund 6000 Therapeuten. Etabliert und breit abgestützt, also die ruhige Art, am Thema teilzuhaben.",
+   "con": "Mentale Gesundheit ist nur ein Teil des Geschäfts, das Thema wird verdünnt. Spitäler hängen stark an staatlichen Tarifen.",
+   "facts": [
+    [
+     "Kaufpreis für Talkspace",
+     "835 Mio. USD",
+     "bhb"
+    ],
+    [
+     "Therapeuten bei Talkspace",
+     "rund 6000",
+     "bhb"
+    ]
+   ],
+   "exit": "Der Psychiatrie-Teil wächst langsamer als das übrige Geschäft.",
+   "next": "Abschluss der Talkspace-Übernahme",
+   "unknown": "Ob die Übernahme abgeschlossen ist. Anteil der Psychiatrie am Gewinn. Aktuelle Bewertung."
+  },
+  "neuronetics": {
+   "name": "Neuronetics",
+   "tick": "STIM · Nasdaq",
+   "cat": "wette",
+   "one": "Stellt Geräte für Magnetstimulation gegen Depression her und betreibt eigene Kliniken.",
+   "pro": "Magnetstimulation wirkt ohne Medikament und ist zugelassen. Ein Aktionär drängt auf eine Aufspaltung in Geräte und Kliniken, das könnte Wert freilegen.",
+   "con": "Schwaches Wachstum, anhaltende Verluste, knappe Kasse und ein Wechsel in der Finanzleitung. Der Chef sagte selbst, man habe zuletzt unter den eigenen Möglichkeiten abgeschnitten.",
+   "facts": [
+    [
+     "Umsatz 1. Quartal 2026",
+     "34.5 Mio. USD (+8 %)",
+     "stim"
+    ],
+    [
+     "Verlust 1. Quartal 2026",
+     "10.8 Mio. USD",
+     "stim"
+    ],
+    [
+     "Kasse Ende März 2026",
+     "19 Mio. USD",
+     "stim"
+    ]
+   ],
+   "exit": "Neue Kapitalerhöhung ohne erkennbare Wende im Geschäft.",
+   "next": "Entscheid über die Aufspaltung",
+   "unknown": "Zahlen ab dem 2. Quartal 2026."
+  }
+ },
+ "sources": {
+  "who": [
+   "WHO, 2. September 2025",
+   "https://www.who.int/news/item/02-09-2025-over-a-billion-people-living-with-mental-health-conditions-services-require-urgent-scale-up"
+  ],
+  "helus": [
+   "Helus Pharma, Medienmitteilung 16. November 2026",
+   "https://ir.helus.com/news-releases/news-release-details/helus-pharma-announces-positive-topline-results-phase-3-approach"
+  ],
+  "helusName": [
+   "SEC-Meldung zur Umbenennung, 5. Januar 2026",
+   "https://www.sec.gov/Archives/edgar/data/1833141/000183314126000002/helusrebrandprfinal.htm"
+  ],
+  "helusQuote": [
+   "Stock Titan, Kursübersicht HELP",
+   "https://www.stocktitan.net/overview/HELP/"
+  ],
+  "pt": [
+   "Psychiatric Times, 30. September 2026",
+   "https://www.psychiatrictimes.com/view/psychedelics-as-a-catalyst-for-change-the-evolving-competitive-landscape-in-depression"
+  ],
+  "cmps": [
+   "Psychiatric Times, 9. November 2026",
+   "https://www.psychiatrictimes.com/view/nda-submission-complete-comp360-psilocybin-for-treatment-resistant-depression"
+  ],
+  "lfst": [
+   "LifeStance, Quartalsbericht an die SEC, 5. November 2026",
+   "https://www.sec.gov/Archives/edgar/data/0001845257/000119312526447943/lfst-ex99_1.htm"
+  ],
+  "bhb": [
+   "Behavioral Health Business, 4. August 2026",
+   "https://bhbusiness.com/2026/08/04/5-mental-health-companies-to-watch-in-2026-and-beyond/"
+  ],
+  "stim": [
+   "Neuronetics, Telefonkonferenz 1. Quartal 2026 (Motley Fool)",
+   "https://www.fool.com/earnings/call-transcripts/2026/05/05/neuronetics-stim-q1-2026-earnings-transcript/"
+  ],
+  "swst": [
+   "Simply Wall St via Webull, Juli 2026",
+   "https://www.webull.com/news/15239914584826880"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-06",
+  "note": "Vier der zehn Firmen haben keinen Umsatz. Ihre Punktzahl ist deshalb wenig aussagekräftig, sie misst nur Hoffnung. Helus und Definium sind punktgleich.",
+  "stocks": [
+   {
+    "id": "axsome",
+    "name": "Axsome Therapeutics",
+    "tick": "AXSM · Nasdaq",
+    "role": "Zugelassene Medikamente gegen Depression",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/axsm/forecast/",
+    "s": {
+     "wachstum": 25,
+     "bewertung": 25,
+     "analysten": 24,
+     "themenbezug": 20,
+     "total": 94
+    },
+    "date": "2026-10-26",
+    "price": 144.06,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 22,
+    "target": 280.33,
+    "low": 245,
+    "high": 380,
+    "upside": 94.59,
+    "sb": 18,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "revG": 49.09,
+    "revG2": 59.2,
+    "epsG": 14.12,
+    "epsG2": 223.8,
+    "fpe": 39.0
+   },
+   {
+    "id": "helus",
+    "name": "Helus Pharma",
+    "tick": "HELP · Nasdaq",
+    "role": "Psilocin gegen Depression, vor Zulassung",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/help/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 59
+    },
+    "date": "2026-10-23",
+    "price": 10.36,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 11,
+    "target": 41.4,
+    "low": 15.15,
+    "high": 70.32,
+    "upside": 299.61,
+    "sb": 10,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": 30.57,
+    "epsG2": 39.93,
+    "fpe": null
+   },
+   {
+    "id": "definium",
+    "name": "Definium Therapeutics",
+    "tick": "MNMD · Nasdaq",
+    "role": "LSD-Tablette gegen Depression",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/mnmd/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 59
+    },
+    "date": "2026-12-05",
+    "price": 35.81,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 19,
+    "target": 72.83,
+    "low": 55,
+    "high": 91,
+    "upside": 103.38,
+    "sb": 14,
+    "buy": 5,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "ghresearch",
+    "name": "GH Research",
+    "tick": "GHRS · Nasdaq",
+    "role": "Inhalierbares DMT, vor entscheidenden Studien",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/ghrs/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 59
+    },
+    "date": "2026-08-31",
+    "price": 27.28,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 9,
+    "target": 42.89,
+    "low": 38,
+    "high": 65,
+    "upside": 57.22,
+    "sb": 7,
+    "buy": 2,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": -48.1,
+    "epsG2": -58.12,
+    "fpe": null
+   },
+   {
+    "id": "lifestance",
+    "name": "LifeStance Health",
+    "tick": "LFST · Nasdaq",
+    "role": "Ambulante Psychotherapie und Psychiatrie",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/lfst/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 12,
+     "analysten": 15,
+     "themenbezug": 25,
+     "total": 58
+    },
+    "date": "2026-10-15",
+    "price": 12.56,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 11,
+    "target": 14.4,
+    "low": 12,
+    "high": 18,
+    "upside": 14.65,
+    "sb": 7,
+    "buy": 2,
+    "hold": 2,
+    "sell": 0,
+    "revG": 19.96,
+    "revG2": 14.48,
+    "epsG": 97.1,
+    "epsG2": 19.82,
+    "fpe": 34.94
+   },
+   {
+    "id": "compass",
+    "name": "Compass Pathways",
+    "tick": "CMPS · Nasdaq",
+    "role": "Psilocybin, Zulassungsgesuch eingereicht",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/cmps/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 24,
+     "themenbezug": 25,
+     "total": 58
+    },
+    "date": "2026-10-16",
+    "price": 10.75,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 16,
+    "target": 23.75,
+    "low": 13,
+    "high": 65,
+    "upside": 120.93,
+    "sb": 12,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "neuronetics",
+    "name": "Neuronetics",
+    "tick": "STIM · Nasdaq",
+    "role": "Magnetstimulation, eigene Kliniken",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/stim/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 57
+    },
+    "date": "2026-12-03",
+    "price": 1.64,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 5,
+    "target": 5.75,
+    "low": 4,
+    "high": 7,
+    "upside": 250.61,
+    "sb": 4,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": 8.77,
+    "revG2": 9.1,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "acadia",
+    "name": "Acadia Healthcare",
+    "tick": "ACHC · Nasdaq",
+    "role": "Psychiatrische Kliniken",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/achc/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 19,
+     "analysten": 10,
+     "themenbezug": 25,
+     "total": 56
+    },
+    "date": "2026-09-28",
+    "price": 31.9,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 14,
+    "target": 33.79,
+    "low": 17,
+    "high": 41,
+    "upside": 5.92,
+    "sb": 6,
+    "buy": 2,
+    "hold": 5,
+    "sell": 1,
+    "revG": 3.48,
+    "revG2": 5.84,
+    "epsG": -22.36,
+    "epsG2": 18.93,
+    "fpe": 20.54
+   },
+   {
+    "id": "uhs",
+    "name": "Universal Health Services",
+    "tick": "UHS · NYSE",
+    "role": "Spitäler und Psychiatrie, kauft Talkspace",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/uhs/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 17,
+     "analysten": 5,
+     "themenbezug": 15,
+     "total": 39
+    },
+    "date": "2026-10-07",
+    "price": 186.89,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 196.12,
+    "low": 166,
+    "high": 290,
+    "upside": 4.94,
+    "sb": 6,
+    "buy": 0,
+    "hold": 13,
+    "sell": 1,
+    "revG": 7.12,
+    "revG2": 4.8,
+    "epsG": 3.39,
+    "epsG2": 6.28,
+    "fpe": 8.32
+   },
+   {
+    "id": "jnj",
+    "name": "Johnson & Johnson",
+    "tick": "JNJ · NYSE",
+    "role": "Spravato, breiter Pharmakonzern",
+    "purity": 1,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/jnj/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 0,
+     "analysten": 12,
+     "themenbezug": 5,
+     "total": 19
+    },
+    "date": "2026-10-26",
+    "price": 266.48,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 23,
+    "target": 279.41,
+    "low": 190,
+    "high": 320,
+    "upside": 4.85,
+    "sb": 11,
+    "buy": 5,
+    "hold": 6,
+    "sell": 0,
+    "revG": 7.46,
+    "revG2": 6.5,
+    "epsG": 3.05,
+    "epsG2": 4.48,
+    "fpe": 23.96
+   }
+  ],
+  "top3": [
+   {
+    "id": "axsome",
+    "why": "Einziger Titel im Feld mit zugelassenen Medikamenten, starkem Wachstum und messbarer Bewertung. Gegenargument: Der erwartete Gewinnsprung von über 200 % im nächsten Jahr ist eine Schätzung, kein Ergebnis."
+   },
+   {
+    "id": "helus",
+    "why": "Dein eigener Kandidat. Punktgleich mit Definium, alle 11 Analysten raten zum Kauf. Gegenargument: Kein Umsatz. Die Punktzahl stammt nur aus Analystenoptimismus und Themenbezug. Eine gescheiterte Studie kann den Kurs halbieren."
+   },
+   {
+    "id": "lifestance",
+    "why": "Macht schon heute Umsatz mit Therapieplätzen, unabhängig von einer Medikamentenzulassung. Gegenargument: Tiefe Margen, abhängig von den Tarifen der US-Krankenkassen."
+   }
+  ]
+ }
 }

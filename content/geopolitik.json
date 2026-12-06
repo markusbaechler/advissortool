@@ -1,325 +1,685 @@
 {
-  "id": "geopolitik",
-  "title": "Krieg und geopolitische Unsicherheit",
-  "asOf": "2026-12-06",
-  "hero": {
-    "lines": [
-      "Die Auftragsbücher sind voll.",
-      "Die Kurse haben sich halbiert."
-    ],
-    "text": "Die Welt rüstet so stark auf wie seit Jahrzehnten nicht. Trotzdem hat Europas bekannteste Rüstungsaktie 2026 rund die Hälfte ihres Werts verloren. Ist der Hype vorbei, oder entsteht hier gerade eine Gelegenheit? Und was schützt ein Portfolio wirklich?"
-  },
-  "problem": {
-    "stats": [
-      [
-        "2.9 Bio. USD",
-        "weltweite Militärausgaben 2025, ein Rekord und der elfte Anstieg in Folge"
-      ],
-      [
-        "+14 %",
-        "Europa 2025, der schnellste Anstieg der europäischen NATO-Staaten seit 1953"
-      ],
-      [
-        "+33 %",
-        "deutsches Verteidigungsbudget 2027 gegenüber 2026 (109.7 Mrd. EUR)"
-      ],
-      [
-        "1/3",
-        "der europäischen Drohnenabwehr-Programme werden laut EU-Agentur bis 2030 geliefert"
-      ]
-    ],
-    "sources": [
-      "sipri",
-      "macro"
-    ],
-    "view": "Das Geld ist bewilligt, das Problem ist die Lieferung. Fabriken, Fachkräfte und Zulieferteile fehlen. Wer liefern kann, verdient. Wer nur Aufträge sammelt, enttäuscht. Daneben stellt sich für jedes Portfolio die Frage nach dem Schutz: Kriege und Sanktionen treffen Märkte plötzlich, und vorhersagen lassen sie sich nicht."
-  },
-  "timeline": {
-    "items": [
-      [
-        "2025",
-        "Die Rheinmetall-Aktie steigt um 154 %. Europäische Rüstungsaktien kosten Anfang 2026 rund das 29-Fache des erwarteten Gewinns, nahe am Rekord."
-      ],
-      [
-        "Frühjahr 2026",
-        "Ein Krieg mit Iran belastet die Märkte. Entgegen der Erwartung fallen Rüstungsaktien, Fonds bauen Positionen ab."
-      ],
-      [
-        "April 2026",
-        "SIPRI meldet Rekordausgaben von fast 2.9 Bio. USD. Deutschland steigert um 24 %."
-      ],
-      [
-        "5. November 2026",
-        "Rheinmetall senkt die Prognose, die Aktie fällt an einem Tag um 16 %. Laut J.P. Morgan war es die fünfte Warnung in elf Monaten."
-      ],
-      [
-        "11. November 2026",
-        "Gespräche zur Ukraine in Abu Dhabi enden ohne Durchbruch."
-      ],
-      [
-        "27. November 2026",
-        "Der Bundestag beschliesst das Budget 2027 mit 109.7 Mrd. EUR für Verteidigung."
-      ]
-    ],
-    "sources": [
-      "macro",
-      "sipri",
-      "devere"
-    ]
-  },
-  "lanes": [
-    {
-      "name": "Die Gefallenen",
-      "desc": "Grosse Namen mit vollen Büchern und enttäuschender Lieferung.",
-      "ideas": [
-        "rheinmetall"
-      ],
-      "others": [
-        [
-          "Leonardo (Italien)",
-          "rund 8 % im Minus bis Oktober, trotz erhöhter Auftragsprognose"
-        ]
-      ]
-    },
-    {
-      "name": "Die Lieferfähigen",
-      "desc": "Firmen, die 2026 gehalten haben, was sie versprachen.",
-      "ideas": [
-        "bae",
-        "kongsberg"
-      ],
-      "others": []
-    },
-    {
-      "name": "Sensoren und Abwehr",
-      "desc": "Radar, Elektronik, Drohnenabwehr: Hier ist der Rückstand am grössten.",
-      "ideas": [
-        "hensoldt"
-      ],
-      "others": [
-        [
-          "Drohnen und Robotik",
-          "siehe Thema «Humanoide Roboter»: gleiche Zulieferer"
-        ]
-      ]
-    },
-    {
-      "name": "Schutz fürs Portfolio",
-      "desc": "Kein Geschäft mit dem Krieg, sondern eine Versicherung gegen ihn.",
-      "ideas": [
-        "gold"
-      ],
-      "others": [
-        [
-          "Liquidität in CHF",
-          "dein Puffer im Fundament, der Franken gilt als Fluchtwährung"
-        ]
-      ]
-    }
+ "id": "geopolitik",
+ "title": "Krieg und geopolitische Unsicherheit",
+ "asOf": "2026-12-06",
+ "hero": {
+  "lines": [
+   "Die Auftragsbücher sind voll.",
+   "Die Kurse haben sich halbiert."
   ],
-  "hype": {
-    "lead": "Bei Rüstung ist die Luft raus, bei Gold nicht.",
-    "parts": [
-      [
-        "Rüstungsaktien Europa",
-        50,
-        "Die Bewertung fiel von rund dem 29-Fachen auf rund das 20-Fache des erwarteten Gewinns. Rheinmetall hat sich seit Januar etwa halbiert. Der Hype von 2025 ist vorbei, die Budgets steigen aber weiter. Das ist die Lage, in der Gelegenheiten entstehen können, sofern die Firmen liefern."
-      ],
-      [
-        "Gold",
-        85,
-        "Gold ist von 2023 bis 2026 um rund 150 % gestiegen und lag im Mai 2026 bei 4400 bis 4700 USD pro Unze. Notenbanken kaufen weiter. Als Versicherung taugt es, günstig ist es nicht."
-      ]
-    ],
-    "note": "Die Zeiger sind eine Einschätzung aus Bewertungen und Kursverlauf, keine Messung."
-  },
-  "ways": {
-    "items": [
-      [
-        "Die Gegenwette",
-        "Auf die Erholung eines gefallenen Marktführers setzen. Braucht Geduld und Nerven.",
-        "Rheinmetall"
-      ],
-      [
-        "Die Verlässlichen",
-        "Firmen, die liefern. Weniger Absturz, weniger Erholungspotenzial.",
-        "BAE Systems, Kongsberg"
-      ],
-      [
-        "Die Versicherung",
-        "Schützt das Ganze, statt am Krieg zu verdienen.",
-        "Gold, Liquidität"
-      ]
-    ],
-    "note": "Du wolltest Rüstung nur indirekt abdecken. Dieses Dossier zeigt die direkte Variante zum Vergleich. Der Entscheid liegt bei dir. Ein Friedensschluss in der Ukraine kann die Kurse kurzfristig stark drücken."
-  },
-  "news": [
-    {
-      "title": "Rheinmetall: Aufträge auf Rekord, Aktie halbiert.",
-      "kind": "fakt",
-      "text": "Der Auftragsbestand stieg bis Ende September auf 78 Mrd. EUR. Die Aktie fiel am 5. November um 16 % auf den tiefsten Stand seit Februar 2025.",
-      "source": "macro"
-    },
-    {
-      "title": "Deutschland erhöht das Verteidigungsbudget um ein Drittel.",
-      "kind": "fakt",
-      "text": "Der Bundestag hat am 27. November 109.7 Mrd. EUR für 2027 beschlossen.",
-      "source": "macro"
-    }
+  "text": "Die Welt rüstet so stark auf wie seit Jahrzehnten nicht. Trotzdem hat Europas bekannteste Rüstungsaktie 2026 rund die Hälfte ihres Werts verloren. Ist der Hype vorbei, oder entsteht hier gerade eine Gelegenheit? Und was schützt ein Portfolio wirklich?"
+ },
+ "problem": {
+  "stats": [
+   [
+    "2.9 Bio. USD",
+    "weltweite Militärausgaben 2025, ein Rekord und der elfte Anstieg in Folge"
+   ],
+   [
+    "+14 %",
+    "Europa 2025, der schnellste Anstieg der europäischen NATO-Staaten seit 1953"
+   ],
+   [
+    "+33 %",
+    "deutsches Verteidigungsbudget 2027 gegenüber 2026 (109.7 Mrd. EUR)"
+   ],
+   [
+    "1/3",
+    "der europäischen Drohnenabwehr-Programme werden laut EU-Agentur bis 2030 geliefert"
+   ]
   ],
-  "ideas": {
-    "rheinmetall": {
-      "name": "Rheinmetall",
-      "tick": "RHM · Xetra",
-      "cat": "wette",
-      "one": "Deutschlands grösster Rüstungskonzern: Munition, Panzer, Flugabwehr.",
-      "pro": "Der Auftragsbestand ist bis September 2026 auf 78 Mrd. EUR gestiegen, das deutsche Budget wächst 2027 um ein Drittel. Der Betriebsgewinn stieg im 3. Quartal um 62 %. Die Aktie notierte im Oktober unter dem tiefsten Kursziel aller Analysten.",
-      "con": "Fünf Umsatz- oder Gewinnwarnungen in elf Monaten. Projekte verzögern sich, in neun Monaten flossen 1.7 Mrd. EUR aus der Kasse. Das Problem ist die Ausführung, und die hat das Management noch nicht im Griff.",
-      "facts": [
-        [
-          "Auftragsbestand Ende September 2026",
-          "78 Mrd. EUR",
-          "macro"
-        ],
-        [
-          "Umsatzprognose 2026, gesenkt am 4. November",
-          "rund 13.2 Mrd. EUR",
-          "macro"
-        ],
-        [
-          "Kurs seit Januar 2026",
-          "rund halbiert",
-          "macro"
-        ],
-        [
-          "Mittelabfluss in neun Monaten",
-          "1.7 Mrd. EUR",
-          "macro"
-        ]
-      ],
-      "exit": "Eine weitere Prognosesenkung im Jahr 2027, oder der Mittelabfluss hält an.",
-      "next": "Jahreszahlen 2026 und Ausblick 2027, Frühjahr 2027",
-      "unknown": "Aktueller Kurs und Bewertung. Ob die Verzögerungen aufgeholt werden."
-    },
-    "bae": {
-      "name": "BAE Systems",
-      "tick": "London · Kürzel nicht geprüft",
-      "cat": "kern",
-      "one": "Britischer Rüstungskonzern mit breitem Geschäft: Flugzeuge, Schiffe, U-Boote, Elektronik.",
-      "pro": "Die Ausnahme im Sektor: bis Oktober rund 7 % im Plus. Rekord-Auftragsbestand von 84 Mrd. Pfund, Umsatz plus 9 %. Stark in den USA und Grossbritannien, also weniger abhängig von einem einzelnen Budget.",
-      "con": "Gilt als teuer. Grossbritannien steht unter Spardruck. Wer verlässlich liefert, hat weniger Erholungspotenzial.",
-      "facts": [
-        [
-          "Auftragsbestand (Halbjahresbericht 2026)",
-          "84 Mrd. Pfund",
-          "devere"
-        ],
-        [
-          "Umsatz 1. Halbjahr 2026",
-          "15.8 Mrd. Pfund (+9 %)",
-          "devere"
-        ],
-        [
-          "Kurs Mitte Oktober 2026",
-          "rund 1876 Pence, 20 % unter dem Rekord",
-          "devere"
-        ]
-      ],
-      "exit": "Der Auftragsbestand sinkt, oder Grossbritannien kürzt grosse Programme.",
-      "next": "Jahreszahlen 2026, Februar 2027",
-      "unknown": "Aktueller Kurs und Bewertung."
-    },
-    "kongsberg": {
-      "name": "Kongsberg",
-      "tick": "Oslo · Kürzel nicht geprüft",
-      "cat": "kern",
-      "one": "Norwegischer Hersteller von Flugabwehr, Lenkwaffen und Marinetechnik.",
-      "pro": "Die Bestellungen im 3. Quartal waren mehr als doppelt so hoch wie der Umsatz. Flugabwehr ist nach den Erfahrungen in der Ukraine der dringendste Bedarf in Europa.",
-      "con": "Der Kurs hängt wie der ganze Sektor an Schlagzeilen zu Friedensgesprächen. Hohe Erwartungen an das Wachstum.",
-      "facts": [
-        [
-          "Bestellungen 3. Quartal 2026",
-          "23.3 Mrd. NOK, Vorjahr 9.5 Mrd. NOK",
-          "macro"
-        ],
-        [
-          "Auftragsbestand",
-          "174.2 Mrd. NOK",
-          "macro"
-        ]
-      ],
-      "exit": "Das Verhältnis von Bestellungen zu Umsatz fällt unter 1.",
-      "next": "Jahreszahlen 2026, Februar 2027",
-      "unknown": "Kurs, Gewinn und Bewertung. Handelbarkeit bei Saxo."
-    },
-    "hensoldt": {
-      "name": "Hensoldt",
-      "tick": "Xetra · Kürzel nicht geprüft",
-      "cat": "wette",
-      "one": "Deutscher Spezialist für Radar und Sensoren, die Augen und Ohren moderner Waffensysteme.",
-      "pro": "Der Auftragseingang hat sich im 1. Halbjahr 2026 auf 2.8 Mrd. EUR verdoppelt, der Auftragsbestand liegt über 10 Mrd. EUR. Sensoren stecken in fast jedem neuen System, auch in der Drohnenabwehr.",
-      "con": "Kleiner und stärker vom deutschen Budget abhängig als die Grossen. Muss die Produktion stark ausbauen, gleiches Lieferrisiko wie bei Rheinmetall.",
-      "facts": [
-        [
-          "Auftragseingang 1. Halbjahr 2026",
-          "2.8 Mrd. EUR, verdoppelt",
-          "macro"
-        ],
-        [
-          "Auftragsbestand",
-          "über 10 Mrd. EUR",
-          "macro"
-        ]
-      ],
-      "exit": "Lieferverzögerungen führen zu einer Prognosesenkung.",
-      "next": "Jahreszahlen 2026, Frühjahr 2027",
-      "unknown": "Kurs, Gewinn und Bewertung."
-    },
-    "gold": {
-      "name": "Gold",
-      "tick": "physisch hinterlegter ETF",
-      "cat": "fundament",
-      "one": "Die klassische Versicherung gegen Krisen. In deinem Fundament mit 5 % vorgesehen.",
-      "pro": "Notenbanken kauften im 1. Quartal 2026 netto 244 Tonnen, mehr als im Fünfjahresschnitt. Sanktionen und Blockbildung treiben Länder weg vom Dollar. Gold hängt an keiner Firma und keinem Staat.",
-      "con": "Nach rund 150 % Anstieg seit 2023 teuer. Gold wirft keinen Ertrag ab. Im März 2026 gab es Rekordabflüsse aus westlichen Gold-Fonds, die Schwankungen sind gross.",
-      "facts": [
-        [
-          "Preis im Mai 2026",
-          "4400 bis 4700 USD pro Unze",
-          "ssga"
-        ],
-        [
-          "Käufe der Notenbanken, 1. Quartal 2026",
-          "244 Tonnen netto",
-          "ssga"
-        ],
-        [
-          "Basisszenario State Street für Ende 2026",
-          "4750 bis 5500 USD",
-          "ssga"
-        ]
-      ],
-      "exit": "Keine Schwelle: Gold ist Versicherung, kein Renditetreiber. Anteil über die Aufteilung im Fundament steuern.",
-      "next": "Halbjährliche Prüfung der Aufteilung",
-      "unknown": "Aktueller Preis. Der Wert in CHF hängt zusätzlich vom Dollarkurs ab."
-    }
-  },
-  "sources": {
-    "sipri": [
-      "Defense News zu den SIPRI-Zahlen, 27. April 2026",
-      "https://www.defensenews.com/global/2026/04/27/global-military-spending-surges-and-reaches-record-high/"
-    ],
-    "macro": [
-      "Macro Notes, «The Backlog Paradox», 3. Dezember 2026",
-      "https://newsletter.macronotes.com/p/the-backlog-paradox"
-    ],
-    "devere": [
-      "deVere Group, 14. Oktober 2026",
-      "https://www.devere-group.com/are-european-defence-stocks-a-good-investment/"
-    ],
-    "ssga": [
-      "State Street, Gold-Ausblick zur Jahresmitte, 10. Juni 2026",
-      "https://www.ssga.com/us/en/intermediary/insights/gold-2026-midyear-outlook-a-tug-of-war-between-tactical-and-structural-momentum"
+  "sources": [
+   "sipri",
+   "macro"
+  ],
+  "view": "Das Geld ist bewilligt, das Problem ist die Lieferung. Fabriken, Fachkräfte und Zulieferteile fehlen. Wer liefern kann, verdient. Wer nur Aufträge sammelt, enttäuscht. Daneben stellt sich für jedes Portfolio die Frage nach dem Schutz: Kriege und Sanktionen treffen Märkte plötzlich, und vorhersagen lassen sie sich nicht."
+ },
+ "timeline": {
+  "items": [
+   [
+    "2025",
+    "Die Rheinmetall-Aktie steigt um 154 %. Europäische Rüstungsaktien kosten Anfang 2026 rund das 29-Fache des erwarteten Gewinns, nahe am Rekord."
+   ],
+   [
+    "Frühjahr 2026",
+    "Ein Krieg mit Iran belastet die Märkte. Entgegen der Erwartung fallen Rüstungsaktien, Fonds bauen Positionen ab."
+   ],
+   [
+    "April 2026",
+    "SIPRI meldet Rekordausgaben von fast 2.9 Bio. USD. Deutschland steigert um 24 %."
+   ],
+   [
+    "5. November 2026",
+    "Rheinmetall senkt die Prognose, die Aktie fällt an einem Tag um 16 %. Laut J.P. Morgan war es die fünfte Warnung in elf Monaten."
+   ],
+   [
+    "11. November 2026",
+    "Gespräche zur Ukraine in Abu Dhabi enden ohne Durchbruch."
+   ],
+   [
+    "27. November 2026",
+    "Der Bundestag beschliesst das Budget 2027 mit 109.7 Mrd. EUR für Verteidigung."
+   ]
+  ],
+  "sources": [
+   "macro",
+   "sipri",
+   "devere"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Die Gefallenen",
+   "desc": "Grosse Namen mit vollen Büchern und enttäuschender Lieferung.",
+   "ideas": [
+    "rheinmetall"
+   ],
+   "others": [
+    [
+     "Leonardo (Italien)",
+     "rund 8 % im Minus bis Oktober, trotz erhöhter Auftragsprognose"
     ]
+   ]
+  },
+  {
+   "name": "Die Lieferfähigen",
+   "desc": "Firmen, die 2026 gehalten haben, was sie versprachen.",
+   "ideas": [
+    "bae",
+    "kongsberg"
+   ],
+   "others": []
+  },
+  {
+   "name": "Sensoren und Abwehr",
+   "desc": "Radar, Elektronik, Drohnenabwehr: Hier ist der Rückstand am grössten.",
+   "ideas": [
+    "hensoldt"
+   ],
+   "others": [
+    [
+     "Drohnen und Robotik",
+     "siehe Thema «Humanoide Roboter»: gleiche Zulieferer"
+    ]
+   ]
+  },
+  {
+   "name": "Schutz fürs Portfolio",
+   "desc": "Kein Geschäft mit dem Krieg, sondern eine Versicherung gegen ihn.",
+   "ideas": [
+    "gold"
+   ],
+   "others": [
+    [
+     "Liquidität in CHF",
+     "dein Puffer im Fundament, der Franken gilt als Fluchtwährung"
+    ]
+   ]
   }
+ ],
+ "hype": {
+  "lead": "Bei Rüstung ist die Luft raus, bei Gold nicht.",
+  "parts": [
+   [
+    "Rüstungsaktien Europa",
+    50,
+    "Die Bewertung fiel von rund dem 29-Fachen auf rund das 20-Fache des erwarteten Gewinns. Rheinmetall hat sich seit Januar etwa halbiert. Der Hype von 2025 ist vorbei, die Budgets steigen aber weiter. Das ist die Lage, in der Gelegenheiten entstehen können, sofern die Firmen liefern."
+   ],
+   [
+    "Gold",
+    85,
+    "Gold ist von 2023 bis 2026 um rund 150 % gestiegen und lag im Mai 2026 bei 4400 bis 4700 USD pro Unze. Notenbanken kaufen weiter. Als Versicherung taugt es, günstig ist es nicht."
+   ]
+  ],
+  "note": "Die Zeiger sind eine Einschätzung aus Bewertungen und Kursverlauf, keine Messung."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die Gegenwette",
+    "Auf die Erholung eines gefallenen Marktführers setzen. Braucht Geduld und Nerven.",
+    "Rheinmetall"
+   ],
+   [
+    "Die Verlässlichen",
+    "Firmen, die liefern. Weniger Absturz, weniger Erholungspotenzial.",
+    "BAE Systems, Kongsberg"
+   ],
+   [
+    "Die Versicherung",
+    "Schützt das Ganze, statt am Krieg zu verdienen.",
+    "Gold, Liquidität"
+   ]
+  ],
+  "note": "Du wolltest Rüstung nur indirekt abdecken. Dieses Dossier zeigt die direkte Variante zum Vergleich. Der Entscheid liegt bei dir. Ein Friedensschluss in der Ukraine kann die Kurse kurzfristig stark drücken."
+ },
+ "news": [
+  {
+   "title": "Rheinmetall: Aufträge auf Rekord, Aktie halbiert.",
+   "kind": "fakt",
+   "text": "Der Auftragsbestand stieg bis Ende September auf 78 Mrd. EUR. Die Aktie fiel am 5. November um 16 % auf den tiefsten Stand seit Februar 2025.",
+   "source": "macro"
+  },
+  {
+   "title": "Deutschland erhöht das Verteidigungsbudget um ein Drittel.",
+   "kind": "fakt",
+   "text": "Der Bundestag hat am 27. November 109.7 Mrd. EUR für 2027 beschlossen.",
+   "source": "macro"
+  }
+ ],
+ "ideas": {
+  "rheinmetall": {
+   "name": "Rheinmetall",
+   "tick": "RHM · Xetra",
+   "cat": "wette",
+   "one": "Deutschlands grösster Rüstungskonzern: Munition, Panzer, Flugabwehr.",
+   "pro": "Der Auftragsbestand ist bis September 2026 auf 78 Mrd. EUR gestiegen, das deutsche Budget wächst 2027 um ein Drittel. Der Betriebsgewinn stieg im 3. Quartal um 62 %. Die Aktie notierte im Oktober unter dem tiefsten Kursziel aller Analysten.",
+   "con": "Fünf Umsatz- oder Gewinnwarnungen in elf Monaten. Projekte verzögern sich, in neun Monaten flossen 1.7 Mrd. EUR aus der Kasse. Das Problem ist die Ausführung, und die hat das Management noch nicht im Griff.",
+   "facts": [
+    [
+     "Auftragsbestand Ende September 2026",
+     "78 Mrd. EUR",
+     "macro"
+    ],
+    [
+     "Umsatzprognose 2026, gesenkt am 4. November",
+     "rund 13.2 Mrd. EUR",
+     "macro"
+    ],
+    [
+     "Kurs seit Januar 2026",
+     "rund halbiert",
+     "macro"
+    ],
+    [
+     "Mittelabfluss in neun Monaten",
+     "1.7 Mrd. EUR",
+     "macro"
+    ]
+   ],
+   "exit": "Eine weitere Prognosesenkung im Jahr 2027, oder der Mittelabfluss hält an.",
+   "next": "Jahreszahlen 2026 und Ausblick 2027, Frühjahr 2027",
+   "unknown": "Aktueller Kurs und Bewertung. Ob die Verzögerungen aufgeholt werden."
+  },
+  "bae": {
+   "name": "BAE Systems",
+   "tick": "London · Kürzel nicht geprüft",
+   "cat": "kern",
+   "one": "Britischer Rüstungskonzern mit breitem Geschäft: Flugzeuge, Schiffe, U-Boote, Elektronik.",
+   "pro": "Die Ausnahme im Sektor: bis Oktober rund 7 % im Plus. Rekord-Auftragsbestand von 84 Mrd. Pfund, Umsatz plus 9 %. Stark in den USA und Grossbritannien, also weniger abhängig von einem einzelnen Budget.",
+   "con": "Gilt als teuer. Grossbritannien steht unter Spardruck. Wer verlässlich liefert, hat weniger Erholungspotenzial.",
+   "facts": [
+    [
+     "Auftragsbestand (Halbjahresbericht 2026)",
+     "84 Mrd. Pfund",
+     "devere"
+    ],
+    [
+     "Umsatz 1. Halbjahr 2026",
+     "15.8 Mrd. Pfund (+9 %)",
+     "devere"
+    ],
+    [
+     "Kurs Mitte Oktober 2026",
+     "rund 1876 Pence, 20 % unter dem Rekord",
+     "devere"
+    ]
+   ],
+   "exit": "Der Auftragsbestand sinkt, oder Grossbritannien kürzt grosse Programme.",
+   "next": "Jahreszahlen 2026, Februar 2027",
+   "unknown": "Aktueller Kurs und Bewertung."
+  },
+  "kongsberg": {
+   "name": "Kongsberg",
+   "tick": "Oslo · Kürzel nicht geprüft",
+   "cat": "kern",
+   "one": "Norwegischer Hersteller von Flugabwehr, Lenkwaffen und Marinetechnik.",
+   "pro": "Die Bestellungen im 3. Quartal waren mehr als doppelt so hoch wie der Umsatz. Flugabwehr ist nach den Erfahrungen in der Ukraine der dringendste Bedarf in Europa.",
+   "con": "Der Kurs hängt wie der ganze Sektor an Schlagzeilen zu Friedensgesprächen. Hohe Erwartungen an das Wachstum.",
+   "facts": [
+    [
+     "Bestellungen 3. Quartal 2026",
+     "23.3 Mrd. NOK, Vorjahr 9.5 Mrd. NOK",
+     "macro"
+    ],
+    [
+     "Auftragsbestand",
+     "174.2 Mrd. NOK",
+     "macro"
+    ]
+   ],
+   "exit": "Das Verhältnis von Bestellungen zu Umsatz fällt unter 1.",
+   "next": "Jahreszahlen 2026, Februar 2027",
+   "unknown": "Kurs, Gewinn und Bewertung. Handelbarkeit bei Saxo."
+  },
+  "hensoldt": {
+   "name": "Hensoldt",
+   "tick": "Xetra · Kürzel nicht geprüft",
+   "cat": "wette",
+   "one": "Deutscher Spezialist für Radar und Sensoren, die Augen und Ohren moderner Waffensysteme.",
+   "pro": "Der Auftragseingang hat sich im 1. Halbjahr 2026 auf 2.8 Mrd. EUR verdoppelt, der Auftragsbestand liegt über 10 Mrd. EUR. Sensoren stecken in fast jedem neuen System, auch in der Drohnenabwehr.",
+   "con": "Kleiner und stärker vom deutschen Budget abhängig als die Grossen. Muss die Produktion stark ausbauen, gleiches Lieferrisiko wie bei Rheinmetall.",
+   "facts": [
+    [
+     "Auftragseingang 1. Halbjahr 2026",
+     "2.8 Mrd. EUR, verdoppelt",
+     "macro"
+    ],
+    [
+     "Auftragsbestand",
+     "über 10 Mrd. EUR",
+     "macro"
+    ]
+   ],
+   "exit": "Lieferverzögerungen führen zu einer Prognosesenkung.",
+   "next": "Jahreszahlen 2026, Frühjahr 2027",
+   "unknown": "Kurs, Gewinn und Bewertung."
+  },
+  "gold": {
+   "name": "Gold",
+   "tick": "physisch hinterlegter ETF",
+   "cat": "fundament",
+   "one": "Die klassische Versicherung gegen Krisen. In deinem Fundament mit 5 % vorgesehen.",
+   "pro": "Notenbanken kauften im 1. Quartal 2026 netto 244 Tonnen, mehr als im Fünfjahresschnitt. Sanktionen und Blockbildung treiben Länder weg vom Dollar. Gold hängt an keiner Firma und keinem Staat.",
+   "con": "Nach rund 150 % Anstieg seit 2023 teuer. Gold wirft keinen Ertrag ab. Im März 2026 gab es Rekordabflüsse aus westlichen Gold-Fonds, die Schwankungen sind gross.",
+   "facts": [
+    [
+     "Preis im Mai 2026",
+     "4400 bis 4700 USD pro Unze",
+     "ssga"
+    ],
+    [
+     "Käufe der Notenbanken, 1. Quartal 2026",
+     "244 Tonnen netto",
+     "ssga"
+    ],
+    [
+     "Basisszenario State Street für Ende 2026",
+     "4750 bis 5500 USD",
+     "ssga"
+    ]
+   ],
+   "exit": "Keine Schwelle: Gold ist Versicherung, kein Renditetreiber. Anteil über die Aufteilung im Fundament steuern.",
+   "next": "Halbjährliche Prüfung der Aufteilung",
+   "unknown": "Aktueller Preis. Der Wert in CHF hängt zusätzlich vom Dollarkurs ab."
+  }
+ },
+ "sources": {
+  "sipri": [
+   "Defense News zu den SIPRI-Zahlen, 27. April 2026",
+   "https://www.defensenews.com/global/2026/04/27/global-military-spending-surges-and-reaches-record-high/"
+  ],
+  "macro": [
+   "Macro Notes, «The Backlog Paradox», 3. Dezember 2026",
+   "https://newsletter.macronotes.com/p/the-backlog-paradox"
+  ],
+  "devere": [
+   "deVere Group, 14. Oktober 2026",
+   "https://www.devere-group.com/are-european-defence-stocks-a-good-investment/"
+  ],
+  "ssga": [
+   "State Street, Gold-Ausblick zur Jahresmitte, 10. Juni 2026",
+   "https://www.ssga.com/us/en/intermediary/insights/gold-2026-midyear-outlook-a-tug-of-war-between-tactical-and-structural-momentum"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-06",
+  "note": "Europäische Titel liegen vorn, weil sie stärker wachsen. Die US-Konzerne sind stabiler, wachsen aber kaum. Kursziele europäischer Titel stammen von weniger Analysten.",
+  "stocks": [
+   {
+    "id": "rheinmetall",
+    "name": "Rheinmetall",
+    "tick": "RHM · Xetra",
+    "role": "Munition, Panzer, Flugabwehr",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/etr/RHM/forecast/",
+    "s": {
+     "wachstum": 14,
+     "bewertung": 25,
+     "analysten": 22,
+     "themenbezug": 25,
+     "total": 86
+    },
+    "date": "2026-11-19",
+    "price": 735.8,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 1296,
+    "low": 900,
+    "high": 1780,
+    "upside": 76.17,
+    "sb": 11,
+    "buy": 6,
+    "hold": 5,
+    "sell": 0,
+    "revG": 33.32,
+    "revG2": 33.97,
+    "epsG": 36.57,
+    "epsG2": 46.82,
+    "fpe": 21.93
+   },
+   {
+    "id": "kongsberg",
+    "name": "Kongsberg",
+    "tick": "KOG · Oslo",
+    "role": "Flugabwehr, Lenkwaffen, Marinetechnik",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/osl/KOG/forecast/",
+    "s": {
+     "wachstum": 21,
+     "bewertung": 22,
+     "analysten": 15,
+     "themenbezug": 25,
+     "total": 83
+    },
+    "date": "2026-10-16",
+    "price": 315.3,
+    "cur": "NOK",
+    "rating": "Buy",
+    "analysts": 11,
+    "target": 398.45,
+    "low": 329,
+    "high": 554,
+    "upside": 26.37,
+    "sb": 5,
+    "buy": 2,
+    "hold": 3,
+    "sell": 0,
+    "revG": 34.78,
+    "revG2": 49.59,
+    "epsG": -19.43,
+    "epsG2": 55.51,
+    "fpe": 43.29
+   },
+   {
+    "id": "leonardo",
+    "name": "Leonardo",
+    "tick": "LDO · Mailand",
+    "role": "Helikopter, Elektronik, Kampfflugzeuge",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/bit/LDO/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 20,
+     "analysten": 17,
+     "themenbezug": 25,
+     "total": 67
+    },
+    "date": "2026-10-09",
+    "price": 49.37,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 19,
+    "target": 68.07,
+    "low": 55,
+    "high": 82,
+    "upside": 37.89,
+    "sb": 7,
+    "buy": 7,
+    "hold": 5,
+    "sell": 0,
+    "revG": 14.26,
+    "revG2": 11.15,
+    "epsG": 27.05,
+    "epsG2": 19.9,
+    "fpe": 20.49
+   },
+   {
+    "id": "hensoldt",
+    "name": "Hensoldt",
+    "tick": "HAG · Xetra",
+    "role": "Radar und Sensoren",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/etr/HAG/forecast/",
+    "s": {
+     "wachstum": 7,
+     "bewertung": 15,
+     "analysten": 10,
+     "themenbezug": 25,
+     "total": 57
+    },
+    "date": "2026-10-16",
+    "price": 86.72,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 92.06,
+    "low": 62,
+    "high": 105,
+    "upside": 6.16,
+    "sb": 8,
+    "buy": 1,
+    "hold": 6,
+    "sell": 0,
+    "revG": 14.69,
+    "revG2": 16.92,
+    "epsG": 29.92,
+    "epsG2": 31.18,
+    "fpe": 45.55
+   },
+   {
+    "id": "bae",
+    "name": "BAE Systems",
+    "tick": "BA. · London",
+    "role": "Flugzeuge, Schiffe, U-Boote, Elektronik",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/lon/BA/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 13,
+     "analysten": 12,
+     "themenbezug": 25,
+     "total": 53
+    },
+    "date": "2026-10-09",
+    "price": 2012,
+    "cur": "GBX",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 2314,
+    "low": 1700,
+    "high": 2620,
+    "upside": 15.02,
+    "sb": 8,
+    "buy": 3,
+    "hold": 7,
+    "sell": 0,
+    "revG": 17.59,
+    "revG2": 8.72,
+    "epsG": 11.65,
+    "epsG2": 14.03,
+    "fpe": 23.96
+   },
+   {
+    "id": "saab",
+    "name": "Saab",
+    "tick": "SAAB B · Stockholm",
+    "role": "Kampfjets, Radar, U-Boote",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/sto/SAAB.B/forecast/",
+    "s": {
+     "wachstum": 9,
+     "bewertung": 14,
+     "analysten": 5,
+     "themenbezug": 25,
+     "total": 53
+    },
+    "date": "2026-10-27",
+    "price": 651.9,
+    "cur": "SEK",
+    "rating": "Hold",
+    "analysts": 14,
+    "target": 648.14,
+    "low": 330,
+    "high": 760,
+    "upside": -0.58,
+    "sb": 2,
+    "buy": 2,
+    "hold": 8,
+    "sell": 1,
+    "revG": 24.78,
+    "revG2": 21.17,
+    "epsG": 28.31,
+    "epsG2": 27.38,
+    "fpe": 43.42
+   },
+   {
+    "id": "thales",
+    "name": "Thales",
+    "tick": "HO · Paris",
+    "role": "Elektronik, Radar, Cybersicherheit",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/epa/HO/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 15,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 51
+    },
+    "date": "2026-11-27",
+    "price": 239.2,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 19,
+    "target": 284.68,
+    "low": 250,
+    "high": 330,
+    "upside": 19.01,
+    "sb": 9,
+    "buy": 2,
+    "hold": 7,
+    "sell": 0,
+    "revG": 7.89,
+    "revG2": 9.04,
+    "epsG": 11.02,
+    "epsG2": 14.4,
+    "fpe": 22.08
+   },
+   {
+    "id": "lockheed",
+    "name": "Lockheed Martin",
+    "tick": "LMT · NYSE",
+    "role": "Kampfjets, Raketen, grösster US-Rüstungskonzern",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/lmt/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 5,
+     "analysten": 8,
+     "themenbezug": 25,
+     "total": 41
+    },
+    "date": "2026-10-26",
+    "price": 635.2,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 23,
+    "target": 645.48,
+    "low": 498,
+    "high": 835,
+    "upside": 1.62,
+    "sb": 8,
+    "buy": 3,
+    "hold": 11,
+    "sell": 0,
+    "revG": 8.35,
+    "revG2": 6.91,
+    "epsG": 42.78,
+    "epsG2": 8.31,
+    "fpe": 20.7
+   },
+   {
+    "id": "northrop",
+    "name": "Northrop Grumman",
+    "tick": "NOC · NYSE",
+    "role": "Bomber, Raumfahrt, Raketenabwehr",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/noc/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 0,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 38
+    },
+    "date": "2026-10-26",
+    "price": 565.41,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 633.5,
+    "low": 430,
+    "high": 815,
+    "upside": 12.04,
+    "sb": 12,
+    "buy": 3,
+    "hold": 10,
+    "sell": 1,
+    "revG": 5.0,
+    "revG2": 6.48,
+    "epsG": 13.17,
+    "epsG2": 0.65,
+    "fpe": 18.97
+   },
+   {
+    "id": "rtx",
+    "name": "RTX",
+    "tick": "RTX · NYSE",
+    "role": "Flugabwehr (Patriot), Triebwerke",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/rtx/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 0,
+     "analysten": 13,
+     "themenbezug": 20,
+     "total": 36
+    },
+    "date": "2026-10-22",
+    "price": 191.01,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 24,
+    "target": 227.78,
+    "low": 200,
+    "high": 250,
+    "upside": 19.25,
+    "sb": 10,
+    "buy": 6,
+    "hold": 8,
+    "sell": 0,
+    "revG": 8.54,
+    "revG2": 7.53,
+    "epsG": 15.26,
+    "epsG2": 8.51,
+    "fpe": 26.35
+   }
+  ],
+  "top3": [
+   {
+    "id": "rheinmetall",
+    "why": "Höchste Punktzahl: Umsatz wächst um rund ein Drittel pro Jahr, erwartetes KGV 22. Gegenargument: Du hast selbst gesagt, der Rüstungshype sei fast vorbei. Die Erwartungen sind hoch, ein Waffenstillstand in der Ukraine träfe den Kurs."
+   },
+   {
+    "id": "kongsberg",
+    "why": "Flugabwehr und Lenkwaffen sind der Engpass der Aufrüstung, dazu ein ziviles Marinegeschäft. Gegenargument: Erwartetes KGV 43, das verzeiht keine Enttäuschung."
+   },
+   {
+    "id": "leonardo",
+    "why": "Günstigste Bewertung unter den europäischen Titeln mit vollem Themenbezug, 14 von 19 Analysten raten zum Kauf. Gegenargument: Staatlicher Grossaktionär Italien, tiefere Margen als die Konkurrenz."
+   }
+  ]
+ }
 }
