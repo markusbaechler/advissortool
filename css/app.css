@@ -95,3 +95,14 @@ select, textarea { font:inherit; background:var(--card2); border:1px solid var(-
 .pill.ch { background:#4a1820; color:#ffb3bd; }
 .val2 { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:12px 0; } .vh { font-weight:700; margin-bottom:8px; }
 .card.val { margin-bottom:12px; } .card.val.lo { border-left:3px solid var(--ok); } .card.val.hi { border-left:3px solid var(--bad); } .card.val p { font-size:14.5px; margin:8px 0 10px; }
+/* Entscheidungssystem */
+.lamp { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:8px; } .lamp.g { background:var(--ok); } .lamp.y { background:var(--warn); } .lamp.r { background:var(--bad); } .lamp.big { width:18px; height:18px; }
+.wbox { margin-top:12px; border-radius:12px; padding:10px 14px; background:var(--card2); border-left:3px solid var(--ok); } .wbox.l1 { border-left-color:var(--warn); } .wbox.l2 { border-left-color:var(--bad); } .wbox ul { margin:6px 0; padding-left:18px; font-size:14.5px; } .rev { display:flex; gap:6px; flex-wrap:wrap; }
+ol.contra { padding-left:20px; } ol.contra li { margin-bottom:10px; padding-left:4px; } ol.contra li::marker { color:var(--bad); font-weight:800; }
+.card.dec { border-color:var(--acc); background:linear-gradient(120deg,#1a2247,var(--card)); }
+.card.mir { border-left:3px solid var(--mute); } .card.mir.warn { border-left-color:var(--warn); } .card.mir.ok { border-left-color:var(--ok); }
+table.sb { min-width:820px; } table.sb input { width:96px; padding:5px 8px; } table.sb td:first-child { color:var(--ink); position:sticky; left:0; background:var(--card); white-space:normal; min-width:150px; } table.sb td:nth-child(2) { position:static; min-width:0; }
+td select { width:auto; min-width:130px; }
+.brief { max-width:720px; }
+@media print { header, .noprint, .chap { display:none !important; } body { background:#fff; color:#000; } .card { border-color:#bbb; background:#fff; } .sub, .lead, .asof { color:#333; } main { padding:0; } }
+td:last-child .sub { white-space:nowrap; } details.fach td:last-child .sub, td[colspan] .sub { white-space:normal; }

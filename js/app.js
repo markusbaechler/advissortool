@@ -10,8 +10,8 @@
   const date = (d) => new Date(d).toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
   const KIND = { fakt: '<span class="pill fakt">Fakt</span>', einschaetzung: '<span class="pill mein">Einschätzung</span>' };
 
-  const defaults = () => ({ version: 1, updatedAt: null, picks: {}, plan: 500000, amounts: { core: 0, sat: 0, cash: 0, gold: 0 }, targets: { core: 50, sat: 20, cash: 25, gold: 5 }, limits: { kern: 3, wette: 1 }, split: { ch: 20 }, profile: { horizon: 10, tol: 30, liqMin: 20, liqMax: 30, ideas: 20, ch: 20, gold: 5, em: 'em', dist: 'acc', start: 500000, years: 20 } });
-  function migrate(raw) { const d = defaults(); if (!raw || typeof raw !== 'object') return d; return { ...d, ...raw, picks: { ...(raw.picks || {}) }, amounts: { ...d.amounts, ...(raw.amounts || {}) }, targets: { ...d.targets, ...(raw.targets || {}) }, limits: { ...d.limits, ...(raw.limits || {}) }, split: { ...d.split, ...(raw.split || {}) }, profile: { ...d.profile, ...(raw.profile || {}) } }; }
+  const defaults = () => ({ version: 1, updatedAt: null, picks: {}, plan: 500000, amounts: { core: 0, sat: 0, cash: 0, gold: 0 }, targets: { core: 50, sat: 20, cash: 25, gold: 5 }, limits: { kern: 3, wette: 1 }, split: { ch: 20 }, bench: 0, undo: 0, tax: {}, profile: { horizon: 10, tol: 30, liqMin: 20, liqMax: 30, ideas: 20, ch: 20, gold: 5, em: 'em', dist: 'acc', start: 500000, years: 20 } });
+  function migrate(raw) { const d = defaults(); if (!raw || typeof raw !== 'object') return d; return { ...d, ...raw, picks: { ...(raw.picks || {}) }, amounts: { ...d.amounts, ...(raw.amounts || {}) }, targets: { ...d.targets, ...(raw.targets || {}) }, limits: { ...d.limits, ...(raw.limits || {}) }, split: { ...d.split, ...(raw.split || {}) }, tax: { ...(raw.tax || {}) }, profile: { ...d.profile, ...(raw.profile || {}) } }; }
   let state; try { state = migrate(JSON.parse(localStorage.getItem(LS))); } catch { state = defaults(); }
   function save() { state.updatedAt = new Date().toISOString(); try { localStorage.setItem(LS, JSON.stringify(state)); } catch { /* ohne Speicher weiterarbeiten */ } }
 
@@ -28,7 +28,7 @@
   const catPill = (idea) => (idea.cat === 'fundament' ? '<span class="pill">Teil des Fundaments</span>' : idea.cat === 'kern' ? `<span class="pill kern">Kernposition, max. ${state.limits.kern} %</span>` : `<span class="pill wette">Wette, max. ${state.limits.wette} %</span>`);
   const key = (t, i) => t + '/' + i;
   const pick = (t, i) => (state.picks[key(t, i)] || {}).status;
-  const mark = (t, i) => ({ wette: '<span class="mk" style="color:var(--ok)">Meine Wette</span>', watch: '<span class="mk" style="color:var(--warn)">Beobachte ich</span>', nein: '<span class="mk" style="color:var(--mute)">Passt nicht</span>' }[pick(t, i)] || '');
+  const mark = (t, i) => ({ vor: '<span class="mk" style="color:var(--acc)">Vorgemerkt</span>', wette: '<span class="mk" style="color:var(--ok)">Meine Wette</span>', watch: '<span class="mk" style="color:var(--warn)">Beobachte ich</span>', nein: '<span class="mk" style="color:var(--mute)">Passt nicht</span>' }[pick(t, i)] || '');
   const src = (d, k) => (d.sources[k] ? `<a href="${esc(d.sources[k][1])}" target="_blank" rel="noopener">${esc(d.sources[k][0])}</a>` : '');
   const srcs = (d, list) => (list || []).map((k) => src(d, k)).filter(Boolean).join(', ');
 
@@ -48,6 +48,7 @@
     const lists = ready.map((t) => (dossiers[t.id].news || []).map((n) => ({ ...n, d: dossiers[t.id] })));
     const news = []; for (let i = 0; news.length < 3 && lists.some((l) => l[i]); i++) lists.forEach((l) => { if (l[i] && news.length < 3) news.push(l[i]); });
     return `${lead ? `<div class="hero"><div class="kicker">Deine Entdeckung</div><h1>${lead.hero.lines.map(esc).join('<br>')}</h1><p>${esc(lead.hero.text)}</p><button class="btn pri" data-go="thema-${esc(lead.id)}">Thema entdecken</button></div>` : ''}
+    ${(() => { const dc = decision(); return `<div class="card dec" style="margin-bottom:18px"><div class="sub">Diesen Monat entscheiden</div><b>${esc(dc[0])}</b><p style="margin:6px 0 10px">${esc(dc[1])}</p><button class="btn sm" data-go="brief">Monatsbrief lesen</button></div>`; })()}
     ${news.length ? `<section class="block"><h2>3 Dinge, die du wissen solltest</h2><div class="three">${news.map((n, i) => `<div class="card"><div class="num">${i + 1}</div><div><b>${esc(n.title)}</b> ${KIND[n.kind] || ''}<div class="sub">${esc(n.text)} ${n.source ? src(n.d, n.source) : ''} <span class="pill">${esc(n.d.title)}</span></div></div></div>`).join('')}</div><p class="asof">Stand ${date(lead.asOf)}</p></section>` : ''}
     <section class="block"><h2>Deine Themen</h2><p class="lead">Jedes Thema ist eine Reise: das Problem, die Lösungen, die Firmen dahinter, deine Wette.</p><div class="grid">${index.themes.map((t) => { const d = t.id && dossiers[t.id]; return `<div class="card tcard${d ? '' : ' locked'}"${d ? ` data-go="thema-${esc(t.id)}"` : ''}><h3>${esc(t.title)}</h3><div class="sub">${esc(t.teaser)}</div><div class="st">${d ? `<span class="pill new">Bereit</span> ${Object.keys(d.ideas).length} Ideen` : 'Noch nicht recherchiert'}</div></div>`; }).join('')}</div></section>
     <section class="block"><div class="card"><h2>Alle Titel im Quervergleich</h2><p class="sub">Die Top 10 aller Themen in einer Tabelle: Wachstum, Bewertung, Analystenmeinung. Sortierbar nach jeder Spalte.</p><button class="btn" data-go="vergleich">Zum Quervergleich</button></div></section>`;
@@ -120,27 +121,15 @@
     const p = pick(t, i), pct = limitPct(idea), x = d.rk[i];
     const n = x ? x.sb + x.buy + x.hold + x.sell : 0;
     const kenn = x ? `<h3 style="margin-top:16px">Kennzahlen und Analysten</h3><div class="abar"><i style="width:${(x.sb / n) * 100}%;background:var(--ok)"></i><i style="width:${(x.buy / n) * 100}%;background:#8fe0bd"></i><i style="width:${(x.hold / n) * 100}%;background:var(--warn)"></i><i style="width:${(x.sell / n) * 100}%;background:var(--bad)"></i></div><p class="sub" style="margin-top:4px">${n} Analysten: ${x.sb} starker Kauf, ${x.buy} Kauf, ${x.hold} Halten, ${x.sell} Verkauf</p>
-      <table><tr><td>Kurs am ${date(x.date)}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">Wachstum ${x.s.wachstum} · Bewertung ${x.s.bewertung} · Analysten ${x.s.analysten} · Themenbezug ${x.s.themenbezug}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a>, Stand ${date(x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
+      <table><tr><td>Kurs am ${date(x.date)}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td colspan="2" style="text-align:left">Was steckt schon im Preis?<div class="sub">${implied(x)}</div></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">Wachstum ${x.s.wachstum} · Bewertung ${x.s.bewertung} · Analysten ${x.s.analysten} · Themenbezug ${x.s.themenbezug}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a>, Stand ${date(x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
     const full = idea.lite ? `<p class="sub">Für diesen Titel gibt es noch keinen ausführlichen Steckbrief mit Dafür und Dagegen, nur die Kennzahlen.</p>${kenn}` : `<div class="vs"><div class="pro"><h3>Dafür</h3>${esc(idea.pro)}</div><div class="con"><h3>Dagegen</h3>${esc(idea.con)}</div></div>
       <h3>Fakten</h3><table>${idea.facts.map(([f, v, s]) => `<tr><td>${esc(f)}<div class="sub">${src(d, s)}</div></td><td><b>${esc(v)}</b></td></tr>`).join('')}</table>${kenn}
       <h3 style="margin-top:16px">Wann liege ich falsch?</h3><p>${esc(idea.exit)} <span class="sub">(Vorschlag)</span></p>
       <h3>Was noch nicht geprüft ist</h3><p class="sub">${esc(idea.unknown)}</p>`;
     dlg.innerHTML = `<div class="dl"><div class="sub">${esc(idea.tick)}</div><h2>${esc(idea.name)}${x ? chPill(x) : ''}</h2><p>${esc(idea.one)}</p>${catPill(idea)}${full}
       <p class="sub">${pct ? `Dein Rahmen: höchstens <b>${chf((basis() * pct) / 100)}</b> (${pct} % von ${chf(basis())}${total() ? '' : ', Planvermögen'}).` : `Wird über die Aufteilung im Fundament gesteuert (Ziel ${state.targets.gold} %).`} Stand ${date(d.asOf)}.</p></div>
-      <div class="act">${[['wette', 'Meine Wette', ' pri'], ['watch', 'Beobachten', ''], ['nein', 'Passt nicht', '']].map(([s, l, c]) => `<button class="btn${c}${p === s ? ' sel' : ''}" data-pick="${s}" data-key="${esc(k)}">${l}</button>`).join('')}<button class="btn" data-close style="margin-left:auto">Schliessen</button></div>`;
+      <div class="act">${p === 'wette' || p === 'vor' ? `<button class="btn pri sel" data-pick="wette" data-key="${esc(k)}">${p === 'vor' ? 'Vorgemerkt' : 'Meine Wette'}</button>` : `<button class="btn pri" data-adv="${esc(k)}">Meine Wette</button>`}${[['watch', 'Beobachten'], ['nein', 'Passt nicht']].map(([s, l]) => `<button class="btn${p === s ? ' sel' : ''}" data-pick="${s}" data-key="${esc(k)}">${l}</button>`).join('')}<button class="btn" data-close style="margin-left:auto">Schliessen</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0;
-  }
-
-  /* ---------- Meine Wetten ---------- */
-  function wetten() {
-    const list = (s) => Object.keys(state.picks).filter((k) => state.picks[k].status === s).map((k) => { const [t, i] = k.split('/'); return dossiers[t] && dossiers[t].ideas[i] ? { k, t, d: dossiers[t], idea: dossiers[t].ideas[i], p: state.picks[k] } : null; }).filter(Boolean);
-    const bets = list('wette'), watch = list('watch');
-    const row = (x) => `<div class="card" style="margin-bottom:12px"><div class="bet"><div><b>${esc(x.idea.name)}</b> ${catPill(x.idea)}<div class="sub">${esc(x.idea.tick)} · ${esc(x.d.title)}${x.p.date ? ' · seit ' + date(x.p.date) : ''}${x.p.price ? ` · Kurs beim Entscheid ${nf(x.p.price, x.p.price < 1000 ? 2 : 0)} ${esc(x.p.cur)} (Stand ${date(x.p.pdate)})` : ''}</div></div><button class="btn sm" data-idea="${esc(x.k)}">Steckbrief</button></div>${x.idea.lite ? '' : `<p style="margin:10px 0 4px"><span class="sub">Nächster Prüfstein:</span> ${esc(x.idea.next)}</p><p style="margin:0"><span class="sub">Ich liege falsch, wenn:</span> ${esc(x.idea.exit)}</p>`}<label class="field" style="margin-top:10px">Mein Grund, in einem Satz (Tagebuch)<textarea data-note="${esc(x.k)}" rows="2" placeholder="Warum glaube ich daran? Was müsste passieren, damit ich verkaufe?">${esc(x.p.note || '')}</textarea></label></div>`;
-    const used = bets.reduce((a, x) => a + limitPct(x.idea), 0), room = state.targets.sat;
-    return `<div class="kicker">Meine Wetten</div><h1>Woran ich glaube</h1><p class="lead">Jede Wette hat einen Prüfstein und ein Kriterium, wann du falsch liegst. Gekauft und verkauft wird von dir selbst bei Saxo.</p>
-    ${bets.length ? bets.map(row).join('') + `<div class="card"><h3>Dein Rahmen</h3><p class="sub">Wenn du jede Wette bis zur Grenze füllst, bindest du ${used} % deines Vermögens (${chf((basis() * used) / 100)}). Vorgesehen sind ${room} % für eigene Ideen.${used > room ? ' <b style="color:var(--bad)">Das ist mehr als vorgesehen.</b>' : ''}</p><div class="bar"><i style="width:${Math.min(100, (used / room) * 100)}%"></i></div></div>` : '<div class="card"><p style="margin:0">Noch keine Wette. Lies ein Thema und entscheide bei jeder Firma: Wette, beobachten oder passt nicht.</p><p style="margin-bottom:0"><button class="btn pri" data-go="radar">Themen ansehen</button></p></div>'}
-    <section class="block"><h2>Beobachtungsliste</h2>${watch.length ? watch.map(row).join('') : '<p class="sub">Leer.</p>'}</section>
-    <p class="sub">Der Kurs beim Entscheid stammt aus der Rangliste und ist die Grundlage, um später zu messen, ob deine Wetten den Markt schlagen. Aktuelle Kurse zeigt die App nicht.</p>`;
   }
 
   /* ---------- Fundament-Genius ---------- */
@@ -223,14 +212,179 @@
     out.innerHTML = !amt || !sum ? '<p class="sub">Betrag eingeben.</p>' : `<table>${need.filter((r) => r.v > 0).map((r) => { const v = (r.v / sum) * amt; return `<tr><td>${esc(r.n)}${r.k === 'core' ? `<div class="sub">davon Welt ${chf((v * (100 - ch)) / 100)}, Schweiz ${chf((v * ch) / 100)}</div>` : ''}</td><td><b>${chf(v)}</b></td></tr>`; }).join('')}</table>`;
   }
 
+  /* ---------- Entscheidungssystem: Advocatus, Wächter, Scoreboard, Cockpit ---------- */
+  const DAY = 864e5, today = () => new Date().toISOString().slice(0, 10);
+  const days = (d) => Math.floor((Date.now() - new Date(d).getTime()) / DAY);
+  const picksOf = (...st) => Object.keys(state.picks).filter((k) => st.includes(state.picks[k].status)).map((k) => { const [t, i] = k.split('/'), d = dossiers[t]; return d && d.ideas[i] ? { k, t, i, d, idea: d.ideas[i], x: d.rk[i], p: state.picks[k] } : null; }).filter(Boolean);
+  function setPick(k, status, extra) {
+    const [t, i] = k.split('/'), x = dossiers[t].rk[i], old = state.picks[k] || {};
+    state.picks[k] = { note: old.note, hist: [...(old.hist || []), { d: today(), s: status }], status, date: today(), ...(x ? { price: x.price, cur: x.cur, pdate: x.date, tgt: x.target, buy: Math.round(buyShare(x)), sc: x.s.total, heat: x.heat } : {}), b0: +state.bench || null, ...extra };
+  }
+  // Was steckt im Preis? Nötiges Gewinnwachstum über fünf Jahre, damit das KGV auf den langjährigen Durchschnitt fällt.
+  const AVG_PE = 17.8;
+  function implied(x) {
+    if (!x || x.fpe == null) return 'Die Firma schreibt keinen Gewinn. Der Kurs lässt sich nicht aus Gewinnen herleiten, im Preis steckt allein die Hoffnung auf künftige Erträge.';
+    if (x.fpe <= AVG_PE) return `Das erwartete KGV von ${nf(x.fpe, 1)} liegt unter dem langjährigen Marktdurchschnitt von ${AVG_PE}. Im Kurs steckt kein Wachstum. Der Markt zweifelt an den Gewinnen.`;
+    const g = (Math.pow(x.fpe / AVG_PE, 1 / 5) - 1) * 100;
+    return `Damit das KGV von ${nf(x.fpe, 1)} in fünf Jahren auf den langjährigen Marktdurchschnitt von ${AVG_PE} sinkt, muss der Gewinn fünf Jahre lang um <b>${nf(g, 0)} % pro Jahr</b> wachsen, ohne dass der Kurs steigt. Analysten erwarten für das nächste Jahr ${x.epsG2 == null ? 'keine Angabe' : nf(x.epsG2, 0) + ' %'}. ${x.epsG2 != null && x.epsG2 > g * 1.5 ? 'Die Hürde ist tiefer als die Erwartung.' : 'Die Hürde ist anspruchsvoll.'}`;
+  }
+  function etfWeight(id) { const g = genius(), B = basis(), D = fund.durchblick; let chf = 0, w = 0; const a = D[g.p.em].top.find((r) => r[1] === id); if (a) { chf += (B * g.welt / 100) * a[2] / 100; w = a[2]; } const c = D.ch.top.find((r) => r[1] === id); if (c) chf += (B * g.ch / 100) * c[2] / 100; return { chf, w }; }
+  function contra(t, i) {
+    const d = dossiers[t], idea = d.ideas[i], x = d.rk[i], out = [];
+    if (!idea.lite && idea.con) out.push([9, idea.con]);
+    if (x) {
+      const g = peg(x), bs = Math.round(buyShare(x)), n = x.sb + x.buy + x.hold + x.sell, same = picksOf('wette', 'vor').filter((b) => b.t === t && b.i !== i).length, ew = etfWeight(i);
+      if (x.fpe == null) out.push([8, 'Die Firma schreibt keinen Gewinn. Du kaufst keine Erträge, sondern eine Hoffnung.']);
+      else if (g > 2) out.push([7, `Teuer: erwartetes KGV ${nf(x.fpe, 1)} bei ${x.epsG2 <= 0 ? 'sinkendem Gewinn' : nf(x.epsG2, 0) + ' % Gewinnwachstum'}.`]);
+      if (RISK[x.risk] === 4) out.push([8, 'Risiko sehr hoch: Rechne damit, dass diese Position auf null fallen kann.']);
+      if (x.below >= 40) out.push([7, `Der Kurs steht ${x.below} % unter dem Jahreshoch. Der Markt sieht etwas, das gegen den Titel spricht. Weisst du, was es ist?`]);
+      if (x.heat >= 75) out.push([7, 'Der Kurs steht nahe am Jahreshoch. Du kaufst nach dem Anstieg, nicht davor.']);
+      if (bs >= 85 && n > 5) out.push([6, `${bs} % der Analysten raten zum Kauf. Wenn fast alle derselben Meinung sind, steckt sie im Kurs. Was weisst du, das sie nicht wissen?`]);
+      if (n <= 5) out.push([6, `Nur ${n} Analysten verfolgen den Titel. Kursziel und Schätzungen sind wenig belastbar.`]);
+      if (ew.chf > 0) out.push([6, `Du besitzt den Titel schon: Über deine ETF hältst du nach Plan rund ${chf(ew.chf)} davon. Die Wette käme obendrauf.`]);
+      if (same >= 2) out.push([6, `Du hast bereits ${same} Wetten im selben Thema. Sie steigen und fallen gemeinsam.`]);
+      if (x.purity <= 2) out.push([5, 'Der Themenbezug ist schwach. Du kaufst vor allem das angestammte Geschäft, nicht das Thema.']);
+      if (x.upside < 10) out.push([5, `Selbst die Analysten sehen kaum Potenzial: Ihr mittleres Kursziel liegt ${nf(Math.abs(x.upside), 0)} % ${x.upside < 0 ? 'unter' : 'über'} dem Kurs.`]);
+    }
+    out.push([1, 'Die meisten Einzeltitel schneiden auf lange Sicht schlechter ab als der breite Markt. Die Beweislast liegt bei der Wette, nicht beim ETF. (Befund aus der Forschung, hier nicht verlinkt.)']);
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 3).map((r) => r[1]);
+  }
+  function advocatus(k) {
+    const [t, i] = k.split('/'), d = dossiers[t], idea = d.ideas[i], x = d.rk[i];
+    dlg.innerHTML = `<div class="dl"><div class="kicker">Advocatus Diaboli</div><h2>Bevor du auf ${esc(idea.name)} wettest</h2><p class="sub">Die drei stärksten Gegenargumente. Wenn du sie nicht entkräften kannst, ist es keine Wette, sondern ein Wunsch.</p>
+      <ol class="contra">${contra(t, i).map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+      <h3>Was steckt schon im Preis?</h3><p>${implied(x)}</p>
+      <h3>Pre-Mortem</h3><p class="sub">Stell dir vor, es ist Dezember ${new Date().getFullYear() + 2} und diese Wette ist gescheitert. Was ist passiert?</p><textarea id="pm" rows="3" placeholder="Der wahrscheinlichste Grund für das Scheitern, in deinen Worten."></textarea>
+      <h3 style="margin-top:14px">Wie sicher bist du?</h3><p class="sub">Dass der Titel in zwei Jahren besser abschneidet als dein Welt-ETF. Die App misst später, ob deine Sicherheit berechtigt war.</p><select id="prob">${[50, 60, 70, 80, 90].map((v) => `<option value="${v}"${v === 60 ? ' selected' : ''}>${v} %${v === 50 ? ' (Münzwurf)' : ''}</option>`).join('')}</select>
+      <p class="sub" style="margin-top:14px"><b>Schlaf-drüber-Regel.</b> Die Wette wird vorgemerkt. Bestätigen kannst du sie frühestens in 48 Stunden. Wer warten muss, kauft seltener aus einer Laune heraus.</p><p id="aerr" class="sub" style="color:var(--bad)"></p></div>
+      <div class="act"><button class="btn pri" data-commit="${esc(k)}">Vormerken</button><button class="btn" data-idea="${esc(k)}" style="margin-left:auto">Zurück</button></div>`;
+    dlg.scrollTop = 0;
+  }
+  // Thesen-Wächter: prüft jede Wette bei jedem Öffnen
+  function watch(b) {
+    const { p, x } = b, m = []; let lvl = 0; const up = (l, t) => { lvl = Math.max(lvl, l); m.push(t); };
+    if (p.review && p.review.v === 'gebrochen') up(2, `Du hast die These am ${date(p.review.d)} als gebrochen markiert.`);
+    if (p.review && p.review.v === 'wackelt') up(1, `Du hast die These am ${date(p.review.d)} als wacklig markiert.`);
+    if (p.now && p.price) { const r = (p.now / p.price - 1) * 100; if (r <= -50) up(2, `Kurs ${nf(-r, 0)} % unter dem Stand beim Entscheid.`); else if (r <= -25) up(1, `Kurs ${nf(-r, 0)} % unter dem Stand beim Entscheid.`); }
+    if (x && p.tgt && x.target < p.tgt * 0.9) up(1, `Analysten haben das Kursziel seit deinem Entscheid um ${nf((1 - x.target / p.tgt) * 100, 0)} % gesenkt.`);
+    if (x && p.buy != null && buyShare(x) < p.buy - 15) up(1, `Der Anteil der Kaufempfehlungen ist von ${p.buy} % auf ${Math.round(buyShare(x))} % gefallen.`);
+    if (x && p.sc != null && x.s.total < p.sc - 15) up(1, `Die Punktzahl ist von ${p.sc} auf ${x.s.total} gefallen.`);
+    const due = days((p.review && p.review.d) || p.date) >= 30; if (due) m.push('Prüfung fällig: Gilt deine These noch?');
+    return { lvl, m, due };
+  }
+  const LAMP = ['<span class="lamp g"></span>These hält', '<span class="lamp y"></span>These wackelt', '<span class="lamp r"></span>These gebrochen'];
+
+  /* ---------- Meine Wetten ---------- */
+  function wetten() {
+    const bets = picksOf('wette'), vor = picksOf('vor'), wl = picksOf('watch');
+    const head = (b) => `<div class="bet"><div><b>${esc(b.idea.name)}</b> ${catPill(b.idea)}<div class="sub">${esc(b.idea.tick)} · ${esc(b.d.title)}${b.p.date ? ' · seit ' + date(b.p.date) : ''}${b.p.price ? ` · Kurs beim Entscheid ${nf(b.p.price, b.p.price < 1000 ? 2 : 0)} ${esc(b.p.cur)}` : ''}${b.p.prob ? ` · Sicherheit ${b.p.prob} %` : ''}</div></div><button class="btn sm" data-idea="${esc(b.k)}">Steckbrief</button></div>`;
+    const row = (b) => { const w = watch(b); return `<div class="card" style="margin-bottom:12px">${head(b)}
+      <div class="wbox l${w.lvl}"><b>${LAMP[w.lvl]}</b>${w.m.length ? `<ul>${w.m.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<div class="sub">Kein Warnsignal.</div>'}<div class="sub" style="margin:6px 0">Ich liege falsch, wenn: ${esc(b.idea.lite ? (b.p.pre || 'noch nicht festgelegt') : b.idea.exit)}</div><div class="rev">${[['haelt', 'Hält'], ['wackelt', 'Wackelt'], ['gebrochen', 'Gebrochen']].map(([v, l]) => `<button class="btn sm${b.p.review && b.p.review.v === v ? ' sel' : ''}" data-rev="${v}" data-key="${esc(b.k)}">${l}</button>`).join('')}</div></div>
+      ${b.p.pre ? `<p class="sub" style="margin:10px 0 0"><b>Mein Pre-Mortem:</b> ${esc(b.p.pre)}</p>` : ''}${b.idea.lite ? '' : `<p style="margin:10px 0 0"><span class="sub">Nächster Prüfstein:</span> ${esc(b.idea.next)}</p>`}
+      <label class="field" style="margin-top:10px">Mein Grund, in einem Satz (Tagebuch)<textarea data-note="${esc(b.k)}" rows="2" placeholder="Warum glaube ich daran?">${esc(b.p.note || '')}</textarea></label></div>`; };
+    const vrow = (b) => { const ready = Date.now() >= b.p.until; return `<div class="card" style="margin-bottom:12px">${head(b)}<p class="sub" style="margin:10px 0"><b>Mein Pre-Mortem:</b> ${esc(b.p.pre)}</p><p style="margin:0 0 10px">${ready ? '<b>Die Bedenkzeit ist um.</b> Gilt dein Entscheid noch?' : `Bedenkzeit bis <b>${new Date(b.p.until).toLocaleString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</b>.`}</p><button class="btn pri sm" data-confirm="${esc(b.k)}"${ready ? '' : ' disabled'}>Wette bestätigen</button> <button class="btn sm" data-drop="${esc(b.k)}">Verwerfen</button></div>`; };
+    const wrow = (b) => `<div class="card" style="margin-bottom:12px">${head(b)}</div>`;
+    const used = bets.reduce((a, b) => a + limitPct(b.idea), 0), room = state.targets.sat;
+    return `<div class="kicker">Meine Wetten</div><h1>Woran ich glaube</h1><p class="lead">Jede Wette hat ein Kriterium, wann du falsch liegst. Der Thesen-Wächter prüft es bei jedem Öffnen. Gekauft und verkauft wird von dir selbst bei Saxo.</p>
+    ${vor.length ? `<section class="block"><h2>Vorgemerkt</h2>${vor.map(vrow).join('')}</section>` : ''}
+    ${bets.length ? bets.map(row).join('') + `<div class="card"><h3>Dein Rahmen</h3><p class="sub">Wenn du jede Wette bis zur Grenze füllst, bindest du ${used} % deines Vermögens (${chf((basis() * used) / 100)}). Vorgesehen sind ${room} % für eigene Ideen.${used > room ? ' <b style="color:var(--bad)">Das ist mehr als vorgesehen.</b>' : ''}</p><div class="bar"><i style="width:${Math.min(100, (used / room) * 100)}%"></i></div></div>` : `<div class="card"><p style="margin:0">${vor.length ? 'Noch keine bestätigte Wette.' : 'Noch keine Wette. Lies ein Thema und entscheide bei jeder Firma: Wette, beobachten oder passt nicht.'}</p><p style="margin-bottom:0"><button class="btn pri" data-go="radar">Themen ansehen</button></p></div>`}
+    <section class="block"><h2>Beobachtungsliste</h2>${wl.length ? wl.map(wrow).join('') : '<p class="sub">Leer.</p>'}</section>
+    <p class="sub">Der Wächter prüft bei jedem Öffnen. Signale aus Kennzahlen (Kursziel, Kaufempfehlungen, Punkte) erscheinen erst, wenn die Dossiers aufgefrischt werden. Den aktuellen Kurs trägst du im Cockpit ein.</p>`;
+  }
+
+  /* ---------- Cockpit ---------- */
+  function score() {
+    const B0 = +state.bench || 0;
+    const rows = picksOf('wette', 'watch', 'nein').filter((b) => b.p.price).map((b) => { const p = b.p, ok = p.now > 0 && p.b0 > 0 && B0 > 0; const ret = ok ? (p.now / p.price - 1) * 100 - (p.status === 'wette' ? 0.5 : 0) : null, bm = ok ? (B0 / p.b0 - 1) * 100 : null; return { ...b, ret, bm, ex: ok ? ret - bm : null }; });
+    const done = (st) => rows.filter((r) => r.p.status === st && r.ex != null);
+    const w = done('wette'), n = done('nein'), cal = w.filter((r) => r.p.prob);
+    return { rows, w, n, hit: w.length ? (w.filter((r) => r.ex > 0).length / w.length) * 100 : null, avg: w.length ? w.reduce((a, r) => a + r.ex, 0) / w.length : null, missed: n.filter((r) => r.ex > 0), cal, said: cal.length ? cal.reduce((a, r) => a + r.p.prob, 0) / cal.length : null, was: cal.length ? (cal.filter((r) => r.ex > 0).length / cal.length) * 100 : null, brier: cal.length ? cal.reduce((a, r) => a + Math.pow(r.p.prob / 100 - (r.ex > 0 ? 1 : 0), 2), 0) / cal.length : null };
+  }
+  function mirror() {
+    const b = picksOf('wette', 'vor'), out = [], n = b.length; if (!n) return { n, out };
+    const sh = (f) => Math.round((b.filter(f).length / n) * 100);
+    const hot = sh((r) => r.p.heat != null && r.p.heat >= 60), cold = sh((r) => r.p.heat != null && r.p.heat <= 25), wild = sh((r) => r.x && RISK[r.x.risk] === 4), noNote = sh((r) => !r.p.note), sure = b.filter((r) => r.p.prob).reduce((a, r) => a + r.p.prob, 0) / (b.filter((r) => r.p.prob).length || 1);
+    const byT = {}; b.forEach((r) => { byT[r.d.title] = (byT[r.d.title] || 0) + 1; }); const top = Object.entries(byT).sort((a, c) => c[1] - a[1])[0];
+    if (hot >= 50) out.push(['warn', 'Du kaufst nach dem Anstieg', `${hot} % deiner Wetten standen beim Entscheid im oberen Bereich ihres Jahresbandes. Das ist das klassische Muster, Gewinnern nachzulaufen.`]);
+    if (cold >= 50) out.push(['warn', 'Du greifst nach fallenden Messern', `${cold} % deiner Wetten standen beim Entscheid im untersten Viertel ihres Jahresbandes. Gefallen heisst nicht günstig.`]);
+    if (n >= 3 && top[1] / n >= 0.6) out.push(['warn', 'Klumpen in einem Thema', `${top[1]} von ${n} Wetten liegen im Thema «${top[0]}». Sie steigen und fallen gemeinsam.`]);
+    if (wild >= 40) out.push(['warn', 'Viele Lose', `${wild} % deiner Wetten haben sehr hohes Risiko. Das sind Lose, keine Anlagen.`]);
+    if (sure >= 75) out.push(['warn', 'Sehr selbstsicher', `Im Schnitt gibst du dir ${Math.round(sure)} % Sicherheit. Profis treffen bei Einzeltiteln selten mehr als 55 bis 60 %. Diese Vergleichszahl ist eine Faustregel, kein belegter Wert.`]);
+    if (noNote >= 50) out.push(['info', 'Wenig Begründung', `Bei ${noNote} % deiner Wetten fehlt der Grund im Tagebuch. Ohne Notiz kannst du später nicht prüfen, ob du aus dem richtigen Grund recht hattest.`]);
+    if ((state.undo || 0) >= 3) out.push(['info', 'Häufige Meinungswechsel', `Du hast ${state.undo} Entscheide wieder zurückgenommen.`]);
+    if (n > 20) out.push(['warn', 'Zu viele Wetten', `${n} Wetten sind mehr als die 10 bis 20, die du dir vorgenommen hast.`]);
+    if (!out.length) out.push(['ok', 'Kein auffälliges Muster', `${n} ${n === 1 ? 'Wette' : 'Wetten'} ausgewertet. Je mehr Entscheide, desto aussagekräftiger.`]);
+    return { n, out };
+  }
+  function simRows() {
+    const B = basis(), tg = state.targets, ch = clip(+state.split.ch || 0, 0, 100);
+    const w = { welt: (tg.core * (100 - ch)) / 100, ch: (tg.core * ch) / 100, ideen: +tg.sat, gold: +tg.gold };
+    return fund.sim.map((s) => { const loss = Object.keys(w).reduce((a, k) => a + (w[k] * (s.s[k] || 0)) / 100, 0); return { ...s, loss, chf: (B * loss) / 100 }; });
+  }
+  const TAXV = { ja: 'erfüllt', nein: 'nicht erfüllt', '': 'offen' };
+  function taxState() { const a = fund.steuer.map(([k]) => (state.tax || {})[k] || ''); return a.includes('nein') ? 1 : a.includes('') ? 0 : 2; }
+  function decision() {
+    const b = picksOf('wette').map((r) => ({ r, w: watch(r) })), vor = picksOf('vor').filter((r) => Date.now() >= r.p.until), tot = total();
+    const red = b.find((z) => z.w.lvl === 2), yel = b.find((z) => z.w.lvl === 1), due = b.find((z) => z.w.due);
+    const gaps = BUCKETS.map(([k, n]) => ({ n, gap: tot ? +state.targets[k] - ((+state.amounts[k] || 0) / tot) * 100 : 0 })).sort((a, c) => Math.abs(c.gap) - Math.abs(a.gap))[0];
+    if (red) return [`Verkaufen oder begründen: ${red.r.idea.name}`, 'Die These gilt als gebrochen. Entweder du verkaufst, oder du schreibst auf, warum sie doch noch gilt.', 'wetten'];
+    if (vor.length) return [`Bestätigen oder verwerfen: ${vor[0].idea.name}`, 'Die Bedenkzeit ist um.', 'wetten'];
+    if (tot && Math.abs(gaps.gap) > 5) return [`Abgleichen: ${gaps.n}`, `${gaps.n} liegt ${nf(Math.abs(gaps.gap), 0)} Prozentpunkte ${gaps.gap > 0 ? 'unter' : 'über'} dem Ziel. Die nächste Einzahlung gehört dorthin.`, 'fundament'];
+    if (yel) return [`Prüfen: ${yel.r.idea.name}`, yel.w.m[0], 'wetten'];
+    if (due) return [`Prüfen: ${due.r.idea.name}`, 'Die letzte Prüfung liegt mehr als 30 Tage zurück. Gilt deine These noch?', 'wetten'];
+    if (!tot) return ['Die erste Rate anlegen', `Dein Depot ist leer. Laut Fundament-Genius gehört die erste von ${genius().months} Monatsraten in den Basisplan.`, 'fundament'];
+    return ['Nichts tun', 'Kein Entscheid ist fällig. Das ist in den meisten Monaten die richtige Antwort.', 'radar'];
+  }
+  function brief() {
+    const g = genius(), tot = total(), b = picksOf('wette').map((r) => watch(r)), bad = b.filter((w) => w.lvl > 0).length, dec = decision(), sc = score();
+    const far = BUCKETS.filter(([k]) => tot && Math.abs(+state.targets[k] - ((+state.amounts[k] || 0) / tot) * 100) > 5).length;
+    const lamp = !tot ? ['y', 'Noch nicht gestartet', 'Der Plan steht, das Depot ist leer.'] : far || bad ? ['y', 'Teilweise auf Kurs', `${far ? far + ' Töpfe ausserhalb der Bandbreite. ' : ''}${bad ? bad + ' Wetten mit Warnsignal.' : ''}`] : ['g', 'Auf Kurs', 'Aufteilung im Rahmen, keine Wette mit Warnsignal.'];
+    const hard = fund.lage.slice().sort((a, c) => c.level - a.level)[0], mine = picksOf('wette', 'vor', 'watch').map((r) => r.t);
+    const nws = Object.values(dossiers).filter((d) => mine.includes(d.id)).concat(Object.values(dossiers)).map((d) => (d.news || [])[0] && { ...d.news[0], d }).filter(Boolean)[0];
+    return `<div class="brief"><div class="kicker">Monatsbrief · ${new Date().toLocaleDateString('de-CH', { month: 'long', year: 'numeric' })}</div><h1><span class="lamp ${lamp[0]} big"></span>${lamp[1]}</h1><p class="lead">${esc(lamp[2])}</p>
+    <h2>Drei Dinge</h2><div class="three">
+      <div class="card"><div class="num">1</div><div><b>Die Lage: ${esc(hard.name)} ist der grösste Gegenwind</b><div class="sub">${esc(hard.verdict)}. ${esc(hard.facts[0][0])} Der Lagewert steht bei ${Math.round(g.stress)} von 100.</div></div></div>
+      <div class="card"><div class="num">2</div><div><b>Deine Wetten: ${b.length ? `${b.length - bad} von ${b.length} ohne Warnsignal` : 'noch keine'}</b><div class="sub">${sc.hit == null ? 'Für eine Trefferquote fehlen noch aktuelle Kurse. Trag sie im Cockpit ein.' : `Trefferquote gegen den Welt-ETF: ${nf(sc.hit, 0)} %, im Schnitt ${sc.avg > 0 ? '+' : ''}${nf(sc.avg, 1)} Prozentpunkte.`}</div></div></div>
+      <div class="card"><div class="num">3</div><div><b>${nws ? esc(nws.title) : 'Keine Meldung'}</b><div class="sub">${nws ? esc(nws.text) + ' <span class="pill">' + esc(nws.d.title) + '</span>' : ''}</div></div></div></div>
+    <h2 style="margin-top:22px">Eine Entscheidung</h2><div class="card dec"><b>${esc(dec[0])}</b><p style="margin:6px 0 10px">${esc(dec[1])}</p><button class="btn pri sm noprint" data-go="${dec[2]}">Dorthin</button></div>
+    <p class="asof" style="margin-top:14px">Erstellt am ${date(new Date())} aus deinen Einträgen und den Dossiers mit Stand ${date(fund.asOf)}.</p></div>`;
+  }
+  function briefPage() { return `${brief()}<p class="noprint"><button class="btn" data-print>Drucken oder als PDF sichern</button> <button class="btn" data-go="cockpit">Zum Cockpit</button></p>`; }
+  function cockpit() {
+    const sc = score(), g = genius(), B = basis(), D = fund.durchblick, W = D[g.p.em], mine = picksOf('wette', 'vor', 'watch'), mr = mirror(), tx = taxState(), dec = decision();
+    const pcs = (v) => (v == null ? '<span class="sub">offen</span>' : `<b style="color:${v > 0 ? 'var(--ok)' : 'var(--bad)'}">${v > 0 ? '+' : ''}${nf(v, 1)}</b>`);
+    const ST = { wette: 'Wette', watch: 'Beobachtet', nein: 'Verworfen' };
+    const weltChf = (B * g.welt) / 100, chChf = (B * g.ch) / 100, sumTop = W.top.reduce((a, r) => a + r[2], 0);
+    const dup = mine.map((r) => ({ r, ew: etfWeight(r.i) })).filter((z) => z.ew.chf > 0);
+    const young = picksOf('wette').map((r) => days(r.p.date)).sort((a, c) => a - c)[0];
+    return `<div class="kicker">Cockpit</div><h1>Entscheiden statt sammeln</h1>
+    <div class="card dec" style="margin-bottom:8px"><div class="sub">Diesen Monat</div><b>${esc(dec[0])}</b><p style="margin:6px 0 10px">${esc(dec[1])}</p><button class="btn pri sm" data-go="brief">Monatsbrief lesen</button></div>
+    <div class="chap"><a href="#c1" data-jump="c1">1 Scoreboard</a><a href="#c2" data-jump="c2">2 Durchblick</a><a href="#c3" data-jump="c3">3 Szenarien</a><a href="#c4" data-jump="c4">4 Verhaltens-Spiegel</a><a href="#c5" data-jump="c5">5 Steuer-Ampel</a></div>
+    <section class="block" id="c1"><h2>1. Ehrliches Scoreboard</h2><p class="lead">Jeder Entscheid gegen den Welt-ETF, nach Kosten. Auch was du verworfen hast, läuft mit.</p>
+      <div class="stats"><div class="card stat"><b>${sc.hit == null ? '–' : nf(sc.hit, 0) + ' %'}</b><span>Trefferquote deiner Wetten (${sc.w.length} ausgewertet)</span></div><div class="card stat"><b>${sc.avg == null ? '–' : (sc.avg > 0 ? '+' : '') + nf(sc.avg, 1)}</b><span>Prozentpunkte gegenüber dem Welt-ETF, im Schnitt</span></div><div class="card stat"><b>${sc.n.length ? sc.missed.length + ' von ' + sc.n.length : '–'}</b><span>verworfene Ideen, die den Markt geschlagen hätten</span></div></div>
+      <div class="card" style="margin-top:14px"><label class="field" style="max-width:260px">Kurs deines Welt-ETF heute<input type="number" min="0" step="0.01" data-bench value="${+state.bench || ''}" placeholder="z. B. 128.40"></label><p class="sub">Einmal eintragen, bevor du Entscheide triffst. Die App merkt sich den Stand bei jedem Entscheid.</p>
+      ${sc.rows.length ? `<div class="rkwrap"><table class="rk sb"><thead><tr><th>Titel</th><th>Entscheid</th><th>Kurs damals</th><th>Kurs heute</th><th>Welt-ETF damals</th><th>Titel %</th><th>Welt-ETF %</th><th>Differenz</th></tr></thead><tbody>${sc.rows.map((r) => `<tr><td><button class="lnk" data-idea="${esc(r.k)}">${esc(r.idea.name)}</button><div class="sub">${date(r.p.date)}</div></td><td>${ST[r.p.status]}${r.p.prob ? `<div class="sub">${r.p.prob} % sicher</div>` : ''}</td><td>${nf(r.p.price, r.p.price < 1000 ? 2 : 0)} ${esc(r.p.cur)}</td><td><input type="number" min="0" step="0.01" data-now="${esc(r.k)}" value="${r.p.now || ''}"></td><td><input type="number" min="0" step="0.01" data-b0="${esc(r.k)}" value="${r.p.b0 || ''}"></td><td>${pcs(r.ret)}</td><td>${pcs(r.bm)}</td><td>${pcs(r.ex)}${r.ex != null && r.p.status === 'nein' ? `<div class="sub">${r.ex > 0 ? 'verpasst' : 'zu Recht verworfen'}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Noch kein Entscheid mit Kurs. Markiere im Thema Titel als Wette, beobachtet oder passt nicht.</p>'}
+      <h3 style="margin-top:16px">Kalibrierung: Bist du so gut, wie du glaubst?</h3>${sc.cal.length ? `<p>Du hast dir im Schnitt <b>${nf(sc.said, 0)} %</b> Sicherheit gegeben und lagst in <b>${nf(sc.was, 0)} %</b> der Fälle richtig. ${sc.said - sc.was > 10 ? 'Du überschätzt dich.' : sc.was - sc.said > 10 ? 'Du unterschätzt dich.' : 'Das passt zusammen.'} Brier-Wert: <b>${nf(sc.brier, 2)}</b> <span class="sub">(0 ist perfekt, 0.25 entspricht einem Münzwurf)</span>.${sc.cal.length < 5 ? ' <span class="sub">Ab etwa zehn Wetten wird das aussagekräftig.</span>' : ''}</p>` : '<p class="sub">Erscheint, sobald Wetten mit Sicherheitsangabe und aktuellem Kurs vorliegen.</p>'}
+      <p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Vereinfachungen: Kurse in der Währung des Titels, ohne Währungseffekt und ohne Dividenden. Bei Wetten sind 0.5 % für Kauf und Verkauf abgezogen (Annahme). Ein Vergleich mit einem Themen-ETF fehlt noch.</p></div></section>
+    <section class="block" id="c2"><h2>2. Durchblick-Analyse</h2><p class="lead">Was steckt wirklich in deinem Basisplan, und wo kaufst du doppelt?</p>
+      ${dup.length ? `<div class="card" style="margin-bottom:14px;border-color:var(--warn)"><h3>Du kaufst doppelt</h3><table>${dup.map(({ r, ew }) => { const lim = (B * limitPct(r.idea)) / 100; return `<tr><td><b>${esc(r.idea.name)}</b><div class="sub">über ETF ${chf(ew.chf)}, als ${r.p.status === 'watch' ? 'mögliche ' : ''}Wette bis ${chf(lim)}</div></td><td><b>${chf(ew.chf + lim)}</b><div class="sub">${nf(((ew.chf + lim) / B) * 100, 1)} % deines Vermögens</div></td></tr>`; }).join('')}</table></div>` : ''}
+      <div class="card"><h3>${esc(W.fund)}: die grössten Positionen</h3><p class="sub">${W.n} Firmen, aber die zehn grössten Aktien machen ${nf(sumTop, 0)} % aus. Bei ${chf(weltChf)} im Welt-ETF sind das ${chf((weltChf * sumTop) / 100)}.</p><table>${W.top.map(([n, id, w]) => `<tr><td>${esc(n)}${id && mine.some((r) => r.i === id) ? ' <span class="pill wette">auch auf deiner Liste</span>' : ''}</td><td><b>${nf(w, 2)} %</b> <span class="sub">${chf((weltChf * w) / 100)}</span></td></tr>`).join('')}</table><p class="sub" style="margin-bottom:0">${KIND.fakt} ${src(fund, W.source)}, Stand ${date(W.asOf)}.</p></div>
+      ${g.ch ? `<div class="card" style="margin-top:14px"><h3>${esc(D.ch.fund)}: die grössten Positionen</h3><p class="sub">Roche, Novartis und Nestlé machen zusammen ${nf(D.ch.top.slice(0, 3).reduce((a, r) => a + r[2], 0), 0)} % aus. Dein Schweiz-Anteil ist vor allem eine Wette auf Pharma und Nahrungsmittel.</p><table>${D.ch.top.slice(0, 6).map(([n, id, w]) => `<tr><td>${esc(n)}${id && mine.some((r) => r.i === id) ? ' <span class="pill wette">auch auf deiner Liste</span>' : ''}</td><td><b>${nf(w, 2)} %</b> <span class="sub">${chf((chChf * w) / 100)}</span></td></tr>`).join('')}</table><p class="sub" style="margin-bottom:0">${KIND.fakt} ${src(fund, D.ch.source)}, Stand ${date(D.ch.asOf)}.</p></div>` : ''}</section>
+    <section class="block" id="c3"><h2>3. Szenario-Simulator</h2><p class="lead">Fünf Schocks, gerechnet auf deine Zielaufteilung und ${chf(B)}.</p><div class="card"><table>${simRows().map((s) => `<tr><td><b>${esc(s.name)}</b><div class="sub">${esc(s.text)}</div><div class="sub">Welt ${s.s.welt} %, Schweiz ${s.s.ch} %, eigene Ideen ${s.s.ideen} %, Gold ${s.s.gold > 0 ? '+' : ''}${s.s.gold} %. ${esc(s.anchor)}</div></td><td><b style="color:${Math.abs(s.loss) > +state.profile.tol ? 'var(--bad)' : 'var(--ink)'}">${nf(s.loss, 0)} %</b><div class="sub">${chf(s.chf)}</div></td></tr>`).join('')}</table><p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Alle Prozentwerte je Baustein sind Annahmen, keine Prognosen. Sie zeigen die Grössenordnung, nicht den Betrag. Rot heisst: mehr als die ${+state.profile.tol} %, die du aushalten willst. Liquidität bleibt in jedem Szenario stabil.</p></div></section>
+    <section class="block" id="c4"><h2>4. Verhaltens-Spiegel</h2><p class="lead">Dein grösster Gegner ist nicht der Markt. Die App wertet deine eigenen Muster aus.</p>${mr.n ? mr.out.map(([c, t, x]) => `<div class="card mir ${c}" style="margin-bottom:12px"><b>${esc(t)}</b><div class="sub">${esc(x)}</div></div>`).join('') : '<p class="sub">Erscheint, sobald du Wetten hast.</p>'}</section>
+    <section class="block" id="c5"><h2>5. Steuer-Ampel</h2><p class="lead">Kursgewinne sind für Private steuerfrei, solange du nicht als gewerbsmässiger Händler giltst. Sind alle Kriterien erfüllt, bist du auf der sicheren Seite.</p><div class="card"><p style="margin-top:0"><b>${['<span class="lamp y"></span>Noch nicht vollständig beantwortet', '<span class="lamp y"></span>Mindestens ein Kriterium ist nicht erfüllt', '<span class="lamp g"></span>Alle Kriterien erfüllt'][tx]}</b>${tx === 1 ? ' <span class="sub">Das heisst nicht automatisch gewerbsmässig. Das Steueramt beurteilt dann den Einzelfall. Sprich mit einer Steuerfachperson.</span>' : ''}</p>
+      <table>${fund.steuer.map(([k, n, t, hint]) => `<tr><td><b>${esc(n)}</b><div class="sub">${esc(t)} ${esc(hint)}${k === 'hold' && young != null ? ` Deine jüngste Wette ist ${young} Tage alt.` : ''}</div></td><td><select data-tax="${k}">${Object.entries(TAXV).map(([v, l]) => `<option value="${v}"${((state.tax || {})[k] || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</table>
+      <p class="sub" style="margin-bottom:0">${KIND.fakt} Kriterien nach ${src(fund, 'tg')} und ${src(fund, 'fin')}. Die Thurgauer Praxis nennt als sechstes Kriterium, dass die Anlagen allen Anlegern offenstehen. Das ist bei börsenkotierten Titeln gegeben. Massgebend ist die Praxis deines Wohnkantons. Die App ersetzt keine Steuerberatung.</p></div></section>`;
+  }
+
   /* ---------- Steuerung ---------- */
-  function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich'].includes(h) ? h : 'radar'; }
+  function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich', 'cockpit', 'brief'].includes(h) ? h : 'radar'; }
   function render() {
     const r = route();
-    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === (r.startsWith('thema-') || r === 'vergleich' ? 'radar' : r)));
-    const n = Object.values(state.picks).filter((p) => p.status === 'wette').length;
+    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === (r.startsWith('thema-') || r === 'vergleich' ? 'radar' : r === 'brief' ? 'cockpit' : r)));
+    const n = Object.values(state.picks).filter((p) => p.status === 'wette' || p.status === 'vor').length;
     $('#cnt').hidden = !n; $('#cnt').textContent = n;
-    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich }[r]();
+    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich, cockpit, brief: briefPage }[r]();
     deposit();
     const imp = $('#imp');
     if (imp) imp.onchange = async () => { try { const raw = JSON.parse(await imp.files[0].text()); if (!raw || typeof raw.picks !== 'object') throw new Error(); state = migrate(raw); save(); render(); } catch { $('#ferr').textContent = 'Die Datei ist keine gültige Sicherung.'; } };
@@ -242,11 +396,15 @@
     const ds = e.target.dataset;
     if (ds.prof) { state.profile[ds.prof] = ['em', 'dist'].includes(ds.prof) ? e.target.value : Math.max(0, +e.target.value || 0); save(); rerender(); }
     else if (ds.note && state.picks[ds.note]) { state.picks[ds.note].note = e.target.value.trim(); save(); }
+    else if (ds.now && state.picks[ds.now]) { state.picks[ds.now].now = Math.max(0, +e.target.value || 0); save(); rerender(); }
+    else if (ds.b0 && state.picks[ds.b0]) { state.picks[ds.b0].b0 = Math.max(0, +e.target.value || 0); save(); rerender(); }
+    else if ('bench' in ds) { state.bench = Math.max(0, +e.target.value || 0); save(); rerender(); }
+    else if (ds.tax) { state.tax = { ...(state.tax || {}), [ds.tax]: e.target.value }; save(); rerender(); }
   });
   document.addEventListener('input', (e) => { if (e.target.id === 'dep') deposit(); });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply]');
+    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print]');
     if (!t) return;
     const ds = t.dataset;
     if (ds.jump) { e.preventDefault(); document.getElementById(ds.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -254,8 +412,16 @@
     else if (ds.sort) { sortBy = ds.sort; rerender(); }
     else if ('apply' in ds) { const g = genius(); state.targets = { core: g.core, sat: g.sat, cash: g.liq, gold: g.gold }; state.split = { ch: +g.p.ch }; save(); rerender(); }
     else if (ds.idea) ideaDialog(ds.idea);
+    else if (ds.adv) advocatus(ds.adv);
+    else if (ds.commit) {
+      const pm = $('#pm').value.trim(); if (pm.length < 20) { $('#aerr').textContent = 'Schreib mindestens einen ganzen Satz zum Pre-Mortem. Das ist der Preis für die Wette.'; return; }
+      setPick(ds.commit, 'vor', { pre: pm, prob: +$('#prob').value, until: Date.now() + 2 * DAY }); save(); dlg.close(); rerender();
+    } else if (ds.confirm) { const p = state.picks[ds.confirm]; if (p && Date.now() >= p.until) { p.status = 'wette'; p.hist.push({ d: today(), s: 'wette' }); p.review = { d: today(), v: 'haelt' }; save(); rerender(); } }
+    else if (ds.drop) { delete state.picks[ds.drop]; state.undo = (state.undo || 0) + 1; save(); rerender(); }
+    else if (ds.rev) { const p = state.picks[ds.key]; if (p) { p.review = { d: today(), v: ds.rev }; save(); rerender(); } }
+    else if ('print' in ds) window.print();
     else if (ds.pick) {
-      if ((state.picks[ds.key] || {}).status === ds.pick) delete state.picks[ds.key]; else { const [pt, pi] = ds.key.split('/'), x = dossiers[pt].rk[pi]; state.picks[ds.key] = { note: (state.picks[ds.key] || {}).note, status: ds.pick, date: new Date().toISOString().slice(0, 10), ...(x ? { price: x.price, cur: x.cur, pdate: x.date } : {}) }; }
+      if ((state.picks[ds.key] || {}).status === ds.pick || (ds.pick === 'wette' && state.picks[ds.key])) { delete state.picks[ds.key]; state.undo = (state.undo || 0) + 1; } else setPick(ds.key, ds.pick);
       save(); dlg.close(); rerender();
     } else if ('close' in ds) dlg.close();
     else if ('save' in ds) {

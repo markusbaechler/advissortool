@@ -475,6 +475,277 @@
   "sa": [
    "stockanalysis.com, Kurse und 52-Wochen-Bänder je Titel, abgerufen bis 6. Dezember 2026",
    "https://stockanalysis.com/stocks/nvda/"
+  ],
+  "jh1": [
+   "justETF, SPDR MSCI ACWI, grösste Positionen",
+   "https://www.justetf.com/en-ch/etf-profile.html?isin=IE00B44Z5B48"
+  ],
+  "jh2": [
+   "justETF, UBS Core MSCI World, grösste Positionen",
+   "https://www.justetf.com/en/etf-profile.html?isin=IE00BD4TXV59"
+  ],
+  "tg": [
+   "Steuerpraxis Thurgau, StP 20 Nr. 2, Fassung September 2026",
+   "https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-20-nr-2-gewerbsmassiger-handel-mit-wertschriften-gold-devisen-oder-kryptowahrungen"
+  ],
+  "fin": [
+   "finews.ch vom 7. Dezember 2012 zum Kreisschreiben der ESTV",
+   "https://www.finews.ch/news/banken/10290-hobby-trader-achtung-vor-dem-steueramt"
   ]
- }
+ },
+ "durchblick": {
+  "em": {
+   "fund": "SPDR MSCI All Country World",
+   "asOf": "2026-10-30",
+   "source": "jh1",
+   "n": "2'228",
+   "top": [
+    [
+     "Apple",
+     null,
+     5.02
+    ],
+    [
+     "Nvidia",
+     "nvidia",
+     4.67
+    ],
+    [
+     "Microsoft",
+     "microsoft",
+     3.66
+    ],
+    [
+     "Amazon",
+     null,
+     2.31
+    ],
+    [
+     "TSMC",
+     "tsmc",
+     1.79
+    ],
+    [
+     "Alphabet (A und C)",
+     "alphabet",
+     2.92
+    ],
+    [
+     "Broadcom",
+     "broadcom",
+     1.46
+    ],
+    [
+     "Meta Platforms",
+     null,
+     1.34
+    ],
+    [
+     "Tesla",
+     "tesla",
+     1.14
+    ]
+   ]
+  },
+  "noem": {
+   "fund": "UBS Core MSCI World",
+   "asOf": "2026-08-31",
+   "source": "jh2",
+   "n": "1'269",
+   "top": [
+    [
+     "Nvidia",
+     "nvidia",
+     5.58
+    ],
+    [
+     "Apple",
+     null,
+     5.09
+    ],
+    [
+     "Microsoft",
+     "microsoft",
+     3.92
+    ],
+    [
+     "Amazon",
+     null,
+     2.75
+    ],
+    [
+     "Alphabet (A und C)",
+     "alphabet",
+     3.86
+    ],
+    [
+     "Broadcom",
+     "broadcom",
+     1.82
+    ],
+    [
+     "Meta Platforms",
+     null,
+     1.38
+    ],
+    [
+     "Micron Technology",
+     "micron",
+     1.18
+    ],
+    [
+     "Tesla",
+     "tesla",
+     1.13
+    ]
+   ]
+  },
+  "ch": {
+   "fund": "iShares Core SPI",
+   "asOf": "2026-08-31",
+   "source": "jc",
+   "n": "199",
+   "top": [
+    [
+     "Roche",
+     null,
+     12.99
+    ],
+    [
+     "Novartis",
+     null,
+     12.34
+    ],
+    [
+     "Nestlé",
+     null,
+     10.65
+    ],
+    [
+     "UBS",
+     null,
+     7.12
+    ],
+    [
+     "ABB",
+     "abb",
+     6.45
+    ],
+    [
+     "Richemont",
+     null,
+     5.42
+    ],
+    [
+     "Zurich Insurance",
+     null,
+     4.77
+    ],
+    [
+     "Swiss Re",
+     null,
+     2.18
+    ],
+    [
+     "Lonza",
+     null,
+     2.12
+    ],
+    [
+     "Holcim",
+     null,
+     1.99
+    ]
+   ]
+  }
+ },
+ "sim": [
+  {
+   "name": "KI-Blase platzt",
+   "text": "Die Investitionen in Rechenzentren zahlen sich nicht aus, Technologieaktien werden neu bewertet.",
+   "anchor": "Vergleich: Technologieblase 2000 bis 2003, Weltaktien minus 54 % in 31 Monaten.",
+   "s": {
+    "welt": -40,
+    "ch": -20,
+    "ideen": -60,
+    "gold": 0
+   }
+  },
+  {
+   "name": "Taiwan-Krise",
+   "text": "Blockade oder Angriff. Die Chipfertigung fällt aus, Lieferketten reissen, Sanktionen folgen.",
+   "anchor": "Kein historischer Vergleich. Reine Annahme.",
+   "s": {
+    "welt": -35,
+    "ch": -20,
+    "ideen": -50,
+    "gold": 15
+   }
+  },
+  {
+   "name": "Ölschock",
+   "text": "Die Strasse von Hormus bleibt länger gesperrt, Energie wird sehr teuer, die Inflation kehrt zurück.",
+   "anchor": "Vergleich: Ölkrise 1973/74, Weltaktien minus 52 % in 24 Monaten.",
+   "s": {
+    "welt": -25,
+    "ch": -15,
+    "ideen": -30,
+    "gold": 10
+   }
+  },
+  {
+   "name": "Zinsschock",
+   "text": "Die Inflation zwingt die Notenbanken zu deutlich höheren Zinsen. Teure Wachstumstitel leiden am stärksten.",
+   "anchor": "Kein belegter Vergleichswert in dieser App. Reine Annahme.",
+   "s": {
+    "welt": -20,
+    "ch": -15,
+    "ideen": -35,
+    "gold": -5
+   }
+  },
+  {
+   "name": "Frankenschock",
+   "text": "Der Franken wertet um 15 % auf. Alles, was nicht in Franken notiert, verliert in deiner Rechnung an Wert.",
+   "anchor": "Kein belegter Vergleichswert in dieser App. Reine Annahme.",
+   "s": {
+    "welt": -15,
+    "ch": -10,
+    "ideen": -15,
+    "gold": -15
+   }
+  }
+ ],
+ "steuer": [
+  [
+   "hold",
+   "Haltedauer",
+   "Ich halte Wertschriften mindestens ein Jahr, bevor ich sie verkaufe.",
+   "Die ESTV nennt sechs Monate, die Thurgauer Steuerpraxis vom September 2026 ein Jahr. Die App nimmt den strengeren Wert."
+  ],
+  [
+   "vol",
+   "Handelsvolumen",
+   "Alle Käufe und Verkäufe eines Jahres zusammen sind höchstens das Fünffache meines Depots zu Jahresbeginn.",
+   ""
+  ],
+  [
+   "gain",
+   "Kein Ersatzeinkommen",
+   "Meine realisierten Kursgewinne machen weniger als die Hälfte meines steuerbaren Einkommens aus.",
+   ""
+  ],
+  [
+   "debt",
+   "Kein Kredit",
+   "Ich kaufe nicht auf Kredit, oder meine Dividenden und Zinsen sind höher als die Schuldzinsen.",
+   ""
+  ],
+  [
+   "deriv",
+   "Derivate nur zur Absicherung",
+   "Optionen und andere Derivate nutze ich höchstens, um eigene Positionen abzusichern.",
+   ""
+  ]
+ ]
 }

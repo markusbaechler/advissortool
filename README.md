@@ -23,3 +23,7 @@ Dann `http://localhost:8000` öffnen.
 - `tools/ranking_data.py` enthält die Rohdaten der Ranglisten (stockanalysis.com, Datum je Titel). `python3 tools/build_ranking.py` rechnet die Punkte und schreibt den Block `ranking` in die Dossiers.
 - `content/fundament.json` enthält Lagebild, ETF-Auswahl, Stresstest und Kosten für den Fundament-Genius, je mit Quelle und Datum.
 - `node tools/check.js` prüft alle Inhalte.
+
+## Entscheidungssystem
+
+Advocatus Diaboli mit Pre-Mortem und 48 Stunden Bedenkzeit, Thesen-Wächter, Scoreboard mit Kalibrierung, Durchblick-Analyse, Szenario-Simulator, Verhaltens-Spiegel, Monatsbrief und Steuer-Ampel. Alles rechnet im Browser aus `radar.state` und `content/fundament.json`. Aktuelle Kurse werden von Hand im Cockpit eingetragen.
