@@ -39,3 +39,10 @@ Die Rückkehrzeit im Fundament (Abschnitt 5) rechnet 1500 Verläufe mit festem S
 Seite `#simulator`: sechs Regler, Blick nach vorn (800 Zufallsverläufe) und Zeitreise mit echten Monatswerten seit Dezember 1995. Die Reihen stehen in `content/historie.json` und entstehen mit `python3 tools/build_history.py` aus den öffentlichen Datensätzen in `tools/data/` (S&P 500 nach Shiller mit Dividenden, Gold, Franken je Dollar). Aktien sind dort US-Aktien in Franken, als Näherung für Weltaktien.
 
 Auf dem Handy (bis 700 px) werden alle Tabellen der Klasse `rk` zu Karten. Die Spaltentitel setzt `labelTables()` nach jedem Rendern.
+
+## Zweite Quelle, Punktzahl und Spielstand
+
+- `python3 tools/build_depth.py <Pfad zu anlageideen/app/data>` ordnet die Titel der Schwester-App «Anlageideen» zu (Ticker plus Börse) und schreibt `tools/data/tiefe.json`. Danach `python3 tools/build_ranking.py`.
+- Punktzahl neu aus sechs Bausteinen: Wachstum 20, Bewertung 20, Qualität 20, Bilanz 10, Analysten 15, Themenbezug 15. Qualität und Bilanz kommen aus der zweiten Quelle.
+- Zur Laufzeit liest die App `/anlageideen/data/` (gleiche Herkunft auf GitHub Pages): Tageskurse für alle zugeordneten Titel, im Steckbrief Kurschart, Kennzahlen, zweites Kursziel, Bankenänderungen und Meldungen. Fehlt die Quelle, läuft die App mit den gespeicherten Werten weiter.
+- Spielstand (`game()`): Punkte für geöffnete Themen, geschriebene Gegenargumente, abgewartete 48 Stunden, verworfene Ideen, Simulator und Sicherung. Nichts davon belohnt Käufe.

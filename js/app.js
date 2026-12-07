@@ -38,6 +38,36 @@
     await Promise.all([...index.themes.filter((t) => t.id).map(async (t) => { dossiers[t.id] = await getJSON(`content/${t.id}.json`); }), getJSON('content/fundament.json').then((f) => { fund = f; }), getJSON('content/historie.json').then((h) => { hist = h; })]);
     // Titel, die nur in der Rangliste stehen, erhalten einen Kurz-Steckbrief
     Object.values(dossiers).forEach((d) => { d.rk = {}; ((d.ranking || {}).stocks || []).forEach((x) => { d.rk[x.id] = x; if (!d.ideas[x.id]) d.ideas[x.id] = { name: x.name, tick: x.tick, cat: RISK[x.risk] <= 2 ? 'kern' : 'wette', one: x.role, lite: true }; }); });
+    await liveApply();
+  }
+
+  /* ---------- Spielstand: belohnt wird Disziplin, nicht Aktivität ---------- */
+  const LEVELS = [[0, 'Startklar'], [40, 'Auf Entdeckung'], [100, 'Mit Strategie'], [180, 'Mit Disziplin'], [280, 'Meisterhafte Geduld']];
+  function game() {
+    const ps = Object.values(state.picks), seen = Object.keys(state.seen || {}).filter((k) => dossiers[k]).length, nThemes = Object.keys(dossiers).length;
+    const pre = ps.filter((p) => p.pre).length, waited = ps.filter((p) => p.status === 'wette' && p.pre).length, tracked = ps.filter((p) => p.now > 0).length, no = (state.undo || 0) + ps.filter((p) => p.status === 'nein').length;
+    const pts = seen * 5 + pre * 20 + waited * 15 + Math.min(no, 6) * 10 + tracked * 5 + (state.sim ? 10 : 0) + (state.played ? 10 : 0) + (state.exported ? 10 : 0);
+    const badges = [['thema', 'Erstes Thema', 'Öffne ein Thema', seen >= 1], ['alle', 'Weitblick', `Alle ${nThemes} Themen geöffnet`, nThemes > 0 && seen >= nThemes], ['adv', 'Advocatus bestanden', 'Schreib vor einer Wette auf, woran sie scheitern könnte', pre >= 1], ['geduld', 'Geduld', 'Bestätige eine Wette erst nach 48 Stunden', waited >= 1], ['nein', 'Nein gesagt', 'Verwirf eine Idee. Nicht kaufen ist auch ein Entscheid', no >= 1], ['zeit', 'Zeitreise', 'Spiel im Simulator die Zeitreise ab', !!state.played], ['krise', 'Krisenfest', 'Stell im Simulator deine Eckwerte ein', !!state.sim], ['sicher', 'Gesichert', 'Exportiere eine Sicherung', !!state.exported]].map(([id, name, how, got]) => ({ id, name, how, got }));
+    let lv = 0; LEVELS.forEach(([min], i) => { if (pts >= min) lv = i; });
+    const next = LEVELS[lv + 1];
+    return { pts, lv, name: LEVELS[lv][1], next, prog: next ? (pts - LEVELS[lv][0]) / (next[0] - LEVELS[lv][0]) : 1, badges };
+  }
+  function gameCard() {
+    const g = game(), R = 34, C = 2 * Math.PI * R;
+    return `<div class="card game"><svg viewBox="0 0 84 84" class="ring" aria-hidden="true"><circle cx="42" cy="42" r="${R}" class="bg"/><circle cx="42" cy="42" r="${R}" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - g.prog)}" style="--c:${C}"/><text x="42" y="47" text-anchor="middle">${g.pts}</text></svg>
+      <div><div class="sub">Stufe ${g.lv + 1} von ${LEVELS.length}</div><b class="lvl">${g.name}</b><div class="sub">${g.next ? `Noch ${g.next[0] - g.pts} Punkte bis «${g.next[1]}».` : 'Höchste Stufe erreicht.'} Punkte gibt es für Sorgfalt und Geduld, nicht fürs Kaufen.</div></div>
+      <div class="badges">${g.badges.map((b) => `<span class="badge${b.got ? ' got' : ''}" title="${esc(b.how)}">${b.got ? '★' : '☆'} ${esc(b.name)}${b.got ? '' : `<small>${esc(b.how)}</small>`}</span>`).join('')}</div></div>`;
+  }
+  function toast(msg, party) {
+    let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800);
+    if (party && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const box = document.createElement('div'); box.className = 'confetti'; box.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${['#3554f4', '#12b886', '#ff7a45', '#8b5cf6', '#f5b700'][i % 5]};animation-delay:${(i % 7) * 60}ms"></i>`).join(''); document.body.appendChild(box); setTimeout(() => box.remove(), 2600); }
+  }
+  function gameCheck() {
+    const g = game(), had = state.badges || [], now = g.badges.filter((b) => b.got).map((b) => b.id), fresh = now.filter((b) => !had.includes(b));
+    const up = state.lv != null && g.lv > state.lv;
+    if (fresh.length || state.lv !== g.lv) { state.badges = now; state.lv = g.lv; save(); }
+    if (up) toast(`Neue Stufe: ${g.name}`, true); else if (fresh.length) toast(`Abzeichen: ${g.badges.find((b) => b.id === fresh[0]).name}`, true);
   }
 
   /* ---------- Entdecken ---------- */
@@ -49,6 +79,7 @@
     const news = []; for (let i = 0; news.length < 3 && lists.some((l) => l[i]); i++) lists.forEach((l) => { if (l[i] && news.length < 3) news.push(l[i]); });
     return `${lead ? `<div class="hero"><div class="kicker">Deine Entdeckung</div><h1>${lead.hero.lines.map(esc).join('<br>')}</h1><p>${esc(lead.hero.text)}</p><button class="btn pri" data-go="thema-${esc(lead.id)}">Thema entdecken</button></div>` : ''}
     ${(() => { const dc = decision(); return `<div class="card dec" style="margin-bottom:18px"><div class="sub">Diesen Monat entscheiden</div><b>${esc(dc[0])}</b><p style="margin:6px 0 10px">${esc(dc[1])}</p><button class="btn sm" data-go="brief">Monatsbrief lesen</button></div>`; })()}
+    ${gameCard()}
     ${news.length ? `<section class="block"><h2>3 Dinge, die du wissen solltest</h2><div class="three">${news.map((n, i) => `<div class="card"><div class="num">${i + 1}</div><div><b>${esc(n.title)}</b> ${KIND[n.kind] || ''}<div class="sub">${esc(n.text)} ${n.source ? src(n.d, n.source) : ''} <span class="pill">${esc(n.d.title)}</span></div></div></div>`).join('')}</div><p class="asof">Stand ${date(lead.asOf)}</p></section>` : ''}
     <section class="block"><h2>Deine Themen</h2><p class="lead">Jedes Thema ist eine Reise: das Problem, die Lösungen, die Firmen dahinter, deine Wette.</p><div class="grid">${index.themes.map((t) => { const d = t.id && dossiers[t.id]; return `<div class="card tcard${d ? '' : ' locked'}"${d ? ` data-go="thema-${esc(t.id)}"` : ''}><h3>${esc(t.title)}</h3><div class="sub">${esc(t.teaser)}</div><div class="st">${d ? `<span class="pill new">Bereit</span> ${Object.keys(d.ideas).length} Ideen` : 'Noch nicht recherchiert'}</div></div>`; }).join('')}</div></section>
     <section class="block"><div class="card dec"><h2 style="margin-top:0">Simulator</h2><p class="sub">Was wird aus deinem Geld? Sechs Regler, dazu eine Zeitreise durch die Krisen seit 1996 mit echten Kursen.</p><button class="btn pri" data-go="simulator">Simulator öffnen</button></div></section>
@@ -58,6 +89,7 @@
   /* ---------- Thema ---------- */
   function thema(id) {
     const d = dossiers[id];
+    if (d && !(state.seen || {})[id]) { state.seen = { ...(state.seen || {}), [id]: 1 }; save(); }
     if (!d) return '<p>Dieses Thema ist noch nicht recherchiert.</p><button class="btn" data-go="radar">Zurück</button>';
     const chip = (i) => `<button class="chip" data-idea="${esc(key(id, i))}">${mark(id, i)}<b>${esc(d.ideas[i].name)}</b><small>${esc(d.ideas[i].tick)}</small></button>`;
     return `<div class="kicker">Thema</div><h1>${esc(d.title)}</h1><p class="asof">Recherchiert mit KI, Stand ${date(d.asOf)}. Quellen sind verlinkt. Keine Anlageempfehlung.</p>
@@ -76,13 +108,14 @@
   const sortVal = (x, c) => (c === 'total' ? x.s.total : c === 'buy' ? buyShare(x) : c === 'risk' ? -RISK[x.risk] : c === 'fpe' ? (x.fpe == null ? null : -x.fpe) : c === 'heat' ? (x.heat == null ? null : -x.heat) : x[c]);
   const band = (x) => (x.heat == null ? '<span class="sub">k. A.</span>' : `<span class="band" title="Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}"><i style="left:${x.heat}%"></i></span><div class="sub">${x.below ? '−' + x.below + ' %' : 'am Hoch'}</div>`);
   const chPill = (x) => (x.ch ? ' <span class="pill ch">Schweiz</span>' : '');
-  const segs = (s) => `<span class="seg" title="Wachstum ${s.wachstum}, Bewertung ${s.bewertung}, Analysten ${s.analysten}, Themenbezug ${s.themenbezug}"><i style="width:${s.wachstum}%;background:var(--ok)"></i><i style="width:${s.bewertung}%;background:var(--acc)"></i><i style="width:${s.analysten}%;background:var(--warn)"></i><i style="width:${s.themenbezug}%;background:var(--acc2)"></i></span>`;
+  const PARTS = [['wachstum', 'Wachstum', 'var(--ok)'], ['bewertung', 'Bewertung', 'var(--acc)'], ['qualitaet', 'Qualität', '#22c1dc'], ['bilanz', 'Bilanz', '#f59fc1'], ['analysten', 'Analysten', 'var(--warn)'], ['themenbezug', 'Themenbezug', 'var(--acc2)']];
+  const segs = (s) => `<span class="seg" title="${PARTS.map(([k, l]) => `${l} ${s[k]}`).join(', ')}">${PARTS.map(([k, , c]) => `<i style="width:${s[k]}%;background:${c}"></i>`).join('')}</span>`;
   const dots = (n) => `<span class="dots" title="${n} von 5">${'●'.repeat(n)}<span>${'●'.repeat(5 - n)}</span></span>`;
   function rankTable(rows, withTheme) {
     const list = rows.slice().sort((a, b) => { const va = sortVal(a.x, sortBy), vb = sortVal(b.x, sortBy); return (vb == null ? -1e9 : vb) - (va == null ? -1e9 : va); });
     return `<label class="field sortm">Sortieren nach<select data-sortsel>${COLS.map(([c, l]) => `<option value="${c}"${sortBy === c ? ' selected' : ''}>${l.replace(/&shy;/g, '')}</option>`).join('')}</select></label><div class="rkwrap"><table class="rk"><thead><tr><th>#</th><th>Firma</th>${COLS.map(([c, l]) => `<th><button data-sort="${c}" class="${sortBy === c ? 'on' : ''}">${l}${sortBy === c ? ' ▾' : ''}</button></th>`).join('')}</tr></thead><tbody>${list.map(({ t, x, top }, n) => `<tr class="${top ? 'top' : ''}"><td>${n + 1}</td><td><button class="lnk" data-idea="${esc(key(t, x.id))}">${esc(x.name)}</button>${top ? ` <span class="pill new">Top ${top}</span>` : ''}${chPill(x)} ${mark(t, x.id)}<div class="sub">${withTheme ? `<b>${esc(dossiers[t].title)}</b> · ` : ''}${esc(x.role)}</div></td><td><b>${x.s.total}</b>${segs(x.s)}</td><td>${pc(x.revG2, 1)}</td><td>${pc(x.epsG2, 1)}</td><td>${x.fpe == null ? '<span class="sub">k. A.</span>' : nf(x.fpe, 1)}</td><td>${Math.round(buyShare(x))} %<div class="sub">${x.sb + x.buy} von ${x.sb + x.buy + x.hold + x.sell}</div></td><td>${pc(x.upside, 1)}</td><td>${band(x)}</td><td>${dots(x.purity)}</td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr>`).join('')}</tbody></table></div>`;
   }
-  const METHOD = `<details class="fach"><summary>Fachansicht: So entstehen die Punkte</summary><p>Vier Bausteine zu je höchstens 25 Punkten. Die Farben im Balken zeigen, woher die Punkte kommen.</p><table><tr><td><b style="color:var(--ok)">Wachstum</b><div class="sub">Erwartetes Umsatzwachstum im nächsten Geschäftsjahr. 60 % und mehr ergibt 25 Punkte. Ohne Schätzung: 6 Punkte.</div></td></tr><tr><td><b style="color:var(--acc)">Bewertung</b><div class="sub">Erwartetes KGV geteilt durch erwartetes Gewinnwachstum (PEG). 0.5 und tiefer ergibt 25 Punkte, 3 und höher null. Ohne Gewinn: 3 Punkte.</div></td></tr><tr><td><b style="color:var(--warn)">Analysten</b><div class="sub">Anteil der Kaufempfehlungen (bis 15 Punkte) plus Abstand zum mittleren Kursziel (bis 10 Punkte, gedeckelt bei 60 %).</div></td></tr><tr><td><b style="color:var(--acc2)">Themenbezug</b><div class="sub">Wie viel vom Geschäft hängt am Thema? 1 bis 5, je 5 Punkte. Das ist eine Einschätzung, keine Messung.</div></td></tr></table><p class="sub"><b>Grenzen.</b> Analysten sind fast immer optimistisch, Kursziele treffen selten ein. Schätzungen für Firmen ohne Gewinn sind kaum belastbar. Die Punktzahl vergleicht Titel innerhalb eines Themas. Sie sagt nicht, ob der Titel steigt. Der Datenstand ist je Titel verschieden und steht im Steckbrief.</p><p class="sub"><b>Kurs im Jahresband.</b> Zeigt, wo der Kurs zwischen dem Tief und dem Hoch der letzten 52 Wochen steht. Links heisst abgekühlt, rechts heiss gelaufen. Der Wert fliesst nicht in die Punkte ein. Kurs und Band stammen teils von verschiedenen Tagen.</p></details>`;
+  const METHOD = `<details class="fach"><summary>Fachansicht: So entstehen die Punkte</summary><p>Sechs Bausteine, zusammen 100 Punkte. Die Farben im Balken zeigen, woher die Punkte kommen. Zwei unabhängige Quellen fliessen ein.</p><table><tr><td><b style="color:var(--ok)">Wachstum, bis 20</b><div class="sub">Erwartetes Umsatzwachstum im nächsten Geschäftsjahr. 60 % und mehr ergibt die volle Punktzahl.</div></td></tr><tr><td><b style="color:var(--acc)">Bewertung, bis 20</b><div class="sub">Erwartetes KGV geteilt durch erwartetes Gewinnwachstum (PEG). 0.5 und tiefer ergibt 20 Punkte, 3 und höher null.</div></td></tr><tr><td><b style="color:#22c1dc">Qualität, bis 20</b><div class="sub">Operative Marge, Eigenkapitalrendite und freier Geldfluss im Verhältnis zum Börsenwert. Zweite Quelle.</div></td></tr><tr><td><b style="color:#f59fc1">Bilanz, bis 10</b><div class="sub">Nettoschulden im Verhältnis zum Betriebsgewinn vor Abschreibungen. Keine Nettoschulden ergibt 10 Punkte, das Vierfache und mehr null. Zweite Quelle.</div></td></tr><tr><td><b style="color:var(--warn)">Analysten, bis 15</b><div class="sub">Anteil der Kaufempfehlungen (bis 9) plus Abstand zum Kursziel (bis 6). Liegen zwei Kursziele vor, zählt ihr Mittel.</div></td></tr><tr><td><b style="color:var(--acc2)">Themenbezug, bis 15</b><div class="sub">Wie viel vom Geschäft hängt am Thema? 1 bis 5, je 3 Punkte. Das ist eine Einschätzung, keine Messung.</div></td></tr></table><p class="sub"><b>Ohne zweite Quelle.</b> Für rund jeden vierten Titel fehlen Qualitäts- und Bilanzdaten. Diese Titel erhalten dort einen tiefen Ersatzwert (7 von 20 und 4 von 10) und sind im Steckbrief gekennzeichnet.</p><p class="sub"><b>Grenzen.</b> Analysten sind fast immer optimistisch, Kursziele treffen selten ein. Schätzungen für Firmen ohne Gewinn sind kaum belastbar. Die Punktzahl vergleicht Titel innerhalb eines Themas. Sie sagt nicht, ob der Titel steigt. Der Datenstand ist je Titel verschieden und steht im Steckbrief.</p><p class="sub"><b>Kurs im Jahresband.</b> Zeigt, wo der Kurs zwischen dem Tief und dem Hoch der letzten 52 Wochen steht. Links heisst abgekühlt, rechts heiss gelaufen. Der Wert fliesst nicht in die Punkte ein. Kurs und Band stammen teils von verschiedenen Tagen.</p></details>`;
   // Bewertung: erwartetes KGV im Verhältnis zum erwarteten Gewinnwachstum (PEG). Nur Titel mit Gewinn.
   const peg = (x) => (x.fpe == null || x.epsG2 == null ? null : x.epsG2 <= 0 ? Infinity : x.fpe / x.epsG2);
   function valBlock(rows) {
@@ -129,7 +162,7 @@
     const p = pick(t, i), pct = limitPct(idea), x = d.rk[i];
     const n = x ? x.sb + x.buy + x.hold + x.sell : 0;
     const kenn = x ? `<h3 style="margin-top:16px">Kennzahlen und Analysten</h3><div class="abar"><i style="width:${(x.sb / n) * 100}%;background:var(--ok)"></i><i style="width:${(x.buy / n) * 100}%;background:#8fe0bd"></i><i style="width:${(x.hold / n) * 100}%;background:var(--warn)"></i><i style="width:${(x.sell / n) * 100}%;background:var(--bad)"></i></div><p class="sub" style="margin-top:4px">${n} Analysten: ${x.sb} starker Kauf, ${x.buy} Kauf, ${x.hold} Halten, ${x.sell} Verkauf</p>
-      <table><tr><td>Kurs am ${date(x.date)}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}${backRow(x)}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td colspan="2" style="text-align:left">Was steckt schon im Preis?<div class="sub">${implied(x)}</div></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">Wachstum ${x.s.wachstum} · Bewertung ${x.s.bewertung} · Analysten ${x.s.analysten} · Themenbezug ${x.s.themenbezug}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a>, Stand ${date(x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
+      <table><tr><td>Kurs am ${date(x.date)}${x.live ? ' <span class="pill new">Tageskurs</span>' : ''}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}${backRow(x)}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td colspan="2" style="text-align:left">Was steckt schon im Preis?<div class="sub">${implied(x)}</div></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">${PARTS.map(([k, l]) => `${l} ${x.s[k]}`).join(' · ')}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><div id="deep">${x.y ? '<p class="sub">Zweite Quelle wird geladen …</p>' : '<p class="sub"><span class="pill">eine Quelle</span> Für diesen Titel gibt es keine zweite Quelle. Qualität und Bilanz sind nicht geprüft.</p>'}</div><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a> (Quelle 1), Analystendaten vom ${date(x.date0 || x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
     const full = idea.lite ? `<p class="sub">Für diesen Titel gibt es noch keinen ausführlichen Steckbrief mit Dafür und Dagegen, nur die Kennzahlen.</p>${kenn}` : `<div class="vs"><div class="pro"><h3>Dafür</h3>${esc(idea.pro)}</div><div class="con"><h3>Dagegen</h3>${esc(idea.con)}</div></div>
       <h3>Fakten</h3><table>${idea.facts.map(([f, v, s]) => `<tr><td>${esc(f)}<div class="sub">${src(d, s)}</div></td><td><b>${esc(v)}</b></td></tr>`).join('')}</table>${kenn}
       <h3 style="margin-top:16px">Wann liege ich falsch?</h3><p>${esc(idea.exit)} <span class="sub">(Vorschlag)</span></p>
@@ -138,6 +171,48 @@
       <p class="sub">${pct ? `Dein Rahmen: höchstens <b>${chf((basis() * pct) / 100)}</b> (${pct} % von ${chf(basis())}${total() ? '' : ', Planvermögen'}).` : `Wird über die Aufteilung im Fundament gesteuert (Ziel ${state.targets.gold} %).`} Stand ${date(d.asOf)}.</p></div>
       <div class="act">${p === 'wette' || p === 'vor' ? `<button class="btn pri sel" data-pick="wette" data-key="${esc(k)}">${p === 'vor' ? 'Vorgemerkt' : 'Meine Wette'}</button>` : `<button class="btn pri" data-adv="${esc(k)}">Meine Wette</button>`}${[['watch', 'Beobachten'], ['nein', 'Passt nicht']].map(([s, l]) => `<button class="btn${p === s ? ' sel' : ''}" data-pick="${s}" data-key="${esc(k)}">${l}</button>`).join('')}<button class="btn" data-close style="margin-left:auto">Schliessen</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0;
+    if (x) deepFill(x);
+  }
+
+  /* ---------- Zweite Quelle: Schwester-App «Anlageideen» (Yahoo Finance, täglich) ---------- */
+  const DEEP = '/anlageideen/data/'; const deepCache = {}; let live = null;
+  const deepGet = (f) => (deepCache[f] = deepCache[f] || getJSON(DEEP + f).catch(() => null));
+  // Tageskurse überschreiben die gespeicherten Kurse, Kursziel-Abstand und Jahresband werden neu gerechnet
+  async function liveApply() {
+    const k = await deepGet('kurse.json'); if (!k || !k.werte) return;
+    live = k.stand; let n = 0;
+    Object.values(dossiers).forEach((d) => ((d.ranking || {}).stocks || []).forEach((x) => {
+      const v = x.y && k.werte[x.y.sym]; if (!v || !v.p || v.cur !== x.cur || !(v.p / x.price > 0.4 && v.p / x.price < 2.5)) return;
+      x.price0 = x.price; x.date0 = x.date; x.price = v.p; x.date = v.d; x.live = true; n += 1;
+      if (x.target) x.upside = (x.target / v.p - 1) * 100;
+      if (v.hi52 && v.lo52) { const lo = Math.min(v.lo52, v.p), hi = Math.max(v.hi52, v.p); x.w52 = [lo, hi]; x.heat = Math.round(((v.p - lo) / (hi - lo)) * 100); x.below = Math.round((1 - v.p / hi) * 100); }
+      x.r1m = v.r1m; x.r1j = v.r1j; x.r5j = v.r5j;
+    }));
+    live = { stand: k.stand, n };
+  }
+  const SIG = { Positiv: 'ok', Neutral: 'warn', Vorsicht: 'bad' };
+  async function deepFill(x) {
+    const box = () => document.getElementById('deep'); if (!x.y || !box()) return;
+    const [th, ch] = await Promise.all([deepGet(`themen/${x.y.t}.json`), deepGet(`charts/${encodeURIComponent(x.y.sym)}.json`)]);
+    const t = th && th.titel.find((z) => z.symbol === x.y.sym);
+    if (!box() || !box().isConnected) return;
+    if (!t) { box().innerHTML = '<p class="sub"><span class="pill">eine Quelle</span> Die zweite Quelle ist gerade nicht erreichbar. Qualität und Bilanz stammen aus dem Stand der letzten Auswertung.</p>'; return; }
+    const f = t.fundamental || {}, an = t.analysten || {}, v = (val, unit = ' %', n = 1) => (val == null ? '<span class="sub">keine Daten</span>' : `<b>${nf(val, n)}${unit}</b>`);
+    const row = (l, sub, val) => `<tr><td>${l}${sub ? `<div class="sub">${sub}</div>` : ''}</td><td>${val}</td></tr>`;
+    const diff = an.kurszielMittel && x.target && an.waehrung === x.cur ? (an.kurszielMittel / x.target - 1) * 100 : null;
+    const chg = (an.aenderungen || []).slice(0, 3), news = ((t.geruechte || {}).medien || []).slice(0, 3);
+    const perf = [['1 Monat', x.r1m], ['1 Jahr', x.r1j], ['5 Jahre', x.r5j]].filter((p) => p[1] != null);
+    box().innerHTML = `${ch && ch.d1 && ch.d1.length > 5 ? `<h3 style="margin-top:18px">Kursverlauf</h3><div class="segc"><button class="btn sm sel" data-chr="d1">1 Jahr</button>${ch.w5 && ch.w5.length > 5 ? '<button class="btn sm" data-chr="w5">5 Jahre</button>' : ''}</div><div class="chart sm"><canvas id="cv-deep" role="img" aria-label="Kursverlauf"></canvas></div>` : ''}
+      ${perf.length ? `<div class="tiles t3">${perf.map(([l, p]) => `<div class="tile ${p >= 0 ? 'ok' : 'bad'}"><span>${l}</span><b>${p > 0 ? '+' : ''}${nf(p, 1)} %</b></div>`).join('')}</div>` : ''}
+      <h3 style="margin-top:18px">Qualität und Bilanz</h3><table>${row('Operative Marge', 'Was vom Umsatz als Betriebsgewinn bleibt', v(f.opMarge))}${row('Eigenkapitalrendite', '', v(f.roe))}${row('Freier Geldfluss', 'in Prozent des Börsenwerts', v(f.fcfRendite))}${row('Nettoschulden', 'als Vielfaches des Betriebsgewinns vor Abschreibungen. Über 3 gilt als hoch.', f.nettoschuldenEbitda == null ? v(null) : `<b style="color:${f.nettoschuldenEbitda > 3 ? 'var(--bad)' : 'inherit'}">${nf(f.nettoschuldenEbitda, 1)}-fach</b>`)}${row('Dividendenrendite', '', v(f.divRendite))}${row('Schwankung zum Markt (Beta)', 'Über 1 schwankt stärker als der Markt', v(f.beta, '', 2))}</table>
+      <h3 style="margin-top:18px">Zwei Quellen im Vergleich</h3><table><tr><td></td><td class="sub">Quelle 1</td><td class="sub">Quelle 2</td></tr><tr><td>Mittleres Kursziel</td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)}</b></td><td>${an.kurszielMittel ? `<b>${nf(an.kurszielMittel, an.kurszielMittel < 1000 ? 2 : 0)}</b>` : '<span class="sub">keine Daten</span>'}</td></tr><tr><td>Analysten</td><td><b>${x.sb + x.buy + x.hold + x.sell}</b></td><td><b>${an.anzahl == null ? 'k. A.' : an.anzahl}</b></td></tr><tr><td>Urteil der Auswertung</td><td><b>${x.s.total} Punkte</b></td><td>${t.fazit && t.fazit.signal ? `<span class="lamp ${{ ok: 'g', warn: 'y', bad: 'r' }[SIG[t.fazit.signal]] || 'y'}"></span> <b>${esc(t.fazit.signal)}</b>${t.fazit.score != null ? ` (${t.fazit.score})` : ''}` : '<span class="sub">keine Daten</span>'}</td></tr></table>
+      <p class="sub">${diff == null ? 'Die Kursziele lassen sich nicht direkt vergleichen.' : Math.abs(diff) > 15 ? `<b style="color:var(--warn)">Die beiden Kursziele liegen ${nf(Math.abs(diff), 0)} % auseinander.</b> Das zeigt, wie unsicher solche Ziele sind. Verlass dich auf keines der beiden.` : `Die beiden Kursziele liegen nur ${nf(Math.abs(diff), 0)} % auseinander. Die Quellen bestätigen sich.`}</p>
+      ${chg.length ? `<h3 style="margin-top:18px">Letzte Änderungen der Banken</h3><table>${chg.map((c) => row(`${esc(c.haus)}`, date(c.datum), `<b>${esc(c.zu || '')}</b>${c.kursziel ? `<div class="sub">Ziel ${nf(c.kursziel, 0)}${c.kurszielVorher ? `, vorher ${nf(c.kurszielVorher, 0)}` : ''}</div>` : ''}`)).join('')}</table>` : ''}
+      ${news.length ? `<h3 style="margin-top:18px">Neueste Meldungen</h3><ul class="src">${news.map((m) => `<li><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.titel)}</a> <span class="sub">${esc(m.quelle || '')}, ${date(m.datum)}</span></li>`).join('')}</ul>` : ''}
+      <p class="sub">${KIND.fakt} Quelle 2: Yahoo Finance, aufbereitet in deiner App <a href="/anlageideen/#/titel/${esc(x.y.t)}/${esc(x.y.sym)}" target="_blank" rel="noopener">Anlageideen</a>, Stand ${date(f.datum || th.stand)}. Dort gibt es die ganze Analyse.</p>`;
+    const draw = (key) => { const cv = document.getElementById('cv-deep'); if (!cv) return; const pts = ch[key], ys = pts.map((q) => q[1]), min = Math.min(...ys) * 0.97; plot(cv, { n: ys.length, max: Math.max(...ys) - min, lines: [{ y: ys.map((q) => q - min), color: ys[ys.length - 1] >= ys[0] ? '#12b886' : '#f0506e', w: 2 }], ticks: [[0, new Date(pts[0][0]).toLocaleDateString('de-CH', { month: 'short', year: '2-digit' })], [ys.length - 1, 'heute']], noY: true }); };
+    box().onclick = (e) => { const b = e.target.closest('[data-chr]'); if (!b) return; box().querySelectorAll('[data-chr]').forEach((z) => z.classList.toggle('sel', z === b)); draw(b.dataset.chr); };
+    if (ch && ch.d1) draw('d1');
   }
 
   /* ---------- Rückkehrzeit ---------- */
@@ -238,6 +313,7 @@
       return { name, peak: H.months[pk], eq: run((i) => H.eq[i] / H.eq[i - 1] - 1, 0), mix: run((i) => mixR(s, i), 0), dep: s.dep > 0 && s.start > 0 ? run((i) => mixR(s, i), s.dep) : null };
     });
   }
+  const CSSV = getComputedStyle(document.documentElement), CL = { line: CSSV.getPropertyValue('--line').trim() || '#dfe5f2', mute: CSSV.getPropertyValue('--mute').trim() || '#5d6785', acc: CSSV.getPropertyValue('--acc').trim() || '#3554f4', ink: CSSV.getPropertyValue('--ink').trim() || '#131a33' };
   function plot(cv, o) {
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
@@ -245,15 +321,15 @@
     const W = r.width, Ht = r.height, L = 4, R = 4, T = 16, B = 24, max = (o.max || 1) * 1.08;
     const x = (i) => L + ((W - L - R) * i) / Math.max(1, o.n - 1), y = (v) => Ht - B - ((Ht - T - B) * v) / max;
     c.font = '12px system-ui,sans-serif'; c.textBaseline = 'bottom';
-    (o.bands || []).forEach(([a, b]) => { c.fillStyle = 'rgba(255,107,122,.13)'; c.fillRect(x(a), T, Math.max(1, x(b) - x(a)), Ht - T - B); });
+    (o.bands || []).forEach(([a, b]) => { c.fillStyle = 'rgba(226,61,91,.10)'; c.fillRect(x(a), T, Math.max(1, x(b) - x(a)), Ht - T - B); });
     const step = [1, 2, 2.5, 5, 10].map((k) => k * 10 ** Math.floor(Math.log10(max / 4))).find((k) => max / k <= 4.5) || max;
-    for (let v = step; v < max; v += step) { c.strokeStyle = '#28314a'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(W - R, y(v)); c.stroke(); c.fillStyle = '#97a1b8'; c.textAlign = 'left'; c.fillText(axS(v), L + 2, y(v) - 2); }
-    c.strokeStyle = '#28314a'; c.beginPath(); c.moveTo(L, Ht - B); c.lineTo(W - R, Ht - B); c.stroke();
-    c.textBaseline = 'top'; (o.ticks || []).forEach(([i, t], k, arr) => { c.fillStyle = '#97a1b8'; c.textAlign = k === 0 ? 'left' : k === arr.length - 1 ? 'right' : 'center'; c.fillText(t, x(i), Ht - B + 6); });
-    if (o.area) { c.fillStyle = 'rgba(124,156,255,.18)'; c.beginPath(); o.area.hi.forEach((v, i) => (i ? c.lineTo(x(i), y(v)) : c.moveTo(x(i), y(v)))); for (let i = o.area.lo.length - 1; i >= 0; i--) c.lineTo(x(i), y(o.area.lo[i])); c.closePath(); c.fill(); }
+    if (!o.noY) for (let v = step; v < max; v += step) { c.strokeStyle = CL.line; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(W - R, y(v)); c.stroke(); c.fillStyle = CL.mute; c.textAlign = 'left'; c.fillText(axS(v), L + 2, y(v) - 2); }
+    c.strokeStyle = CL.line; c.beginPath(); c.moveTo(L, Ht - B); c.lineTo(W - R, Ht - B); c.stroke();
+    c.textBaseline = 'top'; (o.ticks || []).forEach(([i, t], k, arr) => { c.fillStyle = CL.mute; c.textAlign = k === 0 ? 'left' : k === arr.length - 1 ? 'right' : 'center'; c.fillText(t, x(i), Ht - B + 6); });
+    if (o.area) { c.fillStyle = 'rgba(53,84,244,.14)'; c.beginPath(); o.area.hi.forEach((v, i) => (i ? c.lineTo(x(i), y(v)) : c.moveTo(x(i), y(v)))); for (let i = o.area.lo.length - 1; i >= 0; i--) c.lineTo(x(i), y(o.area.lo[i])); c.closePath(); c.fill(); }
     const upto = o.upto == null ? o.n - 1 : o.upto;
     o.lines.forEach((l) => { c.strokeStyle = l.color; c.lineWidth = l.w || 2; c.setLineDash(l.dash || []); c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i <= Math.min(upto, l.y.length - 1); i++) (i ? c.lineTo(x(i), y(l.y[i])) : c.moveTo(x(i), y(l.y[i]))); c.stroke(); c.setLineDash([]); });
-    if (o.dot != null) { const l = o.lines[0]; c.fillStyle = '#fff'; c.beginPath(); c.arc(x(upto), y(l.y[upto]), 4.5, 0, 7); c.fill(); }
+    if (o.dot != null) { const l = o.lines[0]; c.fillStyle = CL.acc; c.beginPath(); c.arc(x(upto), y(l.y[upto]), 4.5, 0, 7); c.fill(); }
   }
   const bt = { pos: null, raf: 0, playing: false, last: 0, cache: null };
   function btStop() { cancelAnimationFrame(bt.raf); bt.playing = false; }
@@ -265,7 +341,7 @@
     document.querySelectorAll('[data-simret]').forEach((b) => b.classList.toggle('sel', +b.dataset.simret === s.ret));
     if (only !== 'past') {
       const f = simFuture(s), e = s.years, paid = f.paid[e];
-      plot($('#cv-fut'), { n: e + 1, max: Math.max(...f.hi), area: { lo: f.lo, hi: f.hi }, lines: [{ y: f.mid, color: '#7c9cff', w: 2.5 }, { y: f.paid, color: '#97a1b8', dash: [5, 5], w: 1.5 }], ticks: [[0, 'heute'], [Math.round(e / 2), `${Math.round(e / 2)} J.`], [e, `${e} Jahre`]].filter((t, i) => e > 1 || i !== 1) });
+      plot($('#cv-fut'), { n: e + 1, max: Math.max(...f.hi), area: { lo: f.lo, hi: f.hi }, lines: [{ y: f.mid, color: CL.acc, w: 2.5 }, { y: f.paid, color: CL.mute, dash: [5, 5], w: 1.5 }], ticks: [[0, 'heute'], [Math.round(e / 2), `${Math.round(e / 2)} J.`], [e, `${e} Jahre`]].filter((t, i) => e > 1 || i !== 1) });
       $('#fut-tiles').innerHTML = [['Eingezahlt', paid, ''], ['Schlechter Verlauf', f.lo[e], 'bad'], ['Mittlerer Verlauf', f.mid[e], 'acc'], ['Guter Verlauf', f.hi[e], 'ok']].map(([l, v, cl]) => `<div class="tile ${cl}"><span>${l}</span><b>${chfS(v)}</b>${cl && paid ? `<small>${v >= paid ? '+' : ''}${nf((v / paid - 1) * 100, 0)} % auf das Eingezahlte</small>` : '<small>ohne jede Rendite</small>'}</div>`).join('');
       $('#fut-say').innerHTML = `<b>Nach ${e} Jahren hast du im mittleren Verlauf ${chfS(f.mid[e])}.</b> In 8 von 10 Verläufen liegt das Ergebnis zwischen ${chfS(f.lo[e])} und ${chfS(f.hi[e])}. ${f.under >= 0.005 ? `In ${Math.max(1, Math.round(f.under * 100))} von 100 Verläufen hast du am Ende weniger als eingezahlt.` : 'In praktisch keinem Verlauf hast du am Ende weniger als eingezahlt.'}`;
     }
@@ -283,7 +359,7 @@
     let a = null; for (let i = 0; i <= k; i++) { if (p.dd[i] <= -10 && a == null) a = i - p.since[i]; if (p.dd[i] === 0 && a != null) { bands.push([a, i]); a = null; } } if (a != null) bands.push([a, k]);
     const yr = (y) => hist.months.indexOf(`${y}-01`) - p.i0, first = +hist.months[p.i0].slice(0, 4) + (hist.months[p.i0].endsWith('-01') ? 0 : 1), lastY = +hist.asOf.slice(0, 4);
     const ticks = [first, Math.round((first + lastY) / 2 / 5) * 5, lastY].filter((y, i, arr) => arr.indexOf(y) === i && yr(y) >= 0).map((y) => [yr(y), String(y)]);
-    plot(cv, { n: p.n, max: Math.max(...p.val), upto: k, dot: 1, bands, lines: [{ y: p.val, color: '#7c9cff', w: 2.5 }, { y: p.paid, color: '#97a1b8', dash: [5, 5], w: 1.5 }], ticks });
+    plot(cv, { n: p.n, max: Math.max(...p.val), upto: k, dot: 1, bands, lines: [{ y: p.val, color: CL.acc, w: 2.5 }, { y: p.paid, color: CL.mute, dash: [5, 5], w: 1.5 }], ticks });
     $('#bt-date').textContent = monS(hist.months[p.i0 + k]); $('#bt-val').textContent = chfS(p.val[k]); $('#bt-paid').textContent = chfS(p.paid[k]);
     const st = $('#bt-st'); st.className = 'tile ' + (p.dd[k] <= -10 ? 'bad' : p.dd[k] < 0 ? '' : 'ok');
     st.innerHTML = `<span>Stand</span><b>${p.dd[k] < -0.05 ? `${nf(p.dd[k], 0)} % unter dem Höchst` : 'Auf Höchststand'}</b><small>${p.dd[k] < -0.05 ? `seit ${durS(p.since[k], 1).replace('kein Einbruch', 'diesem Monat')}` : 'Einzahlungen herausgerechnet'}</small>`;
@@ -296,6 +372,7 @@
     const p = bt.cache; if (!p) return;
     if (bt.playing) { btStop(); btFrame(); return; }
     if (bt.pos >= p.n - 1) bt.pos = 0;
+    if (!state.played) { state.played = true; save(); gameCheck(); }
     bt.playing = true; bt.last = 0;
     const tick = (t) => { if (!bt.playing || !$('#cv-past')) { btStop(); return; } if (bt.last) bt.pos = Math.min(p.n - 1, bt.pos + ((t - bt.last) / 1000) * (p.n / 16)); bt.last = t; if (bt.pos >= p.n - 1) bt.playing = false; btFrame(); if (bt.playing) bt.raf = requestAnimationFrame(tick); };
     bt.raf = requestAnimationFrame(tick);
@@ -309,7 +386,7 @@
     <section class="block" id="s1"><h2>1. Deine Eckwerte</h2><div class="card"><div class="sliders">${Object.keys(SIMF).map(sl).join('')}</div><p class="sub" id="o-rest" style="margin-bottom:10px"></p><button class="btn sm" data-simreset>Werte aus meinem Profil</button></div></section>
     <section class="block" id="s2"><h2>2. Blick nach vorn</h2><p class="lead">800 mögliche Verläufe. Die Fläche zeigt, wo 8 von 10 landen, die Linie den mittleren.</p><div class="card">
       <div class="segc"><span class="sub">Aktienrendite pro Jahr:</span>${[[3, 'vorsichtig 3 %'], [5, 'mittel 5 %'], [7, 'zuversichtlich 7 %']].map(([v, l]) => `<button class="btn sm${s.ret === v ? ' sel' : ''}" data-simret="${v}">${l}</button>`).join('')}</div>
-      <div class="chart"><canvas id="cv-fut" role="img" aria-label="Mögliche Entwicklung des Vermögens"></canvas></div><div class="leg"><span><i style="background:#7c9cff"></i>mittlerer Verlauf</span><span><i style="background:rgba(124,156,255,.35)"></i>8 von 10 Verläufen</span><span><i class="dash"></i>eingezahlt</span></div>
+      <div class="chart"><canvas id="cv-fut" role="img" aria-label="Mögliche Entwicklung des Vermögens"></canvas></div><div class="leg"><span><i style="background:var(--acc)"></i>mittlerer Verlauf</span><span><i style="background:rgba(53,84,244,.25)"></i>8 von 10 Verläufen</span><span><i class="dash"></i>eingezahlt</span></div>
       <div class="tiles" id="fut-tiles"></div><p id="fut-say"></p>
       <p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Modellrechnung, keine Prognose. Annahmen von mir: Aktien schwanken um ${RKVOL} % pro Jahr, Gold und Liquidität bleiben stabil, die Aufteilung wird laufend gehalten. Steuern und Teuerung fehlen.</p></div></section>
     <section class="block" id="s3"><h2>3. Zeitreise mit echten Kursen</h2><p class="lead">Dasselbe Depot, gestartet in der Vergangenheit. Drück auf Abspielen und sieh zu, wie es durch die Krisen geht.</p><div class="card">
@@ -317,7 +394,7 @@
       <div class="tiles bt"><div class="tile"><span id="bt-date">&nbsp;</span><b id="bt-val">&nbsp;</b><small>Depotwert</small></div><div class="tile"><span>Eingezahlt</span><b id="bt-paid">&nbsp;</b><small>Start plus Einzahlungen</small></div><div class="tile" id="bt-st"></div></div>
       <div class="chart"><canvas id="cv-past" role="img" aria-label="Verlauf des Depots seit dem Einstieg"></canvas></div>
       <div class="btctl"><button class="btn pri" id="bt-play" data-btplay>Abspielen</button><input type="range" id="bt-scrub" min="0" max="1" step="1" value="0" aria-label="Zeitpunkt wählen"></div>
-      <div class="leg"><span><i style="background:#7c9cff"></i>Depotwert</span><span><i class="dash"></i>eingezahlt</span><span><i style="background:rgba(255,107,122,.35)"></i>mehr als 10 % unter dem Höchst</span></div>
+      <div class="leg"><span><i style="background:var(--acc)"></i>Depotwert</span><span><i class="dash"></i>eingezahlt</span><span><i style="background:rgba(226,61,91,.25)"></i>mehr als 10 % unter dem Höchst</span></div>
       <h3>Logbuch der Einbrüche</h3><ul class="btlog" id="bt-log"></ul>
       <p class="sub" style="margin-bottom:0">${KIND.fakt} Echte Monatswerte in Franken bis ${monS(hist.asOf)}: ${src(hist, 'sp')}, ${src(hist, 'gold')}, ${src(hist, 'fx')}. ${KIND.einschaetzung} Aktien sind hier US-Aktien als Näherung für Weltaktien, eine frei verfügbare Reihe für den Weltindex habe ich nicht. Monatswerte glätten: Kurze Abstürze wie Corona fielen an einzelnen Tagen tiefer aus. Liquidität ohne Zins, Aufteilung laufend gehalten.</p></div></section>
     <section class="block" id="s4"><h2>4. Rückkehrzeit je Krise</h2><p class="lead">Wie lange es vom Höchststand vor der Krise dauerte, bis der alte Stand wieder erreicht war. Gerechnet in Franken, für deine Eckwerte.</p><div class="grid crg" id="crises"></div><div class="card" style="margin-top:14px"><p id="cr-say" style="margin-top:0"></p><p class="sub" style="margin-bottom:0">«Mit Einzahlungen» heisst: Du hast am Höchststand deinen Startbetrag im Depot und zahlst weiter ein. Zurück bist du, sobald das Depot mehr wert ist als Startbetrag plus alle Einzahlungen. Balken zeigen die Dauer, blasse Balken laufen noch.</p></div>
@@ -572,6 +649,7 @@
   /* ---------- Steuerung ---------- */
   function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich', 'cockpit', 'brief', 'simulator'].includes(h) ? h : 'radar'; }
   function render() {
+    if (!render.keep) view.classList.remove('still');
     const r = route();
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === (r.startsWith('thema-') || r === 'vergleich' ? 'radar' : r === 'brief' ? 'cockpit' : r)));
     const n = Object.values(state.picks).filter((p) => p.status === 'wette' || p.status === 'vor').length;
@@ -579,6 +657,7 @@
     view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich, cockpit, brief: briefPage, simulator }[r]();
     btStop(); if (r === 'simulator') { bt.pos = null; simDraw(); }
     labelTables();
+    gameCheck();
     deposit();
     const imp = $('#imp');
     if (imp) imp.onchange = async () => { try { const raw = JSON.parse(await imp.files[0].text()); if (!raw || typeof raw.picks !== 'object') throw new Error(); state = migrate(raw); save(); render(); } catch { $('#ferr').textContent = 'Die Datei ist keine gültige Sicherung.'; } };
@@ -592,7 +671,7 @@
     });
   }
   function go(v) { if (route() === v) { render(); } else location.hash = v === 'radar' ? '' : v; window.scrollTo(0, 0); }
-  function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  function rerender() { const y = window.scrollY; view.classList.add('still'); render.keep = true; render(); render.keep = false; window.scrollTo(0, y); }
   window.addEventListener('hashchange', render);
   document.addEventListener('change', (e) => {
     const ds = e.target.dataset;
@@ -650,6 +729,7 @@
       state.plan = Math.max(0, +view.querySelector('[data-set=plan]').value || 0);
       save(); render();
     } else if ('export' in ds) {
+      if (!state.exported) { state.exported = true; save(); gameCheck(); }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
       a.download = `radar-sicherung-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);

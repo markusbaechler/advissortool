@@ -382,10 +382,11 @@
   ]
  },
  "ranking": {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "note": "Vier der zehn Firmen haben keinen Umsatz. Ihre Punktzahl ist deshalb wenig aussagekräftig, sie misst nur Hoffnung. Helus und Definium sind punktgleich.",
   "stocks": [
    {
+    "y": null,
     "id": "axsome",
     "name": "Axsome Therapeutics",
     "tick": "AXSM · Nasdaq",
@@ -394,11 +395,13 @@
     "risk": "hoch",
     "url": "https://stockanalysis.com/stocks/axsm/forecast/",
     "s": {
-     "wachstum": 25,
-     "bewertung": 25,
-     "analysten": 24,
-     "themenbezug": 20,
-     "total": 94
+     "wachstum": 20,
+     "bewertung": 20,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 12,
+     "total": 77
     },
     "ch": false,
     "w52": [
@@ -427,6 +430,7 @@
     "fpe": 39.0
    },
    {
+    "y": null,
     "id": "newron",
     "name": "Newron Pharmaceuticals",
     "tick": "NWRN · SIX",
@@ -435,11 +439,13 @@
     "risk": "sehr hoch",
     "url": "https://stockanalysis.com/quote/swx/NWRN/forecast/",
     "s": {
-     "wachstum": 25,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 78
+     "wachstum": 20,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 64
     },
     "ch": true,
     "w52": [
@@ -468,129 +474,7 @@
     "fpe": null
    },
    {
-    "id": "helus",
-    "name": "Helus Pharma",
-    "tick": "HELP · Nasdaq",
-    "role": "Psilocin gegen Depression, vor Zulassung",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/help/forecast/",
-    "s": {
-     "wachstum": 6,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 59
-    },
-    "ch": false,
-    "w52": [
-     3.76,
-     15.15
-    ],
-    "heat": 58,
-    "below": 32,
-    "date": "2026-10-23",
-    "price": 10.36,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 11,
-    "target": 41.4,
-    "low": 15.15,
-    "high": 70.32,
-    "upside": 299.61,
-    "sb": 10,
-    "buy": 1,
-    "hold": 0,
-    "sell": 0,
-    "revG": null,
-    "revG2": null,
-    "epsG": 30.57,
-    "epsG2": 39.93,
-    "fpe": null
-   },
-   {
-    "id": "definium",
-    "name": "Definium Therapeutics",
-    "tick": "DFTX · Nasdaq",
-    "role": "LSD-Tablette gegen Depression",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/mnmd/forecast/",
-    "s": {
-     "wachstum": 6,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 59
-    },
-    "ch": false,
-    "w52": [
-     11.8,
-     49.7
-    ],
-    "heat": 63,
-    "below": 28,
-    "date": "2026-12-05",
-    "price": 35.81,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 19,
-    "target": 72.83,
-    "low": 55,
-    "high": 91,
-    "upside": 103.38,
-    "sb": 14,
-    "buy": 5,
-    "hold": 0,
-    "sell": 0,
-    "revG": null,
-    "revG2": null,
-    "epsG": null,
-    "epsG2": null,
-    "fpe": null
-   },
-   {
-    "id": "ghresearch",
-    "name": "GH Research",
-    "tick": "GHRS · Nasdaq",
-    "role": "Inhalierbares DMT, vor entscheidenden Studien",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/ghrs/forecast/",
-    "s": {
-     "wachstum": 6,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 59
-    },
-    "ch": false,
-    "w52": [
-     12.04,
-     31.44
-    ],
-    "heat": 79,
-    "below": 13,
-    "date": "2026-08-31",
-    "price": 27.28,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 9,
-    "target": 42.89,
-    "low": 38,
-    "high": 65,
-    "upside": 57.22,
-    "sb": 7,
-    "buy": 2,
-    "hold": 0,
-    "sell": 0,
-    "revG": null,
-    "revG2": null,
-    "epsG": -48.1,
-    "epsG2": -58.12,
-    "fpe": null
-   },
-   {
+    "y": null,
     "id": "lifestance",
     "name": "LifeStance Health",
     "tick": "LFST · Nasdaq",
@@ -599,11 +483,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/stocks/lfst/forecast/",
     "s": {
-     "wachstum": 6,
-     "bewertung": 12,
-     "analysten": 15,
-     "themenbezug": 25,
-     "total": 58
+     "wachstum": 5,
+     "bewertung": 10,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 9,
+     "themenbezug": 15,
+     "total": 50
     },
     "ch": false,
     "w52": [
@@ -632,88 +518,7 @@
     "fpe": 34.94
    },
    {
-    "id": "compass",
-    "name": "Compass Pathways",
-    "tick": "CMPS · Nasdaq",
-    "role": "Psilocybin, Zulassungsgesuch eingereicht",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/cmps/forecast/",
-    "s": {
-     "wachstum": 6,
-     "bewertung": 3,
-     "analysten": 24,
-     "themenbezug": 25,
-     "total": 58
-    },
-    "ch": false,
-    "w52": [
-     4.88,
-     15.87
-    ],
-    "heat": 53,
-    "below": 32,
-    "date": "2026-10-16",
-    "price": 10.75,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 16,
-    "target": 23.75,
-    "low": 13,
-    "high": 65,
-    "upside": 120.93,
-    "sb": 12,
-    "buy": 3,
-    "hold": 1,
-    "sell": 0,
-    "revG": null,
-    "revG2": null,
-    "epsG": null,
-    "epsG2": null,
-    "fpe": null
-   },
-   {
-    "id": "neuronetics",
-    "name": "Neuronetics",
-    "tick": "STIM · Nasdaq",
-    "role": "Magnetstimulation, eigene Kliniken",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/stim/forecast/",
-    "s": {
-     "wachstum": 4,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 57
-    },
-    "ch": false,
-    "w52": [
-     0.8,
-     3.44
-    ],
-    "heat": 32,
-    "below": 52,
-    "date": "2026-12-03",
-    "price": 1.64,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 5,
-    "target": 5.75,
-    "low": 4,
-    "high": 7,
-    "upside": 250.61,
-    "sb": 4,
-    "buy": 1,
-    "hold": 0,
-    "sell": 0,
-    "revG": 8.77,
-    "revG2": 9.1,
-    "epsG": null,
-    "epsG2": null,
-    "fpe": null
-   },
-   {
+    "y": null,
     "id": "acadia",
     "name": "Acadia Healthcare",
     "tick": "ACHC · Nasdaq",
@@ -723,10 +528,12 @@
     "url": "https://stockanalysis.com/stocks/achc/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 19,
-     "analysten": 10,
-     "themenbezug": 25,
-     "total": 56
+     "bewertung": 15,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 6,
+     "themenbezug": 15,
+     "total": 49
     },
     "ch": false,
     "w52": [
@@ -755,6 +562,227 @@
     "fpe": 20.54
    },
    {
+    "y": null,
+    "id": "helus",
+    "name": "Helus Pharma",
+    "tick": "HELP · Nasdaq",
+    "role": "Psilocin gegen Depression, vor Zulassung",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/help/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     3.76,
+     15.15
+    ],
+    "heat": 58,
+    "below": 32,
+    "date": "2026-10-23",
+    "price": 10.36,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 11,
+    "target": 41.4,
+    "low": 15.15,
+    "high": 70.32,
+    "upside": 299.61,
+    "sb": 10,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": 30.57,
+    "epsG2": 39.93,
+    "fpe": null
+   },
+   {
+    "y": null,
+    "id": "definium",
+    "name": "Definium Therapeutics",
+    "tick": "DFTX · Nasdaq",
+    "role": "LSD-Tablette gegen Depression",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/mnmd/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     11.8,
+     49.7
+    ],
+    "heat": 63,
+    "below": 28,
+    "date": "2026-12-05",
+    "price": 35.81,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 19,
+    "target": 72.83,
+    "low": 55,
+    "high": 91,
+    "upside": 103.38,
+    "sb": 14,
+    "buy": 5,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "y": null,
+    "id": "ghresearch",
+    "name": "GH Research",
+    "tick": "GHRS · Nasdaq",
+    "role": "Inhalierbares DMT, vor entscheidenden Studien",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/ghrs/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     12.04,
+     31.44
+    ],
+    "heat": 79,
+    "below": 13,
+    "date": "2026-08-31",
+    "price": 27.28,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 9,
+    "target": 42.89,
+    "low": 38,
+    "high": 65,
+    "upside": 57.22,
+    "sb": 7,
+    "buy": 2,
+    "hold": 0,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": -48.1,
+    "epsG2": -58.12,
+    "fpe": null
+   },
+   {
+    "y": null,
+    "id": "compass",
+    "name": "Compass Pathways",
+    "tick": "CMPS · Nasdaq",
+    "role": "Psilocybin, Zulassungsgesuch eingereicht",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/cmps/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 14,
+     "themenbezug": 15,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     4.88,
+     15.87
+    ],
+    "heat": 53,
+    "below": 32,
+    "date": "2026-10-16",
+    "price": 10.75,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 16,
+    "target": 23.75,
+    "low": 13,
+    "high": 65,
+    "upside": 120.93,
+    "sb": 12,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "revG": null,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "y": null,
+    "id": "neuronetics",
+    "name": "Neuronetics",
+    "tick": "STIM · Nasdaq",
+    "role": "Magnetstimulation, eigene Kliniken",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/stim/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 47
+    },
+    "ch": false,
+    "w52": [
+     0.8,
+     3.44
+    ],
+    "heat": 32,
+    "below": 52,
+    "date": "2026-12-03",
+    "price": 1.64,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 5,
+    "target": 5.75,
+    "low": 4,
+    "high": 7,
+    "upside": 250.61,
+    "sb": 4,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": 8.77,
+    "revG2": 9.1,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "y": null,
     "id": "idorsia",
     "name": "Idorsia",
     "tick": "IDIA · SIX",
@@ -763,11 +791,13 @@
     "risk": "sehr hoch",
     "url": "https://stockanalysis.com/quote/swx/IDIA/forecast/",
     "s": {
-     "wachstum": 10,
-     "bewertung": 3,
-     "analysten": 13,
-     "themenbezug": 15,
-     "total": 41
+     "wachstum": 8,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 8,
+     "themenbezug": 9,
+     "total": 38
     },
     "ch": true,
     "w52": [
@@ -796,6 +826,7 @@
     "fpe": null
    },
    {
+    "y": null,
     "id": "uhs",
     "name": "Universal Health Services",
     "tick": "UHS · NYSE",
@@ -805,10 +836,12 @@
     "url": "https://stockanalysis.com/stocks/uhs/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 17,
-     "analysten": 5,
-     "themenbezug": 15,
-     "total": 39
+     "bewertung": 13,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 3,
+     "themenbezug": 9,
+     "total": 38
     },
     "ch": false,
     "w52": [
@@ -837,6 +870,22 @@
     "fpe": 8.32
    },
    {
+    "y": {
+     "sym": "JNJ",
+     "t": "gesundheit",
+     "opM": 26.6,
+     "roe": 20.0,
+     "nd": 0.79,
+     "fcf": 2.9,
+     "div": 2.0,
+     "r1j": 32.5,
+     "yUp": 4.8,
+     "yN": 22,
+     "yKz": 279.94,
+     "ys": 45,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "jnj",
     "name": "Johnson & Johnson",
     "tick": "JNJ · NYSE",
@@ -845,11 +894,13 @@
     "risk": "tief",
     "url": "https://stockanalysis.com/stocks/jnj/forecast/",
     "s": {
-     "wachstum": 3,
+     "wachstum": 2,
      "bewertung": 0,
-     "analysten": 12,
-     "themenbezug": 5,
-     "total": 19
+     "qualitaet": 15,
+     "bilanz": 8,
+     "analysten": 7,
+     "themenbezug": 3,
+     "total": 35
     },
     "ch": false,
     "w52": [
@@ -886,15 +937,15 @@
   "top3": [
    {
     "id": "axsome",
-    "why": "Einziger Titel im Feld mit zugelassenen Medikamenten, starkem Wachstum und messbarer Bewertung. Gegenargument: Der erwartete Gewinnsprung von über 200 % im nächsten Jahr ist eine Schätzung, kein Ergebnis."
-   },
-   {
-    "id": "helus",
-    "why": "Dein eigener Kandidat. Punktgleich mit Definium, alle 11 Analysten raten zum Kauf. Gegenargument: Kein Umsatz. Die Punktzahl stammt nur aus Analystenoptimismus und Themenbezug. Eine gescheiterte Studie kann den Kurs halbieren."
+    "why": "Der Umsatz soll im nächsten Jahr um 59 % wachsen; erwartetes KGV 39 bei 224 % Gewinnwachstum. Gegenargument: Der Gewinnsprung von 224 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
    },
    {
     "id": "lifestance",
-    "why": "Macht schon heute Umsatz mit Therapieplätzen, unabhängig von einer Medikamentenzulassung. Gegenargument: Tiefe Margen, abhängig von den Tarifen der US-Krankenkassen."
+    "why": "9 von 11 Analysten raten zum Kauf, das mittlere Kursziel liegt 15 % über dem Kurs; erwartetes KGV 35 bei 20 % Gewinnwachstum. Gegenargument: Der Kurs steht nahe am Jahreshoch, die gute Nachricht ist also schon bekannt."
+   },
+   {
+    "id": "acadia",
+    "why": "Erwartetes KGV 21 bei 19 % Gewinnwachstum; das Geschäft hängt fast ganz am Thema. Gegenargument: Der Kurs steht nahe am Jahreshoch, die gute Nachricht ist also schon bekannt."
    }
   ]
  }

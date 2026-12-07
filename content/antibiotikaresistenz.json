@@ -94,7 +94,7 @@
    [
     "Die drei Besten der Rangliste",
     "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
-    "Innoviva, Spero Therapeutics, Merck & Co."
+    "Innoviva, Merck & Co., GSK"
    ],
    [
     "Die Ruhigen",
@@ -104,7 +104,7 @@
    [
     "Der Schweizer Weg",
     "In Franken, an der SIX oder mit Sitz in der Schweiz.",
-    "BioVersys, Basilea Pharmaceutica"
+    "Basilea Pharmaceutica, BioVersys"
    ]
   ],
   "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
@@ -133,6 +133,22 @@
   "note": "Nur wenige Titel hängen wirklich am Thema. Bei den grossen Konzernen und den Diagnostikfirmen ist der Anteil klein. Die Rangliste misst deshalb vor allem das übrige Geschäft.",
   "stocks": [
    {
+    "y": {
+     "sym": "INVA",
+     "t": "amr",
+     "opM": 39.5,
+     "roe": 18.0,
+     "nd": -1.3,
+     "fcf": 9.1,
+     "div": 0.0,
+     "r1j": -11.0,
+     "yUp": 81.1,
+     "yN": 6,
+     "yKz": 33.83,
+     "ys": 66,
+     "sig": "Positiv",
+     "d": "2026-12-07"
+    },
     "id": "innoviva",
     "name": "Innoviva",
     "tick": "INVA · Nasdaq",
@@ -141,11 +157,13 @@
     "risk": "hoch",
     "url": "https://stockanalysis.com/stocks/inva/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 23,
-     "analysten": 22,
-     "themenbezug": 20,
-     "total": 69
+     "wachstum": 3,
+     "bewertung": 18,
+     "qualitaet": 18,
+     "bilanz": 10,
+     "analysten": 13,
+     "themenbezug": 12,
+     "total": 75
     },
     "ch": false,
     "w52": [
@@ -174,129 +192,22 @@
     "fpe": 10.82
    },
    {
-    "id": "bioversys",
-    "name": "BioVersys",
-    "tick": "BIOV · SIX",
-    "role": "Wirkstoffe gegen Spitalkeime, noch in Studien",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/quote/swx/BIOV/forecast/",
-    "s": {
-     "wachstum": 2,
-     "bewertung": 3,
-     "analysten": 25,
-     "themenbezug": 25,
-     "total": 55
+    "y": {
+     "sym": "BSLN.SW",
+     "t": "amr",
+     "opM": 24.2,
+     "roe": 39.5,
+     "nd": -1.47,
+     "fcf": 3.9,
+     "div": 0.0,
+     "r1j": 46.8,
+     "yUp": 32.1,
+     "yN": 5,
+     "yKz": 101.62,
+     "ys": 78,
+     "sig": "Positiv",
+     "d": "2026-12-07"
     },
-    "ch": true,
-    "w52": [
-     21.2,
-     30.7
-    ],
-    "heat": 14,
-    "below": 27,
-    "date": "2026-11-19",
-    "price": 22.5,
-    "cur": "CHF",
-    "rating": "Strong Buy",
-    "analysts": 5,
-    "target": 65.8,
-    "low": 40.0,
-    "high": 100.0,
-    "upside": 192.44,
-    "sb": 4,
-    "buy": 1,
-    "hold": 0,
-    "sell": 0,
-    "revG": 1.52,
-    "revG2": 3.93,
-    "epsG": null,
-    "epsG2": null,
-    "fpe": null
-   },
-   {
-    "id": "spero",
-    "name": "Spero Therapeutics",
-    "tick": "SPRO · Nasdaq",
-    "role": "Antibiotikum zum Schlucken, vor der Zulassung",
-    "purity": 5,
-    "risk": "sehr hoch",
-    "url": "https://stockanalysis.com/stocks/spro/forecast/",
-    "s": {
-     "wachstum": 6,
-     "bewertung": 3,
-     "analysten": 18,
-     "themenbezug": 25,
-     "total": 52
-    },
-    "ch": false,
-    "w52": [
-     1.06,
-     3.08
-    ],
-    "heat": 10,
-    "below": 59,
-    "date": "2026-09-24",
-    "price": 1.26,
-    "cur": "USD",
-    "rating": "Buy",
-    "analysts": 2,
-    "target": 5.0,
-    "low": 4.0,
-    "high": 6.0,
-    "upside": 296.83,
-    "sb": 1,
-    "buy": 0,
-    "hold": 1,
-    "sell": 0,
-    "revG": -99.61,
-    "revG2": null,
-    "epsG": null,
-    "epsG2": null,
-    "fpe": null
-   },
-   {
-    "id": "merck",
-    "name": "Merck & Co.",
-    "tick": "MRK · NYSE",
-    "role": "Mehrere Reserve-Antibiotika",
-    "purity": 2,
-    "risk": "tief",
-    "url": "https://stockanalysis.com/stocks/mrk/forecast/",
-    "s": {
-     "wachstum": 1,
-     "bewertung": 25,
-     "analysten": 14,
-     "themenbezug": 10,
-     "total": 50
-    },
-    "ch": false,
-    "w52": [
-     90.9,
-     156.92
-    ],
-    "heat": 65,
-    "below": 15,
-    "date": "2026-11-20",
-    "price": 133.72,
-    "cur": "USD",
-    "rating": "Buy",
-    "analysts": 28,
-    "target": 161.53,
-    "low": 105.0,
-    "high": 186.0,
-    "upside": 20.8,
-    "sb": 14,
-    "buy": 5,
-    "hold": 9,
-    "sell": 0,
-    "revG": 3.43,
-    "revG2": 3.27,
-    "epsG": -68.96,
-    "epsG2": 221.53,
-    "fpe": 47.97
-   },
-   {
     "id": "basilea",
     "name": "Basilea Pharmaceutica",
     "tick": "BSLN · SIX",
@@ -306,10 +217,12 @@
     "url": "https://stockanalysis.com/quote/swx/BSLN/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 3,
-     "analysten": 17,
-     "themenbezug": 25,
-     "total": 47
+     "bewertung": 2,
+     "qualitaet": 16,
+     "bilanz": 10,
+     "analysten": 10,
+     "themenbezug": 15,
+     "total": 56
     },
     "ch": true,
     "w52": [
@@ -338,6 +251,81 @@
     "fpe": 14.88
    },
    {
+    "y": {
+     "sym": "MRK",
+     "t": "gesundheit",
+     "opM": 35.2,
+     "roe": 5.1,
+     "nd": 1.5,
+     "fcf": 4.0,
+     "div": 2.44,
+     "r1j": 44.4,
+     "yUp": 13.1,
+     "yN": 26,
+     "yKz": 161.56,
+     "ys": 53,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
+    "id": "merck",
+    "name": "Merck & Co.",
+    "tick": "MRK · NYSE",
+    "role": "Mehrere Reserve-Antibiotika",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/mrk/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 20,
+     "qualitaet": 13,
+     "bilanz": 6,
+     "analysten": 8,
+     "themenbezug": 6,
+     "total": 54
+    },
+    "ch": false,
+    "w52": [
+     90.9,
+     156.92
+    ],
+    "heat": 65,
+    "below": 15,
+    "date": "2026-11-20",
+    "price": 133.72,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 28,
+    "target": 161.53,
+    "low": 105.0,
+    "high": 186.0,
+    "upside": 20.8,
+    "sb": 14,
+    "buy": 5,
+    "hold": 9,
+    "sell": 0,
+    "revG": 3.43,
+    "revG2": 3.27,
+    "epsG": -68.96,
+    "epsG2": 221.53,
+    "fpe": 47.97
+   },
+   {
+    "y": {
+     "sym": "GSK.L",
+     "t": "amr",
+     "opM": 30.5,
+     "roe": 28.3,
+     "nd": 1.81,
+     "fcf": 6.9,
+     "div": 3.39,
+     "r1j": 10.0,
+     "yUp": 6.6,
+     "yN": 21,
+     "yKz": 2135.48,
+     "ys": 54,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "gsk",
     "name": "GSK",
     "tick": "GSK · London",
@@ -347,10 +335,12 @@
     "url": "https://stockanalysis.com/quote/lon/GSK/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 15,
-     "analysten": 9,
-     "themenbezug": 10,
-     "total": 36
+     "bewertung": 12,
+     "qualitaet": 20,
+     "bilanz": 5,
+     "analysten": 5,
+     "themenbezug": 6,
+     "total": 50
     },
     "ch": false,
     "w52": [
@@ -379,6 +369,125 @@
     "fpe": 9.79
    },
    {
+    "y": {
+     "sym": "SPRO",
+     "t": "amr",
+     "opM": 16.9,
+     "roe": null,
+     "nd": null,
+     "fcf": 2.5,
+     "div": 0.0,
+     "r1j": -58.0,
+     "yUp": null,
+     "yN": 3,
+     "yKz": 5.33,
+     "ys": 26,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
+    "id": "spero",
+    "name": "Spero Therapeutics",
+    "tick": "SPRO · Nasdaq",
+    "role": "Antibiotikum zum Schlucken, vor der Zulassung",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/spro/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 2,
+     "qualitaet": 10,
+     "bilanz": 4,
+     "analysten": 10,
+     "themenbezug": 15,
+     "total": 47
+    },
+    "ch": false,
+    "w52": [
+     1.06,
+     3.08
+    ],
+    "heat": 10,
+    "below": 59,
+    "date": "2026-09-24",
+    "price": 1.26,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 2,
+    "target": 5.0,
+    "low": 4.0,
+    "high": 6.0,
+    "upside": 296.83,
+    "sb": 1,
+    "buy": 0,
+    "hold": 1,
+    "sell": 0,
+    "revG": -99.61,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "y": null,
+    "id": "bioversys",
+    "name": "BioVersys",
+    "tick": "BIOV · SIX",
+    "role": "Wirkstoffe gegen Spitalkeime, noch in Studien",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/quote/swx/BIOV/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 45
+    },
+    "ch": true,
+    "w52": [
+     21.2,
+     30.7
+    ],
+    "heat": 14,
+    "below": 27,
+    "date": "2026-11-19",
+    "price": 22.5,
+    "cur": "CHF",
+    "rating": "Strong Buy",
+    "analysts": 5,
+    "target": 65.8,
+    "low": 40.0,
+    "high": 100.0,
+    "upside": 192.44,
+    "sb": 4,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": 1.52,
+    "revG2": 3.93,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "y": {
+     "sym": "BIM.PA",
+     "t": "amr",
+     "opM": 16.0,
+     "roe": 11.2,
+     "nd": -0.22,
+     "fcf": 5.5,
+     "div": 1.08,
+     "r1j": -13.1,
+     "yUp": -0.7,
+     "yN": 13,
+     "yKz": 89.96,
+     "ys": 38,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
     "id": "biomerieux",
     "name": "bioMérieux",
     "tick": "BIM · Paris",
@@ -389,9 +498,11 @@
     "s": {
      "wachstum": 2,
      "bewertung": 3,
-     "analysten": 4,
-     "themenbezug": 20,
-     "total": 30
+     "qualitaet": 12,
+     "bilanz": 10,
+     "analysten": 3,
+     "themenbezug": 12,
+     "total": 41
     },
     "ch": false,
     "w52": [
@@ -420,6 +531,22 @@
     "fpe": 19.97
    },
    {
+    "y": {
+     "sym": "4507.T",
+     "t": "amr",
+     "opM": 31.6,
+     "roe": 15.2,
+     "nd": 1.18,
+     "fcf": 4.6,
+     "div": 2.67,
+     "r1j": 30.2,
+     "yUp": -1.7,
+     "yN": 12,
+     "yKz": 3437.5,
+     "ys": 56,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "shionogi",
     "name": "Shionogi",
     "tick": "4507 · Tokio",
@@ -429,10 +556,12 @@
     "url": "https://stockanalysis.com/quote/tyo/4507/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 3,
-     "analysten": 9,
-     "themenbezug": 15,
-     "total": 28
+     "bewertung": 2,
+     "qualitaet": 16,
+     "bilanz": 7,
+     "analysten": 4,
+     "themenbezug": 9,
+     "total": 41
     },
     "ch": false,
     "w52": [
@@ -461,47 +590,22 @@
     "fpe": null
    },
    {
-    "id": "danaher",
-    "name": "Danaher",
-    "tick": "DHR · NYSE",
-    "role": "Schnelltests über die Tochter Cepheid",
-    "purity": 2,
-    "risk": "tief",
-    "url": "https://stockanalysis.com/stocks/dhr/forecast/",
-    "s": {
-     "wachstum": 3,
-     "bewertung": 1,
-     "analysten": 14,
-     "themenbezug": 10,
-     "total": 28
+    "y": {
+     "sym": "QGEN",
+     "t": "amr",
+     "opM": 26.7,
+     "roe": 10.8,
+     "nd": 1.09,
+     "fcf": 3.7,
+     "div": 0.71,
+     "r1j": 7.2,
+     "yUp": 1.2,
+     "yN": 11,
+     "yKz": 49.77,
+     "ys": 39,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
     },
-    "ch": false,
-    "w52": [
-     160.93,
-     242.8
-    ],
-    "heat": 85,
-    "below": 5,
-    "date": "2026-10-23",
-    "price": 230.5,
-    "cur": "USD",
-    "rating": "Strong Buy",
-    "analysts": 25,
-    "target": 244.14,
-    "low": 200.0,
-    "high": 310.0,
-    "upside": 5.92,
-    "sb": 17,
-    "buy": 4,
-    "hold": 4,
-    "sell": 0,
-    "revG": 7.26,
-    "revG2": 8.09,
-    "epsG": 9.05,
-    "epsG2": 9.3,
-    "fpe": 27.1
-   },
-   {
     "id": "qiagen",
     "name": "Qiagen",
     "tick": "QGEN · NYSE",
@@ -511,10 +615,12 @@
     "url": "https://stockanalysis.com/stocks/qgen/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 2,
-     "analysten": 8,
-     "themenbezug": 10,
-     "total": 22
+     "bewertung": 1,
+     "qualitaet": 13,
+     "bilanz": 7,
+     "analysten": 5,
+     "themenbezug": 6,
+     "total": 35
     },
     "ch": false,
     "w52": [
@@ -543,47 +649,81 @@
     "fpe": 20.69
    },
    {
-    "id": "bd",
-    "name": "Becton Dickinson",
-    "tick": "BDX · NYSE",
-    "role": "Laborgeräte für Keimnachweis und Resistenztests",
+    "y": {
+     "sym": "DHR",
+     "t": "amr",
+     "opM": 22.0,
+     "roe": 8.2,
+     "nd": 2.68,
+     "fcf": 2.9,
+     "div": 0.69,
+     "r1j": 3.8,
+     "yUp": 11.5,
+     "yN": 21,
+     "yKz": 259.86,
+     "ys": 37,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
+    "id": "danaher",
+    "name": "Danaher",
+    "tick": "DHR · NYSE",
+    "role": "Schnelltests über die Tochter Cepheid",
     "purity": 2,
     "risk": "tief",
-    "url": "https://stockanalysis.com/stocks/bdx/forecast/",
+    "url": "https://stockanalysis.com/stocks/dhr/forecast/",
     "s": {
-     "wachstum": 1,
+     "wachstum": 3,
      "bewertung": 1,
+     "qualitaet": 11,
+     "bilanz": 3,
      "analysten": 8,
-     "themenbezug": 10,
-     "total": 19
+     "themenbezug": 6,
+     "total": 32
     },
     "ch": false,
     "w52": [
-     140.11,
-     219.78
+     160.93,
+     242.8
     ],
-    "heat": 70,
-    "below": 11,
-    "date": "2026-10-27",
-    "price": 195.57,
+    "heat": 85,
+    "below": 5,
+    "date": "2026-10-23",
+    "price": 230.5,
     "cur": "USD",
-    "rating": "Buy",
-    "analysts": 16,
-    "target": 195.57,
-    "low": 165.0,
-    "high": 225.0,
-    "upside": 0.0,
-    "sb": 7,
-    "buy": 1,
-    "hold": 7,
-    "sell": 1,
-    "revG": -11.74,
-    "revG2": 2.34,
-    "epsG": -12.29,
-    "epsG2": 5.31,
-    "fpe": 15.48
+    "rating": "Strong Buy",
+    "analysts": 25,
+    "target": 244.14,
+    "low": 200.0,
+    "high": 310.0,
+    "upside": 5.92,
+    "sb": 17,
+    "buy": 4,
+    "hold": 4,
+    "sell": 0,
+    "revG": 7.26,
+    "revG2": 8.09,
+    "epsG": 9.05,
+    "epsG2": 9.3,
+    "fpe": 27.1
    },
    {
+    "y": {
+     "sym": "PFE",
+     "t": "amr",
+     "opM": 29.1,
+     "roe": 4.5,
+     "nd": 1.97,
+     "fcf": 7.9,
+     "div": 5.96,
+     "r1j": 11.4,
+     "yUp": 5.4,
+     "yN": 26,
+     "yKz": 30.26,
+     "ys": 48,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "pfizer",
     "name": "Pfizer",
     "tick": "PFE · NYSE",
@@ -593,10 +733,12 @@
     "url": "https://stockanalysis.com/stocks/pfe/forecast/",
     "s": {
      "wachstum": 0,
-     "bewertung": 3,
-     "analysten": 5,
-     "themenbezug": 10,
-     "total": 18
+     "bewertung": 2,
+     "qualitaet": 15,
+     "bilanz": 5,
+     "analysten": 3,
+     "themenbezug": 6,
+     "total": 31
     },
     "ch": false,
     "w52": [
@@ -623,26 +765,85 @@
     "epsG": -8.2,
     "epsG2": -2.44,
     "fpe": 10.16
+   },
+   {
+    "y": {
+     "sym": "BDX",
+     "t": "amr",
+     "opM": 16.5,
+     "roe": 5.7,
+     "nd": 2.96,
+     "fcf": 7.5,
+     "div": 1.95,
+     "r1j": 46.8,
+     "yUp": 4.1,
+     "yN": 15,
+     "yKz": 227.73,
+     "ys": 43,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
+    "id": "bd",
+    "name": "Becton Dickinson",
+    "tick": "BDX · NYSE",
+    "role": "Laborgeräte für Keimnachweis und Resistenztests",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/bdx/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 1,
+     "qualitaet": 12,
+     "bilanz": 3,
+     "analysten": 5,
+     "themenbezug": 6,
+     "total": 27
+    },
+    "ch": false,
+    "w52": [
+     140.11,
+     219.78
+    ],
+    "heat": 70,
+    "below": 11,
+    "date": "2026-10-27",
+    "price": 195.57,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 195.57,
+    "low": 165.0,
+    "high": 225.0,
+    "upside": 0.0,
+    "sb": 7,
+    "buy": 1,
+    "hold": 7,
+    "sell": 1,
+    "revG": -11.74,
+    "revG2": 2.34,
+    "epsG": -12.29,
+    "epsG2": 5.31,
+    "fpe": 15.48
    }
   ],
   "chNote": "Die Schweiz ist hier überraschend stark: Basilea (Basel) verdient bereits Geld mit Medikamenten gegen Pilze und Bakterien, BioVersys (Basel) ist seit 2025 an der SIX und entwickelt Wirkstoffe gegen Spitalkeime. Roche forscht an einem neuartigen Antibiotikum, für Roche liess sich die Datenseite nicht abrufen. Die Angaben zu den Firmen stammen aus meinem Wissensstand.",
   "cool": [
+   "spero",
    "bioversys",
-   "gsk",
    "shionogi"
   ],
   "top3": [
    {
     "id": "innoviva",
-    "why": "Erwartetes KGV 11 bei 16 % Gewinnwachstum; 4 von 5 Analysten raten zum Kauf, das mittlere Kursziel liegt 69 % über dem Kurs. Gegenargument: Nur 5 Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher. Dazu ist das Risiko hoch eingestuft."
-   },
-   {
-    "id": "spero",
-    "why": "Das Geschäft hängt fast ganz am Thema; 1 von 2 Analysten rät zum Kauf, das mittlere Kursziel liegt 297 % über dem Kurs. Gegenargument: Nur 2 Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher. Dazu ist das Risiko sehr hoch eingestuft."
+    "why": "Erwartetes KGV 11 bei 16 % Gewinnwachstum; operative Marge 40 %. Gegenargument: Nur 5 Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher. Dazu ist das Risiko hoch eingestuft."
    },
    {
     "id": "merck",
-    "why": "Erwartetes KGV 48 bei 222 % Gewinnwachstum; 19 von 28 Analysten raten zum Kauf, das mittlere Kursziel liegt 21 % über dem Kurs. Gegenargument: Der Gewinnsprung von 222 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
+    "why": "Erwartetes KGV 48 bei 222 % Gewinnwachstum; operative Marge 35 %. Gegenargument: Der Gewinnsprung von 222 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
+   },
+   {
+    "id": "gsk",
+    "why": "Operative Marge 30 %; erwartetes KGV 10 bei 6 % Gewinnwachstum. Gegenargument: Das Thema macht nur einen Teil des Geschäfts aus, du kaufst viel anderes mit."
    }
   ]
  }

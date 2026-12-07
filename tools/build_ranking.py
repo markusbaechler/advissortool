@@ -1,28 +1,7 @@
 # Schreibt den Block "ranking" in jedes Dossier. Aufruf: python3 tools/build_ranking.py
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from ranking_data import R, CH, W52, D, score, clip
-from themes_new import T, TEASER
-
-# Zweite Serie: Kennzahlen aus tools/data/ einlesen und an die Themen aus themes_new.py hängen
-here = os.path.dirname(__file__)
-def num(x): return None if x == 'N' else float(x)
-RAW, W2 = {}, {}
-for line in open(os.path.join(here, 'data', 'kennzahlen.txt'), encoding='utf8'):
-    line = line.strip()
-    if '|' not in line or line.startswith('#'): continue
-    ch = line.startswith('CH ')
-    p = (line[3:] if ch else line).split('|')
-    RAW[p[0]] = (ch, p[1], D(p[2], float(p[3]), p[4], p[5], int(p[6]), *[num(x) for x in p[7:11]], *[int(x) for x in p[11:15]], *[num(x) for x in p[15:20]]))
-for line in open(os.path.join(here, 'data', 'jahresband.txt'), encoding='utf8'):
-    a = line.split()
-    if len(a) == 3: W2[a[0]] = (float(a[1]), float(a[2]))
-for theme, t in T.items():
-    R[theme], CH[theme] = [], []
-    for sid, (name, tick, role, purity, risk) in t['meta'].items():
-        ch, path, d = RAW[sid]
-        (CH if ch else R)[theme].append((sid, name, tick, role, purity, risk, path, d))
-    if len(R[theme]) != 10: sys.exit('%s: %d statt 10 Titel' % (theme, len(R[theme])))
+from build_sources import R, CH, W52, W2, T, TEASER, clip
 
 def n0(x): return ('%.0f' % x)
 def auto_why(st, rows):
@@ -31,11 +10,14 @@ def auto_why(st, rows):
     pro = []
     if st['revG2'] is not None and st['revG2'] >= 8: pro.append((st['s']['wachstum'], 'der Umsatz soll im nächsten Jahr um %s %% wachsen' % n0(st['revG2'])))
     if st['fpe'] and st['epsG2'] and st['epsG2'] > 0: pro.append((st['s']['bewertung'], 'erwartetes KGV %s bei %s %% Gewinnwachstum' % (n0(st['fpe']), n0(st['epsG2']))))
-    pro.append((st['s']['analysten'], '%d von %d Analysten %s zum Kauf, das mittlere Kursziel liegt %s %% %s dem Kurs' % (b, tot, 'rät' if b == 1 else 'raten', n0(abs(st['upside'])), 'über' if st['upside'] >= 0 else 'unter')))
+    q = st.get('y')
+    if q and q['opM'] is not None and q['opM'] >= 15: pro.append((st['s']['qualitaet'], 'operative Marge %s %%' % n0(q['opM'])))
+    pro.append((st['s']['analysten'] * 20 / 15, '%d von %d Analysten %s zum Kauf, das mittlere Kursziel liegt %s %% %s dem Kurs' % (b, tot, 'rät' if b == 1 else 'raten', n0(abs(st['upside'])), 'über' if st['upside'] >= 0 else 'unter')))
     if st['purity'] >= 5: pro.append((st['s']['themenbezug'] - 6, 'das Geschäft hängt fast ganz am Thema'))
     pro.sort(key=lambda x: -x[0])
     txt = '; '.join(x[1] for x in pro[:2]); txt = txt[0].upper() + txt[1:] + '.'
-    if tot < 8: con = 'Nur %d Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher.%s' % (tot, ' Dazu ist das Risiko %s eingestuft.' % st['risk'] if st['risk'] in ('hoch', 'sehr hoch') else '')
+    if q and q['nd'] is not None and q['nd'] >= 3.5: con = 'Die Schulden sind hoch: Nettoschulden vom %s-Fachen des Betriebsgewinns vor Abschreibungen.' % ('%.1f' % q['nd'])
+    elif tot < 8: con = 'Nur %d Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher.%s' % (tot, ' Dazu ist das Risiko %s eingestuft.' % st['risk'] if st['risk'] in ('hoch', 'sehr hoch') else '')
     elif st['epsG2'] and st['epsG2'] > 100: con = 'Der Gewinnsprung von %s %% kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist.' % n0(st['epsG2'])
     elif st['risk'] in ('hoch', 'sehr hoch'): con = 'Das Risiko ist %s eingestuft, der Kurs kann sich schnell halbieren.' % st['risk']
     elif st['heat'] is not None and st['heat'] >= 75: con = 'Der Kurs steht nahe am Jahreshoch, die gute Nachricht ist also schon bekannt.'
@@ -97,25 +79,38 @@ CHNOTE = {
 }
 RISK_ORDER = {'tief': 1, 'mittel': 2, 'hoch': 3, 'sehr hoch': 4}
 
-def raw(d, purity):
-    s = score(d, purity)
-    g = 6 if d['revG2'] is None else clip(d['revG2'], 0, 60) / 60 * 25
-    v = 3 if (d['fpe'] is None or d['epsG2'] is None or d['epsG2'] <= 0) else clip((3 - d['fpe'] / d['epsG2']) / 2.5, 0, 1) * 25
+TIEFE = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'tiefe.json'), encoding='utf8'))
+def lin(x, lo, hi): return clip((x - lo) / (hi - lo), 0, 1)
+def raw(d, purity, q):
+    """Sechs Bausteine, zusammen 100: Wachstum 20, Bewertung 20, Qualität 20, Bilanz 10, Analysten 15, Themenbezug 15.
+    Qualität und Bilanz stammen aus der zweiten Quelle (Yahoo über «Anlageideen»). Fehlen sie, gibt es einen tiefen Ersatzwert."""
+    g = 5 if d['revG2'] is None else clip(d['revG2'], 0, 60) / 60 * 20
+    v = 2.5 if (d['fpe'] is None or d['epsG2'] is None or d['epsG2'] <= 0) else clip((3 - d['fpe'] / d['epsG2']) / 2.5, 0, 1) * 20
+    if q:
+        parts = [(q['opM'], 0, 30, 8), (q['roe'], 0, 25, 6), (q['fcf'], 0, 6, 6)]
+        have = [(x, lo, hi, w) for x, lo, hi, w in parts if x is not None]
+        ql = sum(lin(x, lo, hi) * w for x, lo, hi, w in have) / sum(w for *_, w in have) * 20 if have else 7
+        bl = 4 if q['nd'] is None else (1 - lin(q['nd'], 0, 4)) * 10
+    else: ql, bl = 7, 4
     tot = d['sb'] + d['buy'] + d['hold'] + d['sell']
-    a = (d['sb'] + d['buy']) / tot * 15 + clip(d['upside'], 0, 60) / 60 * 10
-    return s, g + v + a + purity * 5
+    ups = [d['upside']] + ([q['yUp']] if q and q.get('yUp') is not None and (q.get('yN') or 0) >= 3 else [])
+    a = (d['sb'] + d['buy']) / tot * 9 + clip(sum(ups) / len(ups), 0, 60) / 60 * 6
+    p = purity * 3
+    x = g + v + ql + bl + a + p
+    return dict(wachstum=round(g), bewertung=round(v), qualitaet=round(ql), bilanz=round(bl), analysten=round(a), themenbezug=p, total=round(x)), x
 
 base = os.path.join(os.path.dirname(__file__), '..', 'content')
 for theme, rows in R.items():
     stocks = []
     nch = set(r[0] for r in CH[theme])
     for (sid, name, tick, role, purity, risk, path, d) in list(rows) + CH[theme]:
-        s, exact = raw(d, purity)
+        q = TIEFE['titel'].get('%s/%s' % (theme, sid))
+        s, exact = raw(d, purity, q)
         w = (W2 if theme in T else W52).get(sid); heat = None
         if w:
             lo, hi = min(w[0], d['price']), max(w[1], d['price'])
             heat = round((d['price'] - lo) / (hi - lo) * 100); 
-        stocks.append(dict(id=sid, name=name, tick=tick, role=role, purity=purity, risk=risk, url='https://stockanalysis.com/%s/forecast/' % path, s=s, _x=exact, ch=sid in nch, w52=list(w) if w else None, heat=heat, below=round((1 - d['price'] / max(w[1], d['price'])) * 100) if w else None, **d))
+        stocks.append(dict(y=q, id=sid, name=name, tick=tick, role=role, purity=purity, risk=risk, url='https://stockanalysis.com/%s/forecast/' % path, s=s, _x=exact, ch=sid in nch, w52=list(w) if w else None, heat=heat, below=round((1 - d['price'] / max(w[1], d['price'])) * 100) if w else None, **d))
     stocks.sort(key=lambda x: -x['_x'])
     top, wild = [], 0
     for st in stocks:
@@ -133,10 +128,9 @@ for theme, rows in R.items():
         doc = new_doc(theme, T[theme], stocks, top)
         doc['ranking'] = dict(asOf='2026-12-07', note=T[theme]['note'], stocks=stocks, chNote=T[theme]['chnote'], cool=cool, top3=[dict(id=t, why=auto_why(byid[t], stocks)) for t in top])
     else:
-        missing = [t for t in top if t not in WHY]
-        if missing: sys.exit('Begründung fehlt: %s' % missing)
+        byid = {st['id']: st for st in stocks}
         doc = json.load(open(p, encoding='utf8'))
-        doc['ranking'] = dict(asOf='2026-12-06', note=NOTE[theme], stocks=stocks, chNote=CHNOTE[theme], cool=cool, top3=[dict(id=t, why=WHY[t]) for t in top])
+        doc['ranking'] = dict(asOf='2026-12-07', note=NOTE[theme], stocks=stocks, chNote=CHNOTE[theme], cool=cool, top3=[dict(id=t, why=auto_why(byid[t], stocks)) for t in top])
     json.dump(doc, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     hs = [st for st in stocks if st['heat'] is not None]
     print(theme, top, cool, [(st['id'], st['heat'], st['below']) for st in hs])

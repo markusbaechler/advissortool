@@ -323,10 +323,26 @@
   ]
  },
  "ranking": {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "note": "Europäische Titel liegen vorn, weil sie stärker wachsen. Die US-Konzerne sind stabiler, wachsen aber kaum. Kursziele europäischer Titel stammen von weniger Analysten.",
   "stocks": [
    {
+    "y": {
+     "sym": "RHM.DE",
+     "t": "sicherheit",
+     "opM": 16.9,
+     "roe": 26.7,
+     "nd": 1.16,
+     "fcf": 2.2,
+     "div": 1.44,
+     "r1j": -50.9,
+     "yUp": 48.0,
+     "yN": 22,
+     "yKz": 1151.45,
+     "ys": 61,
+     "sig": "Positiv",
+     "d": "2026-12-07"
+    },
     "id": "rheinmetall",
     "name": "Rheinmetall",
     "tick": "RHM · Xetra",
@@ -335,11 +351,13 @@
     "risk": "hoch",
     "url": "https://stockanalysis.com/quote/etr/RHM/forecast/",
     "s": {
-     "wachstum": 14,
-     "bewertung": 25,
-     "analysten": 22,
-     "themenbezug": 25,
-     "total": 86
+     "wachstum": 11,
+     "bewertung": 20,
+     "qualitaet": 13,
+     "bilanz": 7,
+     "analysten": 13,
+     "themenbezug": 15,
+     "total": 79
     },
     "ch": false,
     "w52": [
@@ -368,6 +386,22 @@
     "fpe": 21.93
    },
    {
+    "y": {
+     "sym": "KOG.OL",
+     "t": "sicherheit",
+     "opM": 16.5,
+     "roe": 32.7,
+     "nd": -0.39,
+     "fcf": 1.2,
+     "div": 0.57,
+     "r1j": 55.5,
+     "yUp": 5.2,
+     "yN": 11,
+     "yKz": 411.73,
+     "ys": 52,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "kongsberg",
     "name": "Kongsberg",
     "tick": "KOG · Oslo",
@@ -376,11 +410,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/quote/osl/KOG/forecast/",
     "s": {
-     "wachstum": 21,
-     "bewertung": 22,
-     "analysten": 15,
-     "themenbezug": 25,
-     "total": 83
+     "wachstum": 17,
+     "bewertung": 18,
+     "qualitaet": 12,
+     "bilanz": 10,
+     "analysten": 8,
+     "themenbezug": 15,
+     "total": 79
     },
     "ch": false,
     "w52": [
@@ -409,6 +445,22 @@
     "fpe": 43.29
    },
    {
+    "y": {
+     "sym": "LDO.MI",
+     "t": "sicherheit",
+     "opM": 10.2,
+     "roe": 13.0,
+     "nd": 1.23,
+     "fcf": 5.1,
+     "div": 1.13,
+     "r1j": 15.4,
+     "yUp": 20.1,
+     "yN": 19,
+     "yKz": 66.75,
+     "ys": 49,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "leonardo",
     "name": "Leonardo",
     "tick": "LDO · Mailand",
@@ -417,11 +469,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/quote/bit/LDO/forecast/",
     "s": {
-     "wachstum": 5,
-     "bewertung": 20,
-     "analysten": 17,
-     "themenbezug": 25,
-     "total": 67
+     "wachstum": 4,
+     "bewertung": 16,
+     "qualitaet": 11,
+     "bilanz": 7,
+     "analysten": 10,
+     "themenbezug": 15,
+     "total": 62
     },
     "ch": false,
     "w52": [
@@ -450,6 +504,22 @@
     "fpe": 20.49
    },
    {
+    "y": {
+     "sym": "AERO.SW",
+     "t": "kupfer",
+     "opM": 7.5,
+     "roe": 6.7,
+     "nd": 0.3,
+     "fcf": 3.5,
+     "div": 0.0,
+     "r1j": -15.6,
+     "yUp": 51.8,
+     "yN": 6,
+     "yKz": 34.08,
+     "ys": 51,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "montana",
     "name": "Montana Aerospace",
     "tick": "AERO · SIX",
@@ -458,11 +528,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/quote/swx/AERO/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 25,
-     "analysten": 21,
-     "themenbezug": 15,
-     "total": 64
+     "wachstum": 3,
+     "bewertung": 20,
+     "qualitaet": 7,
+     "bilanz": 9,
+     "analysten": 13,
+     "themenbezug": 9,
+     "total": 61
     },
     "ch": true,
     "w52": [
@@ -491,6 +563,22 @@
     "fpe": 21.67
    },
    {
+    "y": {
+     "sym": "CICN.SW",
+     "t": "stromnetze",
+     "opM": 4.2,
+     "roe": 9.6,
+     "nd": 1.52,
+     "fcf": 4.7,
+     "div": 0.0,
+     "r1j": -28.7,
+     "yUp": 33.0,
+     "yN": 9,
+     "yKz": 173.11,
+     "ys": 52,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "cicor",
     "name": "Cicor Technologies",
     "tick": "CICN · SIX",
@@ -499,11 +587,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/quote/swx/CICN/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 25,
-     "analysten": 19,
-     "themenbezug": 15,
-     "total": 62
+     "wachstum": 3,
+     "bewertung": 20,
+     "qualitaet": 8,
+     "bilanz": 6,
+     "analysten": 11,
+     "themenbezug": 9,
+     "total": 58
     },
     "ch": true,
     "w52": [
@@ -532,129 +622,22 @@
     "fpe": 17.26
    },
    {
-    "id": "hensoldt",
-    "name": "Hensoldt",
-    "tick": "HAG · Xetra",
-    "role": "Radar und Sensoren",
-    "purity": 5,
-    "risk": "mittel",
-    "url": "https://stockanalysis.com/quote/etr/HAG/forecast/",
-    "s": {
-     "wachstum": 7,
-     "bewertung": 15,
-     "analysten": 10,
-     "themenbezug": 25,
-     "total": 57
+    "y": {
+     "sym": "HO.PA",
+     "t": "sicherheit",
+     "opM": 10.4,
+     "roe": 19.4,
+     "nd": 0.17,
+     "fcf": 8.0,
+     "div": 1.54,
+     "r1j": 14.6,
+     "yUp": 9.4,
+     "yN": 19,
+     "yKz": 284.68,
+     "ys": 43,
+     "sig": "Neutral",
+     "d": "2026-12-07"
     },
-    "ch": false,
-    "w52": [
-     63.18,
-     101.9
-    ],
-    "heat": 61,
-    "below": 15,
-    "date": "2026-10-16",
-    "price": 86.72,
-    "cur": "EUR",
-    "rating": "Buy",
-    "analysts": 16,
-    "target": 92.06,
-    "low": 62,
-    "high": 105,
-    "upside": 6.16,
-    "sb": 8,
-    "buy": 1,
-    "hold": 6,
-    "sell": 0,
-    "revG": 14.69,
-    "revG2": 16.92,
-    "epsG": 29.92,
-    "epsG2": 31.18,
-    "fpe": 45.55
-   },
-   {
-    "id": "bae",
-    "name": "BAE Systems",
-    "tick": "BA. · London",
-    "role": "Flugzeuge, Schiffe, U-Boote, Elektronik",
-    "purity": 5,
-    "risk": "tief",
-    "url": "https://stockanalysis.com/quote/lon/BA/forecast/",
-    "s": {
-     "wachstum": 4,
-     "bewertung": 13,
-     "analysten": 12,
-     "themenbezug": 25,
-     "total": 53
-    },
-    "ch": false,
-    "w52": [
-     1529,
-     2360
-    ],
-    "heat": 58,
-    "below": 15,
-    "date": "2026-10-09",
-    "price": 2012,
-    "cur": "GBX",
-    "rating": "Buy",
-    "analysts": 20,
-    "target": 2314,
-    "low": 1700,
-    "high": 2620,
-    "upside": 15.02,
-    "sb": 8,
-    "buy": 3,
-    "hold": 7,
-    "sell": 0,
-    "revG": 17.59,
-    "revG2": 8.72,
-    "epsG": 11.65,
-    "epsG2": 14.03,
-    "fpe": 23.96
-   },
-   {
-    "id": "saab",
-    "name": "Saab",
-    "tick": "SAAB B · Stockholm",
-    "role": "Kampfjets, Radar, U-Boote",
-    "purity": 5,
-    "risk": "mittel",
-    "url": "https://stockanalysis.com/quote/sto/SAAB.B/forecast/",
-    "s": {
-     "wachstum": 9,
-     "bewertung": 14,
-     "analysten": 5,
-     "themenbezug": 25,
-     "total": 53
-    },
-    "ch": false,
-    "w52": [
-     445.1,
-     748.8
-    ],
-    "heat": 68,
-    "below": 13,
-    "date": "2026-10-27",
-    "price": 651.9,
-    "cur": "SEK",
-    "rating": "Hold",
-    "analysts": 14,
-    "target": 648.14,
-    "low": 330,
-    "high": 760,
-    "upside": -0.58,
-    "sb": 2,
-    "buy": 2,
-    "hold": 8,
-    "sell": 1,
-    "revG": 24.78,
-    "revG2": 21.17,
-    "epsG": 28.31,
-    "epsG2": 27.38,
-    "fpe": 43.42
-   },
-   {
     "id": "thales",
     "name": "Thales",
     "tick": "HO · Paris",
@@ -663,11 +646,13 @@
     "risk": "tief",
     "url": "https://stockanalysis.com/quote/epa/HO/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 15,
-     "analysten": 12,
-     "themenbezug": 20,
-     "total": 51
+     "wachstum": 3,
+     "bewertung": 12,
+     "qualitaet": 13,
+     "bilanz": 10,
+     "analysten": 7,
+     "themenbezug": 12,
+     "total": 57
     },
     "ch": false,
     "w52": [
@@ -696,6 +681,184 @@
     "fpe": 22.08
    },
    {
+    "y": {
+     "sym": "SAAB-B.ST",
+     "t": "sicherheit",
+     "opM": 10.2,
+     "roe": 16.3,
+     "nd": -0.33,
+     "fcf": 3.9,
+     "div": 0.35,
+     "r1j": 38.0,
+     "yUp": -4.1,
+     "yN": 15,
+     "yKz": 659.27,
+     "ys": 38,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
+    "id": "saab",
+    "name": "Saab",
+    "tick": "SAAB B · Stockholm",
+    "role": "Kampfjets, Radar, U-Boote",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/sto/SAAB.B/forecast/",
+    "s": {
+     "wachstum": 7,
+     "bewertung": 11,
+     "qualitaet": 11,
+     "bilanz": 10,
+     "analysten": 3,
+     "themenbezug": 15,
+     "total": 57
+    },
+    "ch": false,
+    "w52": [
+     445.1,
+     748.8
+    ],
+    "heat": 68,
+    "below": 13,
+    "date": "2026-10-27",
+    "price": 651.9,
+    "cur": "SEK",
+    "rating": "Hold",
+    "analysts": 14,
+    "target": 648.14,
+    "low": 330,
+    "high": 760,
+    "upside": -0.58,
+    "sb": 2,
+    "buy": 2,
+    "hold": 8,
+    "sell": 1,
+    "revG": 24.78,
+    "revG2": 21.17,
+    "epsG": 28.31,
+    "epsG2": 27.38,
+    "fpe": 43.42
+   },
+   {
+    "y": {
+     "sym": "HAG.DE",
+     "t": "sicherheit",
+     "opM": 10.7,
+     "roe": 16.6,
+     "nd": 2.77,
+     "fcf": 2.5,
+     "div": 0.6,
+     "r1j": 29.4,
+     "yUp": 2.4,
+     "yN": 15,
+     "yKz": 92.73,
+     "ys": 34,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
+    "id": "hensoldt",
+    "name": "Hensoldt",
+    "tick": "HAG · Xetra",
+    "role": "Radar und Sensoren",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/etr/HAG/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 12,
+     "qualitaet": 9,
+     "bilanz": 3,
+     "analysten": 6,
+     "themenbezug": 15,
+     "total": 51
+    },
+    "ch": false,
+    "w52": [
+     63.18,
+     101.9
+    ],
+    "heat": 61,
+    "below": 15,
+    "date": "2026-10-16",
+    "price": 86.72,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 92.06,
+    "low": 62,
+    "high": 105,
+    "upside": 6.16,
+    "sb": 8,
+    "buy": 1,
+    "hold": 6,
+    "sell": 0,
+    "revG": 14.69,
+    "revG2": 16.92,
+    "epsG": 29.92,
+    "epsG2": 31.18,
+    "fpe": 45.55
+   },
+   {
+    "y": null,
+    "id": "bae",
+    "name": "BAE Systems",
+    "tick": "BA. · London",
+    "role": "Flugzeuge, Schiffe, U-Boote, Elektronik",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/lon/BA/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 10,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 7,
+     "themenbezug": 15,
+     "total": 46
+    },
+    "ch": false,
+    "w52": [
+     1529,
+     2360
+    ],
+    "heat": 58,
+    "below": 15,
+    "date": "2026-10-09",
+    "price": 2012,
+    "cur": "GBX",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 2314,
+    "low": 1700,
+    "high": 2620,
+    "upside": 15.02,
+    "sb": 8,
+    "buy": 3,
+    "hold": 7,
+    "sell": 0,
+    "revG": 17.59,
+    "revG2": 8.72,
+    "epsG": 11.65,
+    "epsG2": 14.03,
+    "fpe": 23.96
+   },
+   {
+    "y": {
+     "sym": "LMT",
+     "t": "sicherheit",
+     "opM": 10.8,
+     "roe": 80.2,
+     "nd": 1.47,
+     "fcf": 4.0,
+     "div": 2.3,
+     "r1j": 32.7,
+     "yUp": 7.0,
+     "yN": 22,
+     "yKz": 660.86,
+     "ys": 56,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "lockheed",
     "name": "Lockheed Martin",
     "tick": "LMT · NYSE",
@@ -704,11 +867,13 @@
     "risk": "tief",
     "url": "https://stockanalysis.com/stocks/lmt/forecast/",
     "s": {
-     "wachstum": 3,
-     "bewertung": 5,
-     "analysten": 8,
-     "themenbezug": 25,
-     "total": 41
+     "wachstum": 2,
+     "bewertung": 4,
+     "qualitaet": 13,
+     "bilanz": 6,
+     "analysten": 5,
+     "themenbezug": 15,
+     "total": 46
     },
     "ch": false,
     "w52": [
@@ -737,6 +902,22 @@
     "fpe": 20.7
    },
    {
+    "y": {
+     "sym": "NOC",
+     "t": "sicherheit",
+     "opM": 13.3,
+     "roe": 26.1,
+     "nd": 1.87,
+     "fcf": 3.8,
+     "div": 1.68,
+     "r1j": 4.7,
+     "yUp": 10.1,
+     "yN": 25,
+     "yKz": 638.24,
+     "ys": 43,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "northrop",
     "name": "Northrop Grumman",
     "tick": "NOC · NYSE",
@@ -745,11 +926,13 @@
     "risk": "tief",
     "url": "https://stockanalysis.com/stocks/noc/forecast/",
     "s": {
-     "wachstum": 3,
+     "wachstum": 2,
      "bewertung": 0,
-     "analysten": 11,
-     "themenbezug": 25,
-     "total": 38
+     "qualitaet": 13,
+     "bilanz": 5,
+     "analysten": 6,
+     "themenbezug": 15,
+     "total": 42
     },
     "ch": false,
     "w52": [
@@ -778,6 +961,7 @@
     "fpe": 18.97
    },
    {
+    "y": null,
     "id": "rtx",
     "name": "RTX",
     "tick": "RTX · NYSE",
@@ -788,9 +972,11 @@
     "s": {
      "wachstum": 3,
      "bewertung": 0,
-     "analysten": 13,
-     "themenbezug": 20,
-     "total": 36
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 8,
+     "themenbezug": 12,
+     "total": 33
     },
     "ch": false,
     "w52": [
@@ -828,15 +1014,15 @@
   "top3": [
    {
     "id": "rheinmetall",
-    "why": "Höchste Punktzahl: Umsatz wächst um rund ein Drittel pro Jahr, erwartetes KGV 22. Gegenargument: Du hast selbst gesagt, der Rüstungshype sei fast vorbei. Die Erwartungen sind hoch, ein Waffenstillstand in der Ukraine träfe den Kurs."
+    "why": "Erwartetes KGV 22 bei 47 % Gewinnwachstum; 17 von 22 Analysten raten zum Kauf, das mittlere Kursziel liegt 76 % über dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
    },
    {
     "id": "kongsberg",
-    "why": "Flugabwehr und Lenkwaffen sind der Engpass der Aufrüstung, dazu ein ziviles Marinegeschäft. Gegenargument: Erwartetes KGV 43, das verzeiht keine Enttäuschung."
+    "why": "Erwartetes KGV 43 bei 56 % Gewinnwachstum; der Umsatz soll im nächsten Jahr um 50 % wachsen. Gegenargument: Ein erwartetes KGV von 43 verzeiht keine Enttäuschung."
    },
    {
     "id": "leonardo",
-    "why": "Günstigste Bewertung unter den europäischen Titeln mit vollem Themenbezug, 14 von 19 Analysten raten zum Kauf. Gegenargument: Staatlicher Grossaktionär Italien, tiefere Margen als die Konkurrenz."
+    "why": "Erwartetes KGV 20 bei 20 % Gewinnwachstum; 14 von 19 Analysten raten zum Kauf, das mittlere Kursziel liegt 38 % über dem Kurs. Gegenargument: Der Kurs liegt 25 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
    }
   ]
  }

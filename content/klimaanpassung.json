@@ -99,7 +99,7 @@
    [
     "Die drei Besten der Rangliste",
     "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
-    "Generac, Advanced Drainage Systems, AECOM"
+    "Advanced Drainage Systems, Generac, AECOM"
    ],
    [
     "Die Ruhigen",
@@ -134,47 +134,22 @@
   "note": "Der Themenbezug ist bei den meisten Titeln eine Einschätzung. Keine dieser Firmen weist Umsatz aus Klimaanpassung getrennt aus.",
   "stocks": [
    {
-    "id": "generac",
-    "name": "Generac",
-    "tick": "GNRC · NYSE",
-    "role": "Notstromaggregate für Häuser und Betriebe",
-    "purity": 4,
-    "risk": "hoch",
-    "url": "https://stockanalysis.com/stocks/gnrc/forecast/",
-    "s": {
-     "wachstum": 13,
-     "bewertung": 24,
-     "analysten": 20,
-     "themenbezug": 20,
-     "total": 77
+    "y": {
+     "sym": "WMS",
+     "t": "wasser",
+     "opM": 22.4,
+     "roe": 24.2,
+     "nd": 1.7,
+     "fcf": 3.9,
+     "div": 0.67,
+     "r1j": -20.1,
+     "yUp": 44.5,
+     "yN": 12,
+     "yKz": 171.42,
+     "ys": 54,
+     "sig": "Neutral",
+     "d": "2026-12-07"
     },
-    "ch": false,
-    "w52": [
-     134.8,
-     296.44
-    ],
-    "heat": 32,
-    "below": 37,
-    "date": "2026-10-23",
-    "price": 186.92,
-    "cur": "USD",
-    "rating": "Buy",
-    "analysts": 22,
-    "target": 286.44,
-    "low": 215.0,
-    "high": 375.0,
-    "upside": 53.24,
-    "sb": 13,
-    "buy": 3,
-    "hold": 6,
-    "sell": 0,
-    "revG": 17.16,
-    "revG2": 31.76,
-    "epsG": 53.09,
-    "epsG2": 33.6,
-    "fpe": 19.26
-   },
-   {
     "id": "ads",
     "name": "Advanced Drainage Systems",
     "tick": "WMS · NYSE",
@@ -183,11 +158,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/stocks/wms/forecast/",
     "s": {
-     "wachstum": 3,
-     "bewertung": 18,
-     "analysten": 22,
-     "themenbezug": 25,
-     "total": 67
+     "wachstum": 2,
+     "bewertung": 14,
+     "qualitaet": 16,
+     "bilanz": 6,
+     "analysten": 13,
+     "themenbezug": 15,
+     "total": 66
     },
     "ch": false,
     "w52": [
@@ -216,6 +193,66 @@
     "fpe": 20.39
    },
    {
+    "y": null,
+    "id": "generac",
+    "name": "Generac",
+    "tick": "GNRC · NYSE",
+    "role": "Notstromaggregate für Häuser und Betriebe",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/gnrc/forecast/",
+    "s": {
+     "wachstum": 11,
+     "bewertung": 19,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 12,
+     "themenbezug": 12,
+     "total": 65
+    },
+    "ch": false,
+    "w52": [
+     134.8,
+     296.44
+    ],
+    "heat": 32,
+    "below": 37,
+    "date": "2026-10-23",
+    "price": 186.92,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 286.44,
+    "low": 215.0,
+    "high": 375.0,
+    "upside": 53.24,
+    "sb": 13,
+    "buy": 3,
+    "hold": 6,
+    "sell": 0,
+    "revG": 17.16,
+    "revG2": 31.76,
+    "epsG": 53.09,
+    "epsG2": 33.6,
+    "fpe": 19.26
+   },
+   {
+    "y": {
+     "sym": "ACM",
+     "t": "infrastruktur",
+     "opM": 4.9,
+     "roe": 15.9,
+     "nd": 2.19,
+     "fcf": 4.5,
+     "div": 1.58,
+     "r1j": -15.0,
+     "yUp": 12.2,
+     "yN": 12,
+     "yKz": 96.79,
+     "ys": 41,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
     "id": "aecom",
     "name": "AECOM",
     "tick": "ACM · NYSE",
@@ -224,11 +261,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/stocks/acm/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 25,
-     "analysten": 20,
-     "themenbezug": 15,
-     "total": 64
+     "wachstum": 3,
+     "bewertung": 20,
+     "qualitaet": 10,
+     "bilanz": 5,
+     "analysten": 10,
+     "themenbezug": 9,
+     "total": 57
     },
     "ch": false,
     "w52": [
@@ -257,129 +296,22 @@
     "fpe": 14.73
    },
    {
-    "id": "arcadis",
-    "name": "Arcadis",
-    "tick": "ARCAD · Amsterdam",
-    "role": "Ingenieure für Hochwasserschutz und Stadtplanung",
-    "purity": 4,
-    "risk": "mittel",
-    "url": "https://stockanalysis.com/quote/ams/ARCAD/forecast/",
-    "s": {
-     "wachstum": 2,
-     "bewertung": 22,
-     "analysten": 12,
-     "themenbezug": 20,
-     "total": 56
+    "y": {
+     "sym": "BEAN.SW",
+     "t": "wasser",
+     "opM": 20.8,
+     "roe": 35.2,
+     "nd": 0.1,
+     "fcf": 0.3,
+     "div": 1.27,
+     "r1j": -0.3,
+     "yUp": 31.0,
+     "yN": 10,
+     "yKz": 1021.7,
+     "ys": 54,
+     "sig": "Neutral",
+     "d": "2026-12-07"
     },
-    "ch": false,
-    "w52": [
-     25.88,
-     51.25
-    ],
-    "heat": 59,
-    "below": 20,
-    "date": "2026-10-09",
-    "price": 40.8,
-    "cur": "EUR",
-    "rating": "Buy",
-    "analysts": 9,
-    "target": 46.44,
-    "low": 39.5,
-    "high": 50.0,
-    "upside": 13.82,
-    "sb": 6,
-    "buy": 0,
-    "hold": 3,
-    "sell": 0,
-    "revG": -22.09,
-    "revG2": 3.95,
-    "epsG": 13.84,
-    "epsG2": 17.55,
-    "fpe": 13.37
-   },
-   {
-    "id": "valmont",
-    "name": "Valmont Industries",
-    "tick": "VMI · NYSE",
-    "role": "Bewässerung und Masten für Infrastruktur",
-    "purity": 3,
-    "risk": "mittel",
-    "url": "https://stockanalysis.com/stocks/vmi/forecast/",
-    "s": {
-     "wachstum": 3,
-     "bewertung": 15,
-     "analysten": 19,
-     "themenbezug": 15,
-     "total": 52
-    },
-    "ch": false,
-    "w52": [
-     378.02,
-     585.71
-    ],
-    "heat": 35,
-    "below": 23,
-    "date": "2026-10-20",
-    "price": 450.68,
-    "cur": "USD",
-    "rating": "Buy",
-    "analysts": 6,
-    "target": 624.5,
-    "low": 600.0,
-    "high": 678.0,
-    "upside": 38.57,
-    "sb": 3,
-    "buy": 2,
-    "hold": 1,
-    "sell": 0,
-    "revG": 6.13,
-    "revG2": 6.93,
-    "epsG": 20.2,
-    "epsG2": 13.22,
-    "fpe": 19.64
-   },
-   {
-    "id": "carrier",
-    "name": "Carrier Global",
-    "tick": "CARR · NYSE",
-    "role": "Klimaanlagen und Wärmepumpen",
-    "purity": 4,
-    "risk": "mittel",
-    "url": "https://stockanalysis.com/stocks/carr/forecast/",
-    "s": {
-     "wachstum": 2,
-     "bewertung": 17,
-     "analysten": 13,
-     "themenbezug": 20,
-     "total": 52
-    },
-    "ch": false,
-    "w52": [
-     50.24,
-     76.76
-    ],
-    "heat": 23,
-    "below": 26,
-    "date": "2026-10-21",
-    "price": 56.47,
-    "cur": "USD",
-    "rating": "Buy",
-    "analysts": 26,
-    "target": 73.44,
-    "low": 60.0,
-    "high": 90.0,
-    "upside": 30.05,
-    "sb": 11,
-    "buy": 2,
-    "hold": 13,
-    "sell": 0,
-    "revG": 7.24,
-    "revG2": 5.65,
-    "epsG": 11.25,
-    "epsG2": 14.8,
-    "fpe": 19.6
-   },
-   {
     "id": "belimo",
     "name": "Belimo",
     "tick": "BEAN · SIX",
@@ -388,11 +320,13 @@
     "risk": "hoch",
     "url": "https://stockanalysis.com/quote/swx/BEAN/forecast/",
     "s": {
-     "wachstum": 6,
-     "bewertung": 9,
-     "analysten": 13,
-     "themenbezug": 20,
-     "total": 48
+     "wachstum": 5,
+     "bewertung": 7,
+     "qualitaet": 12,
+     "bilanz": 10,
+     "analysten": 8,
+     "themenbezug": 12,
+     "total": 54
     },
     "ch": true,
     "w52": [
@@ -421,6 +355,154 @@
     "fpe": 41.94
    },
    {
+    "y": {
+     "sym": "VMI",
+     "t": "nahrung",
+     "opM": 14.4,
+     "roe": 30.2,
+     "nd": 1.08,
+     "fcf": 1.7,
+     "div": 0.71,
+     "r1j": 0.3,
+     "yUp": 42.4,
+     "yN": 4,
+     "yKz": 590.75,
+     "ys": 58,
+     "sig": "Neutral",
+     "d": "2026-12-07"
+    },
+    "id": "valmont",
+    "name": "Valmont Industries",
+    "tick": "VMI · NYSE",
+    "role": "Bewässerung und Masten für Infrastruktur",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/vmi/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 12,
+     "qualitaet": 12,
+     "bilanz": 7,
+     "analysten": 12,
+     "themenbezug": 9,
+     "total": 54
+    },
+    "ch": false,
+    "w52": [
+     378.02,
+     585.71
+    ],
+    "heat": 35,
+    "below": 23,
+    "date": "2026-10-20",
+    "price": 450.68,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 6,
+    "target": 624.5,
+    "low": 600.0,
+    "high": 678.0,
+    "upside": 38.57,
+    "sb": 3,
+    "buy": 2,
+    "hold": 1,
+    "sell": 0,
+    "revG": 6.13,
+    "revG2": 6.93,
+    "epsG": 20.2,
+    "epsG2": 13.22,
+    "fpe": 19.64
+   },
+   {
+    "y": null,
+    "id": "arcadis",
+    "name": "Arcadis",
+    "tick": "ARCAD · Amsterdam",
+    "role": "Ingenieure für Hochwasserschutz und Stadtplanung",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/ams/ARCAD/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 18,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 7,
+     "themenbezug": 12,
+     "total": 50
+    },
+    "ch": false,
+    "w52": [
+     25.88,
+     51.25
+    ],
+    "heat": 59,
+    "below": 20,
+    "date": "2026-10-09",
+    "price": 40.8,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 9,
+    "target": 46.44,
+    "low": 39.5,
+    "high": 50.0,
+    "upside": 13.82,
+    "sb": 6,
+    "buy": 0,
+    "hold": 3,
+    "sell": 0,
+    "revG": -22.09,
+    "revG2": 3.95,
+    "epsG": 13.84,
+    "epsG2": 17.55,
+    "fpe": 13.37
+   },
+   {
+    "y": null,
+    "id": "carrier",
+    "name": "Carrier Global",
+    "tick": "CARR · NYSE",
+    "role": "Klimaanlagen und Wärmepumpen",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/carr/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 13,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 8,
+     "themenbezug": 12,
+     "total": 46
+    },
+    "ch": false,
+    "w52": [
+     50.24,
+     76.76
+    ],
+    "heat": 23,
+    "below": 26,
+    "date": "2026-10-21",
+    "price": 56.47,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 73.44,
+    "low": 60.0,
+    "high": 90.0,
+    "upside": 30.05,
+    "sb": 11,
+    "buy": 2,
+    "hold": 13,
+    "sell": 0,
+    "revG": 7.24,
+    "revG2": 5.65,
+    "epsG": 11.25,
+    "epsG2": 14.8,
+    "fpe": 19.6
+   },
+   {
+    "y": null,
     "id": "trane",
     "name": "Trane Technologies",
     "tick": "TT · NYSE",
@@ -429,11 +511,13 @@
     "risk": "mittel",
     "url": "https://stockanalysis.com/stocks/tt/forecast/",
     "s": {
-     "wachstum": 4,
-     "bewertung": 11,
-     "analysten": 12,
-     "themenbezug": 20,
-     "total": 47
+     "wachstum": 3,
+     "bewertung": 9,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 7,
+     "themenbezug": 12,
+     "total": 42
     },
     "ch": false,
     "w52": [
@@ -462,6 +546,22 @@
     "fpe": 30.05
    },
    {
+    "y": {
+     "sym": "SIKA.SW",
+     "t": "schwellenlaender",
+     "opM": 13.6,
+     "roe": null,
+     "nd": 2.78,
+     "fcf": null,
+     "div": 1.89,
+     "r1j": 23.0,
+     "yUp": 7.5,
+     "yN": 18,
+     "yKz": 209.22,
+     "ys": 37,
+     "sig": "Vorsicht",
+     "d": "2026-12-07"
+    },
     "id": "sika",
     "name": "Sika",
     "tick": "SIKA · SIX",
@@ -471,10 +571,12 @@
     "url": "https://stockanalysis.com/quote/swx/SIKA/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 13,
-     "analysten": 11,
-     "themenbezug": 15,
-     "total": 42
+     "bewertung": 11,
+     "qualitaet": 9,
+     "bilanz": 3,
+     "analysten": 7,
+     "themenbezug": 9,
+     "total": 40
     },
     "ch": true,
     "w52": [
@@ -503,6 +605,7 @@
     "fpe": 24.76
    },
    {
+    "y": null,
     "id": "daikin",
     "name": "Daikin Industries",
     "tick": "6367 · Tokio",
@@ -512,10 +615,12 @@
     "url": "https://stockanalysis.com/quote/tyo/6367/forecast/",
     "s": {
      "wachstum": 2,
-     "bewertung": 3,
-     "analysten": 8,
-     "themenbezug": 25,
-     "total": 38
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 5,
+     "themenbezug": 15,
+     "total": 35
     },
     "ch": false,
     "w52": [
@@ -544,6 +649,7 @@
     "fpe": null
    },
    {
+    "y": null,
     "id": "tetratech",
     "name": "Tetra Tech",
     "tick": "TTEK · Nasdaq",
@@ -553,10 +659,12 @@
     "url": "https://stockanalysis.com/stocks/ttek/forecast/",
     "s": {
      "wachstum": 1,
-     "bewertung": 5,
-     "analysten": 12,
-     "themenbezug": 20,
-     "total": 38
+     "bewertung": 4,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 7,
+     "themenbezug": 12,
+     "total": 35
     },
     "ch": false,
     "w52": [
@@ -585,6 +693,7 @@
     "fpe": 22.02
    },
    {
+    "y": null,
     "id": "munichre",
     "name": "Munich Re",
     "tick": "MUV2 · Xetra",
@@ -594,10 +703,12 @@
     "url": "https://stockanalysis.com/quote/etr/MUV2/forecast/",
     "s": {
      "wachstum": 1,
-     "bewertung": 3,
-     "analysten": 4,
-     "themenbezug": 15,
-     "total": 24
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
+     "analysten": 3,
+     "themenbezug": 9,
+     "total": 26
     },
     "ch": false,
     "w52": [
@@ -626,6 +737,7 @@
     "fpe": 10.41
    },
    {
+    "y": null,
     "id": "swissre",
     "name": "Swiss Re",
     "tick": "SREN · SIX",
@@ -635,10 +747,12 @@
     "url": "https://stockanalysis.com/quote/swx/SREN/forecast/",
     "s": {
      "wachstum": 0,
-     "bewertung": 3,
+     "bewertung": 2,
+     "qualitaet": 7,
+     "bilanz": 4,
      "analysten": 0,
-     "themenbezug": 15,
-     "total": 18
+     "themenbezug": 9,
+     "total": 23
     },
     "ch": true,
     "w52": [
@@ -674,12 +788,12 @@
   ],
   "top3": [
    {
-    "id": "generac",
-    "why": "Erwartetes KGV 19 bei 34 % Gewinnwachstum; 16 von 22 Analysten raten zum Kauf, das mittlere Kursziel liegt 53 % über dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
+    "id": "ads",
+    "why": "11 von 11 Analysten raten zum Kauf, das mittlere Kursziel liegt 42 % über dem Kurs; operative Marge 22 %. Gegenargument: Der Kurs liegt 29 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
    },
    {
-    "id": "ads",
-    "why": "11 von 11 Analysten raten zum Kauf, das mittlere Kursziel liegt 42 % über dem Kurs; das Geschäft hängt fast ganz am Thema. Gegenargument: Der Kurs liegt 29 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+    "id": "generac",
+    "why": "Erwartetes KGV 19 bei 34 % Gewinnwachstum; 16 von 22 Analysten raten zum Kauf, das mittlere Kursziel liegt 53 % über dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
    },
    {
     "id": "aecom",

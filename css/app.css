@@ -140,3 +140,40 @@ table.rkt th { text-align:right; font-size:12px; color:var(--mut, #9aa); font-we
   table.sb input { width:100%; }
   select, input[type=number], input[type=text], .btn, .btn.sm { min-height:44px; } .chap a { padding:9px 14px; } textarea { font-size:16px; } select, input { font-size:16px; }
 }
+.chart.sm { height:180px; }
+/* ---------- Frischer Look: hell, farbig, bewegt ---------- */
+:root { --bg:#f4f6fc; --card:#ffffff; --card2:#eef2fb; --ink:#131a33; --mute:#5a6482; --line:#dde3f1; --acc:#3554f4; --acc2:#8b5cf6; --hot:#ff7a45; --ok:#0a9b72; --warn:#b26a00; --bad:#dc3556; --sh:0 1px 2px rgba(19,26,51,.05),0 8px 24px rgba(53,84,244,.07); }
+body { background:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.10),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(18,184,134,.10),transparent 60%),var(--bg); background-attachment:fixed; }
+header { background:rgba(255,255,255,.86); } .logo { font-size:18px; }
+nav button.on { background:var(--acc); color:#fff; } nav .cnt { background:var(--hot); color:#fff; } nav button.on .cnt { background:#fff; color:var(--acc); }
+h1 { letter-spacing:-.02em; } h1, h2 { text-wrap:balance; }
+.card { box-shadow:var(--sh); border-color:transparent; } .card.tcard { transition:transform .18s ease, box-shadow .18s ease; } .card.tcard:not(.locked):hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(19,26,51,.06),0 16px 34px rgba(53,84,244,.16); } .card.tcard:not(.locked):active { transform:scale(.98); }
+.hero { background:linear-gradient(135deg,#3554f4 0%,#6d4df2 48%,#12b886 130%); border:0; color:#fff; box-shadow:0 18px 40px rgba(53,84,244,.28); } .hero h1 { color:#fff; } .hero p { color:rgba(255,255,255,.9); } .hero .kicker { color:rgba(255,255,255,.8); } .hero:after { background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%); animation:float 9s ease-in-out infinite; }
+.hero .btn.pri { background:#fff; color:var(--acc); }
+.btn { background:#fff; transition:transform .12s ease, box-shadow .12s ease; box-shadow:0 1px 2px rgba(19,26,51,.06); } .btn:active { transform:scale(.96); } .btn.pri { color:#fff; box-shadow:0 6px 16px rgba(53,84,244,.28); } .btn.sel { background:var(--acc); color:#fff; outline:0; border-color:var(--acc); } .btn.pri.sel { background:linear-gradient(90deg,var(--acc),var(--acc2)); }
+.pill.fakt { background:#e3f0ff; color:#1463c4; } .pill.mein { background:#fff1d6; color:#8a5200; } .pill.wette { background:#ffe3ea; color:#b61e45; } .pill.kern { background:#dcf6ec; color:#07785a; } .pill.new { background:var(--acc); color:#fff; } .pill.ch { background:#ffe3e6; color:#c1121f; }
+.stat b { background:linear-gradient(90deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.meter i, .band i { background:var(--ink); } .band { background:linear-gradient(90deg,#4f8cff,#e6ebf7,var(--hot)); }
+dialog { box-shadow:0 30px 80px rgba(19,26,51,.35); } dialog::backdrop { background:rgba(19,26,51,.45); backdrop-filter:blur(3px); } dialog[open] { animation:pop .22s ease both; }
+table.rk tr.top td { background:#f0f3ff; } .risk.r1 { background:#dcf6ec; } .risk.r2 { background:#eef2fb; } .risk.r3 { background:#fff1d6; } .risk.r4 { background:#ffe3ea; color:#b61e45; }
+.card.dec { background:linear-gradient(120deg,#eef1ff,#fff); border-color:#c9d3ff; }
+.chap { background:transparent; backdrop-filter:blur(8px); } .chap a { background:#fff; }
+.tile { background:var(--card2); border-color:transparent; } .tiles.t3 { grid-template-columns:repeat(3,1fr); } .tiles.t3 .tile b { font-size:16px; }
+input, select, textarea { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px; }
+/* Spielstand */
+.card.game { display:grid; grid-template-columns:84px 1fr; gap:6px 16px; align-items:center; margin-bottom:18px; background:linear-gradient(120deg,#fff,#f3f0ff); }
+.ring { width:84px; height:84px; } .ring circle { fill:none; stroke-width:8; } .ring .bg { stroke:var(--card2); } .ring .fg { stroke:url(#none); stroke:var(--acc); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; animation:ring 1s ease both; } .ring text { font-size:20px; font-weight:800; fill:var(--ink); }
+.lvl { font-size:20px; display:block; background:linear-gradient(90deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.badges { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .badge { font-size:13px; font-weight:700; padding:6px 12px; border-radius:14px; background:var(--card2); color:var(--mute); } .badge small { display:block; font-weight:400; font-size:12px; } .badge.got { background:linear-gradient(90deg,#ffe9b0,#ffd0c2); color:#6b3d00; }
+#toast { position:fixed; left:50%; bottom:84px; transform:translate(-50%,30px); opacity:0; background:var(--ink); color:#fff; padding:12px 18px; border-radius:14px; font-weight:700; z-index:50; transition:all .3s cubic-bezier(.2,1.4,.4,1); pointer-events:none; max-width:calc(100vw - 32px); text-align:center; } #toast.on { opacity:1; transform:translate(-50%,0); }
+.confetti { position:fixed; inset:0; pointer-events:none; z-index:49; overflow:hidden; } .confetti i { position:absolute; top:-12px; width:9px; height:14px; border-radius:2px; animation:fall 2.2s ease-in both; }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes pop { from { opacity:0; transform:scale(.96) translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes ring { from { stroke-dashoffset:var(--c); } }
+@keyframes float { 50% { transform:translate(-18px,16px) scale(1.08); } }
+@keyframes fall { to { transform:translateY(105vh) rotate(540deg); opacity:.2; } }
+@keyframes grow { from { width:0; } }
+main:not(.still) > * { animation:rise .45s ease both; } main:not(.still) > *:nth-child(2) { animation-delay:.05s; } main:not(.still) > *:nth-child(3) { animation-delay:.1s; } main:not(.still) > *:nth-child(4) { animation-delay:.15s; } main:not(.still) > *:nth-child(n+5) { animation-delay:.2s; }
+main:not(.still) .seg i, main:not(.still) .cbar div i, main:not(.still) .abar i { animation:grow .7s ease both; }
+@media (max-width:700px) { nav { background:rgba(255,255,255,.96); } table.rk tr.top { background:#f0f3ff; border-color:#c9d3ff; } table.rk tr { box-shadow:var(--sh); border-color:transparent; } .card.game { grid-template-columns:64px 1fr; } .ring { width:64px; height:64px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
