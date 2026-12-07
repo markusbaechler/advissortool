@@ -15,7 +15,7 @@
   let state; try { state = migrate(JSON.parse(localStorage.getItem(LS))); } catch { state = defaults(); }
   function save() { state.updatedAt = new Date().toISOString(); try { localStorage.setItem(LS, JSON.stringify(state)); } catch { /* ohne Speicher weiterarbeiten */ } }
 
-  let index = { themes: [] }, fund = null, sortBy = 'total';
+  let index = { themes: [] }, fund = null, sortBy = 'total'; let hist = null;
   const dossiers = {};
   const nf = (v, n = 0) => new Intl.NumberFormat('de-CH', { minimumFractionDigits: n, maximumFractionDigits: n }).format(v);
   const pc = (v, sign) => (v == null ? '<span class="sub">k. A.</span>' : (sign && v > 0 ? '+' : '') + nf(v, Math.abs(v) < 100 ? 1 : 0) + ' %');
@@ -35,7 +35,7 @@
   async function getJSON(path) { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
   async function loadAll() {
     index = await getJSON('content/index.json');
-    await Promise.all([...index.themes.filter((t) => t.id).map(async (t) => { dossiers[t.id] = await getJSON(`content/${t.id}.json`); }), getJSON('content/fundament.json').then((f) => { fund = f; })]);
+    await Promise.all([...index.themes.filter((t) => t.id).map(async (t) => { dossiers[t.id] = await getJSON(`content/${t.id}.json`); }), getJSON('content/fundament.json').then((f) => { fund = f; }), getJSON('content/historie.json').then((h) => { hist = h; })]);
     // Titel, die nur in der Rangliste stehen, erhalten einen Kurz-Steckbrief
     Object.values(dossiers).forEach((d) => { d.rk = {}; ((d.ranking || {}).stocks || []).forEach((x) => { d.rk[x.id] = x; if (!d.ideas[x.id]) d.ideas[x.id] = { name: x.name, tick: x.tick, cat: RISK[x.risk] <= 2 ? 'kern' : 'wette', one: x.role, lite: true }; }); });
   }
@@ -51,6 +51,7 @@
     ${(() => { const dc = decision(); return `<div class="card dec" style="margin-bottom:18px"><div class="sub">Diesen Monat entscheiden</div><b>${esc(dc[0])}</b><p style="margin:6px 0 10px">${esc(dc[1])}</p><button class="btn sm" data-go="brief">Monatsbrief lesen</button></div>`; })()}
     ${news.length ? `<section class="block"><h2>3 Dinge, die du wissen solltest</h2><div class="three">${news.map((n, i) => `<div class="card"><div class="num">${i + 1}</div><div><b>${esc(n.title)}</b> ${KIND[n.kind] || ''}<div class="sub">${esc(n.text)} ${n.source ? src(n.d, n.source) : ''} <span class="pill">${esc(n.d.title)}</span></div></div></div>`).join('')}</div><p class="asof">Stand ${date(lead.asOf)}</p></section>` : ''}
     <section class="block"><h2>Deine Themen</h2><p class="lead">Jedes Thema ist eine Reise: das Problem, die Lösungen, die Firmen dahinter, deine Wette.</p><div class="grid">${index.themes.map((t) => { const d = t.id && dossiers[t.id]; return `<div class="card tcard${d ? '' : ' locked'}"${d ? ` data-go="thema-${esc(t.id)}"` : ''}><h3>${esc(t.title)}</h3><div class="sub">${esc(t.teaser)}</div><div class="st">${d ? `<span class="pill new">Bereit</span> ${Object.keys(d.ideas).length} Ideen` : 'Noch nicht recherchiert'}</div></div>`; }).join('')}</div></section>
+    <section class="block"><div class="card dec"><h2 style="margin-top:0">Simulator</h2><p class="sub">Was wird aus deinem Geld? Sechs Regler, dazu eine Zeitreise durch die Krisen seit 1996 mit echten Kursen.</p><button class="btn pri" data-go="simulator">Simulator öffnen</button></div></section>
     <section class="block"><div class="card"><h2>Alle Titel im Quervergleich</h2><p class="sub">Die Top 10 aller Themen in einer Tabelle: Wachstum, Bewertung, Analystenmeinung. Sortierbar nach jeder Spalte.</p><button class="btn" data-go="vergleich">Zum Quervergleich</button></div></section>`;
   }
 
@@ -79,7 +80,7 @@
   const dots = (n) => `<span class="dots" title="${n} von 5">${'●'.repeat(n)}<span>${'●'.repeat(5 - n)}</span></span>`;
   function rankTable(rows, withTheme) {
     const list = rows.slice().sort((a, b) => { const va = sortVal(a.x, sortBy), vb = sortVal(b.x, sortBy); return (vb == null ? -1e9 : vb) - (va == null ? -1e9 : va); });
-    return `<div class="rkwrap"><table class="rk"><thead><tr><th>#</th><th>Firma</th>${COLS.map(([c, l]) => `<th><button data-sort="${c}" class="${sortBy === c ? 'on' : ''}">${l}${sortBy === c ? ' ▾' : ''}</button></th>`).join('')}</tr></thead><tbody>${list.map(({ t, x, top }, n) => `<tr class="${top ? 'top' : ''}"><td>${n + 1}</td><td><button class="lnk" data-idea="${esc(key(t, x.id))}">${esc(x.name)}</button>${top ? ` <span class="pill new">Top ${top}</span>` : ''}${chPill(x)} ${mark(t, x.id)}<div class="sub">${withTheme ? `<b>${esc(dossiers[t].title)}</b> · ` : ''}${esc(x.role)}</div></td><td><b>${x.s.total}</b>${segs(x.s)}</td><td>${pc(x.revG2, 1)}</td><td>${pc(x.epsG2, 1)}</td><td>${x.fpe == null ? '<span class="sub">k. A.</span>' : nf(x.fpe, 1)}</td><td>${Math.round(buyShare(x))} %<div class="sub">${x.sb + x.buy} von ${x.sb + x.buy + x.hold + x.sell}</div></td><td>${pc(x.upside, 1)}</td><td>${band(x)}</td><td>${dots(x.purity)}</td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr>`).join('')}</tbody></table></div>`;
+    return `<label class="field sortm">Sortieren nach<select data-sortsel>${COLS.map(([c, l]) => `<option value="${c}"${sortBy === c ? ' selected' : ''}>${l.replace(/&shy;/g, '')}</option>`).join('')}</select></label><div class="rkwrap"><table class="rk"><thead><tr><th>#</th><th>Firma</th>${COLS.map(([c, l]) => `<th><button data-sort="${c}" class="${sortBy === c ? 'on' : ''}">${l}${sortBy === c ? ' ▾' : ''}</button></th>`).join('')}</tr></thead><tbody>${list.map(({ t, x, top }, n) => `<tr class="${top ? 'top' : ''}"><td>${n + 1}</td><td><button class="lnk" data-idea="${esc(key(t, x.id))}">${esc(x.name)}</button>${top ? ` <span class="pill new">Top ${top}</span>` : ''}${chPill(x)} ${mark(t, x.id)}<div class="sub">${withTheme ? `<b>${esc(dossiers[t].title)}</b> · ` : ''}${esc(x.role)}</div></td><td><b>${x.s.total}</b>${segs(x.s)}</td><td>${pc(x.revG2, 1)}</td><td>${pc(x.epsG2, 1)}</td><td>${x.fpe == null ? '<span class="sub">k. A.</span>' : nf(x.fpe, 1)}</td><td>${Math.round(buyShare(x))} %<div class="sub">${x.sb + x.buy} von ${x.sb + x.buy + x.hold + x.sell}</div></td><td>${pc(x.upside, 1)}</td><td>${band(x)}</td><td>${dots(x.purity)}</td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr>`).join('')}</tbody></table></div>`;
   }
   const METHOD = `<details class="fach"><summary>Fachansicht: So entstehen die Punkte</summary><p>Vier Bausteine zu je höchstens 25 Punkten. Die Farben im Balken zeigen, woher die Punkte kommen.</p><table><tr><td><b style="color:var(--ok)">Wachstum</b><div class="sub">Erwartetes Umsatzwachstum im nächsten Geschäftsjahr. 60 % und mehr ergibt 25 Punkte. Ohne Schätzung: 6 Punkte.</div></td></tr><tr><td><b style="color:var(--acc)">Bewertung</b><div class="sub">Erwartetes KGV geteilt durch erwartetes Gewinnwachstum (PEG). 0.5 und tiefer ergibt 25 Punkte, 3 und höher null. Ohne Gewinn: 3 Punkte.</div></td></tr><tr><td><b style="color:var(--warn)">Analysten</b><div class="sub">Anteil der Kaufempfehlungen (bis 15 Punkte) plus Abstand zum mittleren Kursziel (bis 10 Punkte, gedeckelt bei 60 %).</div></td></tr><tr><td><b style="color:var(--acc2)">Themenbezug</b><div class="sub">Wie viel vom Geschäft hängt am Thema? 1 bis 5, je 5 Punkte. Das ist eine Einschätzung, keine Messung.</div></td></tr></table><p class="sub"><b>Grenzen.</b> Analysten sind fast immer optimistisch, Kursziele treffen selten ein. Schätzungen für Firmen ohne Gewinn sind kaum belastbar. Die Punktzahl vergleicht Titel innerhalb eines Themas. Sie sagt nicht, ob der Titel steigt. Der Datenstand ist je Titel verschieden und steht im Steckbrief.</p><p class="sub"><b>Kurs im Jahresband.</b> Zeigt, wo der Kurs zwischen dem Tief und dem Hoch der letzten 52 Wochen steht. Links heisst abgekühlt, rechts heiss gelaufen. Der Wert fliesst nicht in die Punkte ein. Kurs und Band stammen teils von verschiedenen Tagen.</p></details>`;
   // Bewertung: erwartetes KGV im Verhältnis zum erwarteten Gewinnwachstum (PEG). Nur Titel mit Gewinn.
@@ -176,7 +177,7 @@
     const res = vars.map((v) => RKRET.map((r) => rkRun(g, B, shock, v[2], v[3], r)));
     const base = res[0][1], best = res[res.length - 1][1], gain = base.med - best.med;
     const table = [10, 20, 30, 40, 50, 54].map((l) => { const up = (100 / (100 - l) - 1) * 100; return `<tr><td>minus ${l} %</td><td><b>plus ${nf(up, 0)} %</b></td><td>${RKRET.map((r) => nf(Math.log(1 + up / 100) / Math.log(1 + r / 100), 1)).join(' / ')}</td></tr>`; }).join('');
-    return `<h3 id="rk" style="margin-top:26px">Rückkehrzeit: Wie lange, bis du wieder dort bist?</h3><p class="lead">Ein Einbruch ist erst vorbei, wenn der alte Stand wieder erreicht ist. Hier 1500 mögliche Verläufe für dein Depot.</p>
+    return `<h3 id="rk" style="margin-top:26px">Rückkehrzeit: Wie lange, bis du wieder dort bist?</h3><p class="lead">Ein Einbruch ist erst vorbei, wenn der alte Stand wieder erreicht ist. Hier 1500 mögliche Verläufe für dein Depot. Wie es in echten Krisen war, zeigt der <a href="#simulator">Simulator</a>.</p>
       <div class="card"><div class="fgrid"><label class="field">Einbruch der Weltaktien<select data-rk="shock">${fund.stress.map(([n, s]) => `<option value="${s}"${s === shock ? ' selected' : ''}>${s} % (${esc(n)})</option>`).join('')}</select></label>
       <label class="field">Einzahlung pro Monat, CHF<input type="number" data-rk="dep" min="0" max="100000" step="500" value="${dep}"></label></div>
       <p>Dein Depot fiele um <b>${nf(lossPct, 0)} %</b>, das sind <b>${chf(lossChf)}</b>. ${need == null ? '' : `Damit du wieder bei ${chf(B)} stehst, müssen deine Aktien um <b>${nf(need, 0)} %</b> steigen. Der nötige Gewinn ist immer grösser als der Verlust, weil er von einem tieferen Stand aus rechnet.`}</p>
@@ -187,6 +188,140 @@
       <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Die Rechnung dahinter</h3><table class="rkt"><tr><th>Verlust</th><th>Nötiger Gewinn</th><th>Jahre bei ${RKRET.join(' / ')} %</th></tr>${table}</table>
       <p class="sub">Gerade Rechnung ohne Schwankung. Sie zeigt, warum grosse Verluste so teuer sind: Der nötige Gewinn wächst schneller als der Verlust.</p>
       <p style="margin-bottom:0">${KIND.fakt} So lange dauerte es wirklich: Nach dem Corona-Einbruch 2020 war der MSCI World innert eines Jahres zurück. Der Zollschock vom April 2025 (minus 20 %) war Anfang Oktober 2025 aufgeholt. Die Einbrüche von 2000 und 2007 brauchten zusammen über 13 Jahre. ${src(fund, 'ft')}</p></div>`;
+  }
+
+  /* ---------- Simulator ---------- */
+  const SIMDEF = () => { const g = genius(); return { start: Math.round(basis() / 10000) * 10000, dep: 1000, years: clip(+g.p.years || 20, 1, 40), eq: g.core + g.sat, gold: g.gold, cost: 0.3, ret: 5, from: '1995-12' }; };
+  const simS = () => { const s = { ...SIMDEF(), ...(state.sim || {}) }; s.eq = clip(+s.eq, 0, 100); s.gold = clip(+s.gold, 0, 100 - s.eq); return s; };
+  const chfS = (v) => (Math.abs(v) >= 1e6 ? `CHF ${nf(v / 1e6, 2)} Mio.` : chf(Math.round(v / 100) * 100));
+  const axS = (v) => (v >= 1e6 ? `${nf(v / 1e6, v >= 1e7 ? 0 : 1)} Mio.` : `${nf(v / 1000, 0)}k`);
+  const durS = (mo, dat) => (mo == null ? 'noch nicht zurück' : mo < 1 ? 'kein Einbruch' : mo === 1 ? (dat ? 'einem Monat' : '1 Monat') : mo < 24 ? `${mo} Monate${dat ? 'n' : ''}` : `${nf(mo / 12, 1)} Jahre${dat ? 'n' : ''}`);
+  const monS = (m) => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString('de-CH', { month: 'long', year: 'numeric' });
+  const SIMF = { start: [0, 2000000, 10000, 'Startbetrag', (v) => chf(v)], dep: [0, 10000, 100, 'Einzahlung pro Monat', (v) => chf(v)], years: [1, 40, 1, 'Dauer', (v) => `${v} Jahre`], eq: [0, 100, 5, 'Aktienanteil', (v) => `${v} %`], gold: [0, 30, 1, 'Goldanteil', (v) => `${v} %`], cost: [0, 2, 0.05, 'Kosten pro Jahr', (v) => `${nf(v, 2)} %`] };
+
+  // Blick nach vorn: 800 Zufallsverläufe, Aktien schwanken, Gold und Liquidität bleiben stabil
+  function simFuture(s) {
+    const N = 800, M = s.years * 12, Z = rkNormals(), m = Math.log(1 + s.ret / 100) / 12, sd = RKVOL / 100 / Math.sqrt(12), w = s.eq / 100, c = s.cost / 1200;
+    const cols = []; for (let y = 0; y <= s.years; y++) cols.push(new Float32Array(N));
+    let under = 0;
+    for (let n = 0; n < N; n++) {
+      let v = s.start; cols[0][n] = v;
+      for (let t = 1; t <= M; t++) { v = v * (1 + w * (Math.exp(m + sd * Z[n * RKM + t - 1]) - 1) - c) + s.dep; if (t % 12 === 0) cols[t / 12][n] = v; }
+      if (v < s.start + s.dep * M) under++;
+    }
+    const q = (a, f) => a[Math.min(N - 1, Math.floor(f * N))];
+    const lo = [], mid = [], hi = [], paid = [];
+    cols.forEach((col, y) => { const a = Array.from(col).sort((x, z) => x - z); lo.push(q(a, 0.1)); mid.push(q(a, 0.5)); hi.push(q(a, 0.9)); paid.push(s.start + s.dep * 12 * y); });
+    return { lo, mid, hi, paid, under: under / N };
+  }
+  // Zeitreise: derselbe Mix mit echten Monatswerten
+  const mixR = (s, i) => (s.eq / 100) * (hist.eq[i] / hist.eq[i - 1] - 1) + (s.gold / 100) * (hist.gold[i] / hist.gold[i - 1] - 1) - s.cost / 1200;
+  function simPast(s) {
+    const i0 = Math.max(0, hist.months.indexOf(s.from)), n = hist.months.length - i0;
+    const val = [s.start], paid = [s.start], dd = [0], since = [0], ev = [];
+    let v = s.start, p = s.start, u = 1, top = 1, topI = 0, low = 0;
+    for (let k = 1; k < n; k++) {
+      const r = mixR(s, i0 + k); v = v * (1 + r) + s.dep; p += s.dep; u *= 1 + r;
+      if (u >= top) { if (low <= -10) ev.push({ k, from: topI, mo: k - topI, depth: low }); top = u; topI = k; low = 0; } else low = Math.min(low, (u / top - 1) * 100);
+      val.push(v); paid.push(p); dd.push((u / top - 1) * 100); since.push(k - topI);
+    }
+    if (low <= -10) ev.push({ k: null, from: topI, mo: null, depth: low });
+    return { i0, n, val, paid, dd, since, ev };
+  }
+  // Je Krise: Einbruch und Rückkehrzeit für Aktien allein, den Mix und den Mix mit Einzahlungen
+  function simCrises(s) {
+    const H = hist, N = H.months.length;
+    return H.crises.map(([name, a, b]) => {
+      let pk = H.months.indexOf(a); const end = H.months.indexOf(b);
+      for (let i = pk; i <= end; i++) if (H.eq[i] > H.eq[pk]) pk = i;
+      const run = (ret, dep) => { let v = 1, low = 0; const c = dep / Math.max(1, s.start); for (let i = pk + 1; i < N; i++) { v = v * (1 + ret(i)) + c; const ref = 1 + c * (i - pk); low = Math.min(low, (v / ref - 1) * 100); if (v >= ref) return { mo: low > -0.5 ? 0 : i - pk, low }; } return { mo: null, low }; };
+      return { name, peak: H.months[pk], eq: run((i) => H.eq[i] / H.eq[i - 1] - 1, 0), mix: run((i) => mixR(s, i), 0), dep: s.dep > 0 && s.start > 0 ? run((i) => mixR(s, i), s.dep) : null };
+    });
+  }
+  function plot(cv, o) {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    const W = r.width, Ht = r.height, L = 4, R = 4, T = 16, B = 24, max = (o.max || 1) * 1.08;
+    const x = (i) => L + ((W - L - R) * i) / Math.max(1, o.n - 1), y = (v) => Ht - B - ((Ht - T - B) * v) / max;
+    c.font = '12px system-ui,sans-serif'; c.textBaseline = 'bottom';
+    (o.bands || []).forEach(([a, b]) => { c.fillStyle = 'rgba(255,107,122,.13)'; c.fillRect(x(a), T, Math.max(1, x(b) - x(a)), Ht - T - B); });
+    const step = [1, 2, 2.5, 5, 10].map((k) => k * 10 ** Math.floor(Math.log10(max / 4))).find((k) => max / k <= 4.5) || max;
+    for (let v = step; v < max; v += step) { c.strokeStyle = '#28314a'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(W - R, y(v)); c.stroke(); c.fillStyle = '#97a1b8'; c.textAlign = 'left'; c.fillText(axS(v), L + 2, y(v) - 2); }
+    c.strokeStyle = '#28314a'; c.beginPath(); c.moveTo(L, Ht - B); c.lineTo(W - R, Ht - B); c.stroke();
+    c.textBaseline = 'top'; (o.ticks || []).forEach(([i, t], k, arr) => { c.fillStyle = '#97a1b8'; c.textAlign = k === 0 ? 'left' : k === arr.length - 1 ? 'right' : 'center'; c.fillText(t, x(i), Ht - B + 6); });
+    if (o.area) { c.fillStyle = 'rgba(124,156,255,.18)'; c.beginPath(); o.area.hi.forEach((v, i) => (i ? c.lineTo(x(i), y(v)) : c.moveTo(x(i), y(v)))); for (let i = o.area.lo.length - 1; i >= 0; i--) c.lineTo(x(i), y(o.area.lo[i])); c.closePath(); c.fill(); }
+    const upto = o.upto == null ? o.n - 1 : o.upto;
+    o.lines.forEach((l) => { c.strokeStyle = l.color; c.lineWidth = l.w || 2; c.setLineDash(l.dash || []); c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i <= Math.min(upto, l.y.length - 1); i++) (i ? c.lineTo(x(i), y(l.y[i])) : c.moveTo(x(i), y(l.y[i]))); c.stroke(); c.setLineDash([]); });
+    if (o.dot != null) { const l = o.lines[0]; c.fillStyle = '#fff'; c.beginPath(); c.arc(x(upto), y(l.y[upto]), 4.5, 0, 7); c.fill(); }
+  }
+  const bt = { pos: null, raf: 0, playing: false, last: 0, cache: null };
+  function btStop() { cancelAnimationFrame(bt.raf); bt.playing = false; }
+  function simDraw(only) {
+    if (!$('#cv-fut')) return;
+    const s = simS();
+    Object.entries(SIMF).forEach(([k, f]) => { const o = $('#o-' + k), inp = $(`[data-sim="${k}"]`); if (o) o.textContent = f[4](s[k]); if (inp && document.activeElement !== inp) inp.value = s[k]; });
+    $('#o-rest').textContent = `Rest: ${100 - s.eq - s.gold} % Liquidität ohne Zins.`;
+    document.querySelectorAll('[data-simret]').forEach((b) => b.classList.toggle('sel', +b.dataset.simret === s.ret));
+    if (only !== 'past') {
+      const f = simFuture(s), e = s.years, paid = f.paid[e];
+      plot($('#cv-fut'), { n: e + 1, max: Math.max(...f.hi), area: { lo: f.lo, hi: f.hi }, lines: [{ y: f.mid, color: '#7c9cff', w: 2.5 }, { y: f.paid, color: '#97a1b8', dash: [5, 5], w: 1.5 }], ticks: [[0, 'heute'], [Math.round(e / 2), `${Math.round(e / 2)} J.`], [e, `${e} Jahre`]].filter((t, i) => e > 1 || i !== 1) });
+      $('#fut-tiles').innerHTML = [['Eingezahlt', paid, ''], ['Schlechter Verlauf', f.lo[e], 'bad'], ['Mittlerer Verlauf', f.mid[e], 'acc'], ['Guter Verlauf', f.hi[e], 'ok']].map(([l, v, cl]) => `<div class="tile ${cl}"><span>${l}</span><b>${chfS(v)}</b>${cl && paid ? `<small>${v >= paid ? '+' : ''}${nf((v / paid - 1) * 100, 0)} % auf das Eingezahlte</small>` : '<small>ohne jede Rendite</small>'}</div>`).join('');
+      $('#fut-say').innerHTML = `<b>Nach ${e} Jahren hast du im mittleren Verlauf ${chfS(f.mid[e])}.</b> In 8 von 10 Verläufen liegt das Ergebnis zwischen ${chfS(f.lo[e])} und ${chfS(f.hi[e])}. ${f.under >= 0.005 ? `In ${Math.max(1, Math.round(f.under * 100))} von 100 Verläufen hast du am Ende weniger als eingezahlt.` : 'In praktisch keinem Verlauf hast du am Ende weniger als eingezahlt.'}`;
+    }
+    const p = simPast(s); bt.cache = p; if (bt.pos == null || bt.pos > p.n - 1 || !only) { if (!bt.playing) bt.pos = p.n - 1; }
+    btFrame();
+    const cr = simCrises(s), longest = Math.max(1, ...cr.flatMap((c) => [c.eq.mo, c.mix.mo, c.dep ? c.dep.mo : 0].map((m) => (m == null ? hist.months.length - hist.months.indexOf(c.peak) : m))));
+    const bar = (lab, x, col, pk) => { const mo = x.mo == null ? hist.months.length - 1 - hist.months.indexOf(pk) : x.mo; return `<div class="cbar"><span>${lab}</span><div><i style="width:${Math.max(1.5, (mo / longest) * 100)}%;background:${col}${x.mo == null ? ';opacity:.55' : ''}"></i></div><b>${x.mo === 0 ? 'kein Einbruch' : durS(x.mo)}</b><small>${x.mo === 0 ? '' : `tiefster Punkt ${nf(x.low, 0)} %`}</small></div>`; };
+    $('#crises').innerHTML = cr.map((c) => `<div class="card crisis"><h3>${esc(c.name)}</h3><div class="sub">Höchststand im ${monS(c.peak)}</div>${bar('Nur Aktien', c.eq, 'var(--bad)', c.peak)}${bar('Dein Mix', c.mix, 'var(--acc)', c.peak)}${c.dep ? bar('Mit Einzahlungen', c.dep, 'var(--ok)', c.peak) : ''}</div>`).join('');
+    const worst = cr.reduce((a, c) => ((c.mix.mo == null ? 999 : c.mix.mo) > (a.mix.mo == null ? 999 : a.mix.mo) ? c : a), cr[0]);
+    $('#cr-say').innerHTML = `<b>Am längsten dauerte es nach der Krise «${esc(worst.name)}»: ${durS(worst.mix.mo)} für deinen Mix${worst.eq.mo !== worst.mix.mo ? `, ${durS(worst.eq.mo)} für Aktien allein` : ''}.</b>${worst.dep ? ` Mit ${chf(s.dep)} pro Monat waren es ${durS(worst.dep.mo)}.` : ''} Die Krisen von 2000 und 2007 verschmelzen in Franken zu einer einzigen langen Durststrecke, weil der Dollar in dieser Zeit stark an Wert verlor.`;
+  }
+  function btFrame() {
+    const p = bt.cache, cv = $('#cv-past'); if (!p || !cv) return;
+    const k = Math.round(bt.pos), s = simS(), bands = [];
+    let a = null; for (let i = 0; i <= k; i++) { if (p.dd[i] <= -10 && a == null) a = i - p.since[i]; if (p.dd[i] === 0 && a != null) { bands.push([a, i]); a = null; } } if (a != null) bands.push([a, k]);
+    const yr = (y) => hist.months.indexOf(`${y}-01`) - p.i0, first = +hist.months[p.i0].slice(0, 4) + (hist.months[p.i0].endsWith('-01') ? 0 : 1), lastY = +hist.asOf.slice(0, 4);
+    const ticks = [first, Math.round((first + lastY) / 2 / 5) * 5, lastY].filter((y, i, arr) => arr.indexOf(y) === i && yr(y) >= 0).map((y) => [yr(y), String(y)]);
+    plot(cv, { n: p.n, max: Math.max(...p.val), upto: k, dot: 1, bands, lines: [{ y: p.val, color: '#7c9cff', w: 2.5 }, { y: p.paid, color: '#97a1b8', dash: [5, 5], w: 1.5 }], ticks });
+    $('#bt-date').textContent = monS(hist.months[p.i0 + k]); $('#bt-val').textContent = chfS(p.val[k]); $('#bt-paid').textContent = chfS(p.paid[k]);
+    const st = $('#bt-st'); st.className = 'tile ' + (p.dd[k] <= -10 ? 'bad' : p.dd[k] < 0 ? '' : 'ok');
+    st.innerHTML = `<span>Stand</span><b>${p.dd[k] < -0.05 ? `${nf(p.dd[k], 0)} % unter dem Höchst` : 'Auf Höchststand'}</b><small>${p.dd[k] < -0.05 ? `seit ${durS(p.since[k], 1).replace('kein Einbruch', 'diesem Monat')}` : 'Einzahlungen herausgerechnet'}</small>`;
+    $('#bt-scrub').max = p.n - 1; if (document.activeElement !== $('#bt-scrub')) $('#bt-scrub').value = k;
+    const done = p.ev.filter((e) => (e.k == null ? k === p.n - 1 : e.k <= k));
+    $('#bt-log').innerHTML = done.length ? done.map((e) => `<li><b>${monS(hist.months[p.i0 + e.from])}:</b> Einbruch um ${nf(-e.depth, 0)} %. ${e.mo == null ? '<span style="color:var(--warn)">Bis heute nicht aufgeholt.</span>' : `Zurück nach <b>${durS(e.mo, 1)}</b>, im ${monS(hist.months[p.i0 + e.k])}.`}</li>`).join('') : '<li class="sub">Noch kein Einbruch von 10 % oder mehr.</li>';
+    $('#bt-play').textContent = bt.playing ? 'Pause' : k >= p.n - 1 ? 'Abspielen' : 'Weiter';
+  }
+  function btPlay() {
+    const p = bt.cache; if (!p) return;
+    if (bt.playing) { btStop(); btFrame(); return; }
+    if (bt.pos >= p.n - 1) bt.pos = 0;
+    bt.playing = true; bt.last = 0;
+    const tick = (t) => { if (!bt.playing || !$('#cv-past')) { btStop(); return; } if (bt.last) bt.pos = Math.min(p.n - 1, bt.pos + ((t - bt.last) / 1000) * (p.n / 16)); bt.last = t; if (bt.pos >= p.n - 1) bt.playing = false; btFrame(); if (bt.playing) bt.raf = requestAnimationFrame(tick); };
+    bt.raf = requestAnimationFrame(tick);
+  }
+  function simulator() {
+    const s = simS();
+    const sl = (k) => { const f = SIMF[k]; return `<label class="sl"><span>${f[3]}</span><output id="o-${k}">${f[4](s[k])}</output><input type="range" data-sim="${k}" min="${f[0]}" max="${f[1]}" step="${f[2]}" value="${s[k]}" aria-label="${f[3]}"></label>`; };
+    const starts = [['1995-12', 'Dez. 1995: Beginn der Daten'], ['2000-09', 'Sept. 2000: am Höchst'], ['2007-06', 'Juni 2007: vor der Finanzkrise'], ['2009-03', 'März 2009: am Tiefpunkt'], ['2015-01', 'Januar 2015'], ['2020-02', 'Feb. 2020: vor Corona']];
+    return `<div class="kicker">Simulator</div><h1>Was wird aus deinem Geld?</h1><p class="lead">Sechs Regler, zwei Antworten: wohin die Reise gehen kann, und wie sie in den letzten 30 Jahren wirklich verlaufen wäre.</p>
+    <div class="chap"><a href="#s1" data-jump="s1">1 Eckwerte</a><a href="#s2" data-jump="s2">2 Blick nach vorn</a><a href="#s3" data-jump="s3">3 Zeitreise</a><a href="#s4" data-jump="s4">4 Krisen</a></div>
+    <section class="block" id="s1"><h2>1. Deine Eckwerte</h2><div class="card"><div class="sliders">${Object.keys(SIMF).map(sl).join('')}</div><p class="sub" id="o-rest" style="margin-bottom:10px"></p><button class="btn sm" data-simreset>Werte aus meinem Profil</button></div></section>
+    <section class="block" id="s2"><h2>2. Blick nach vorn</h2><p class="lead">800 mögliche Verläufe. Die Fläche zeigt, wo 8 von 10 landen, die Linie den mittleren.</p><div class="card">
+      <div class="segc"><span class="sub">Aktienrendite pro Jahr:</span>${[[3, 'vorsichtig 3 %'], [5, 'mittel 5 %'], [7, 'zuversichtlich 7 %']].map(([v, l]) => `<button class="btn sm${s.ret === v ? ' sel' : ''}" data-simret="${v}">${l}</button>`).join('')}</div>
+      <div class="chart"><canvas id="cv-fut" role="img" aria-label="Mögliche Entwicklung des Vermögens"></canvas></div><div class="leg"><span><i style="background:#7c9cff"></i>mittlerer Verlauf</span><span><i style="background:rgba(124,156,255,.35)"></i>8 von 10 Verläufen</span><span><i class="dash"></i>eingezahlt</span></div>
+      <div class="tiles" id="fut-tiles"></div><p id="fut-say"></p>
+      <p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Modellrechnung, keine Prognose. Annahmen von mir: Aktien schwanken um ${RKVOL} % pro Jahr, Gold und Liquidität bleiben stabil, die Aufteilung wird laufend gehalten. Steuern und Teuerung fehlen.</p></div></section>
+    <section class="block" id="s3"><h2>3. Zeitreise mit echten Kursen</h2><p class="lead">Dasselbe Depot, gestartet in der Vergangenheit. Drück auf Abspielen und sieh zu, wie es durch die Krisen geht.</p><div class="card">
+      <label class="field">Einstieg<select data-simfrom>${starts.map(([v, l]) => `<option value="${v}"${s.from === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div class="tiles bt"><div class="tile"><span id="bt-date">&nbsp;</span><b id="bt-val">&nbsp;</b><small>Depotwert</small></div><div class="tile"><span>Eingezahlt</span><b id="bt-paid">&nbsp;</b><small>Start plus Einzahlungen</small></div><div class="tile" id="bt-st"></div></div>
+      <div class="chart"><canvas id="cv-past" role="img" aria-label="Verlauf des Depots seit dem Einstieg"></canvas></div>
+      <div class="btctl"><button class="btn pri" id="bt-play" data-btplay>Abspielen</button><input type="range" id="bt-scrub" min="0" max="1" step="1" value="0" aria-label="Zeitpunkt wählen"></div>
+      <div class="leg"><span><i style="background:#7c9cff"></i>Depotwert</span><span><i class="dash"></i>eingezahlt</span><span><i style="background:rgba(255,107,122,.35)"></i>mehr als 10 % unter dem Höchst</span></div>
+      <h3>Logbuch der Einbrüche</h3><ul class="btlog" id="bt-log"></ul>
+      <p class="sub" style="margin-bottom:0">${KIND.fakt} Echte Monatswerte in Franken bis ${monS(hist.asOf)}: ${src(hist, 'sp')}, ${src(hist, 'gold')}, ${src(hist, 'fx')}. ${KIND.einschaetzung} Aktien sind hier US-Aktien als Näherung für Weltaktien, eine frei verfügbare Reihe für den Weltindex habe ich nicht. Monatswerte glätten: Kurze Abstürze wie Corona fielen an einzelnen Tagen tiefer aus. Liquidität ohne Zins, Aufteilung laufend gehalten.</p></div></section>
+    <section class="block" id="s4"><h2>4. Rückkehrzeit je Krise</h2><p class="lead">Wie lange es vom Höchststand vor der Krise dauerte, bis der alte Stand wieder erreicht war. Gerechnet in Franken, für deine Eckwerte.</p><div class="grid crg" id="crises"></div><div class="card" style="margin-top:14px"><p id="cr-say" style="margin-top:0"></p><p class="sub" style="margin-bottom:0">«Mit Einzahlungen» heisst: Du hast am Höchststand deinen Startbetrag im Depot und zahlst weiter ein. Zurück bist du, sobald das Depot mehr wert ist als Startbetrag plus alle Einzahlungen. Balken zeigen die Dauer, blasse Balken laufen noch.</p></div>
+      <p style="margin-top:14px"><button class="btn" data-go="fundament">Zum Fundament</button></p></section>`;
   }
 
   /* ---------- Fundament-Genius ---------- */
@@ -435,22 +570,35 @@
   }
 
   /* ---------- Steuerung ---------- */
-  function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich', 'cockpit', 'brief'].includes(h) ? h : 'radar'; }
+  function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich', 'cockpit', 'brief', 'simulator'].includes(h) ? h : 'radar'; }
   function render() {
     const r = route();
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === (r.startsWith('thema-') || r === 'vergleich' ? 'radar' : r === 'brief' ? 'cockpit' : r)));
     const n = Object.values(state.picks).filter((p) => p.status === 'wette' || p.status === 'vor').length;
     $('#cnt').hidden = !n; $('#cnt').textContent = n;
-    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich, cockpit, brief: briefPage }[r]();
+    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich, cockpit, brief: briefPage, simulator }[r]();
+    btStop(); if (r === 'simulator') { bt.pos = null; simDraw(); }
+    labelTables();
     deposit();
     const imp = $('#imp');
     if (imp) imp.onchange = async () => { try { const raw = JSON.parse(await imp.files[0].text()); if (!raw || typeof raw.picks !== 'object') throw new Error(); state = migrate(raw); save(); render(); } catch { $('#ferr').textContent = 'Die Datei ist keine gültige Sicherung.'; } };
+  }
+  // Auf dem Handy wird jede Tabellenzeile zur Karte. Dafür braucht jede Zelle ihre Spaltenüberschrift.
+  function labelTables() {
+    document.querySelectorAll('table.rk').forEach((tb) => {
+      const th = [...tb.querySelectorAll('thead th')].map((h) => h.textContent.replace(/[\u00ad▾]/g, '').trim());
+      const title = th.findIndex((h) => h !== '#');
+      tb.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (th[i] === '#') td.classList.add('num'); else if (i === title) td.classList.add('full'); else if (th[i]) td.dataset.l = th[i]; }));
+    });
   }
   function go(v) { if (route() === v) { render(); } else location.hash = v === 'radar' ? '' : v; window.scrollTo(0, 0); }
   function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
   window.addEventListener('hashchange', render);
   document.addEventListener('change', (e) => {
     const ds = e.target.dataset;
+    if ('sortsel' in ds) { sortBy = e.target.value; rerender(); return; }
+    if (ds.sim) { save(); return; }
+    if ('simfrom' in ds) { state.sim = { ...simS(), from: e.target.value }; save(); btStop(); bt.pos = null; simDraw('past'); return; }
     if (ds.rk) { state.rk = { ...(state.rk || {}), [ds.rk]: ds.rk === 'dep' ? clip(+e.target.value || 0, 0, 100000) : +e.target.value }; save(); rerender(); }
     if (ds.prof) { state.profile[ds.prof] = ['em', 'dist'].includes(ds.prof) ? e.target.value : Math.max(0, +e.target.value || 0); save(); rerender(); }
     else if (ds.note && state.picks[ds.note]) { state.picks[ds.note].note = e.target.value.trim(); save(); }
@@ -460,11 +608,21 @@
     else if (ds.tax) { state.tax = { ...(state.tax || {}), [ds.tax]: e.target.value }; save(); rerender(); }
   });
   document.addEventListener('input', (e) => { if (e.target.id === 'dep') deposit(); });
+  let simRaf = 0;
+  document.addEventListener('input', (e) => {
+    const k = e.target.dataset.sim;
+    if (k) { const cur = simS(); cur[k] = +e.target.value; if (k === 'eq') cur.gold = Math.min(cur.gold, 100 - cur.eq); if (k === 'gold') cur.eq = Math.min(cur.eq, 100 - cur.gold); state.sim = cur; btStop(); cancelAnimationFrame(simRaf); simRaf = requestAnimationFrame(() => simDraw()); }
+    if (e.target.id === 'bt-scrub') { btStop(); bt.pos = +e.target.value; btFrame(); }
+  });
+  let rsT = 0; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if ($('#cv-fut')) simDraw(); }, 120); });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print]');
+    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print],[data-btplay],[data-simret],[data-simreset]');
     if (!t) return;
     const ds = t.dataset;
+    if ('btplay' in ds) { btPlay(); return; }
+    if (ds.simret) { state.sim = { ...simS(), ret: +ds.simret }; save(); simDraw('future'); return; }
+    if ('simreset' in ds) { delete state.sim; save(); btStop(); bt.pos = null; simDraw(); return; }
     if (ds.jump) { e.preventDefault(); document.getElementById(ds.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else if (ds.go) go(ds.go);
     else if (ds.sort) { sortBy = ds.sort; rerender(); }

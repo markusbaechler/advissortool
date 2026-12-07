@@ -33,3 +33,9 @@ Advocatus Diaboli mit Pre-Mortem und 48 Stunden Bedenkzeit, Thesen-Wächter, Sco
 Sieben Themen (Wasser, Stromnetze, Rohstoffe, Ernährung, Alternde Gesellschaft, Antibiotikaresistenz, Klimaanpassung) werden ganz aus `tools/themes_new.py` (Texte, Quellen, Titel) und `tools/data/` (Kennzahlen, Jahresband) erzeugt. `python3 tools/build_ranking.py` schreibt die Dossiers neu. Die Begründungen der Top 3 entstehen dort aus den Zahlen.
 
 Die Rückkehrzeit im Fundament (Abschnitt 5) rechnet 1500 Verläufe mit festem Startwert. Annahmen stehen im Code bei `RKVOL` und `RKRET` und in der App unter der Tabelle.
+
+## Simulator
+
+Seite `#simulator`: sechs Regler, Blick nach vorn (800 Zufallsverläufe) und Zeitreise mit echten Monatswerten seit Dezember 1995. Die Reihen stehen in `content/historie.json` und entstehen mit `python3 tools/build_history.py` aus den öffentlichen Datensätzen in `tools/data/` (S&P 500 nach Shiller mit Dividenden, Gold, Franken je Dollar). Aktien sind dort US-Aktien in Franken, als Näherung für Weltaktien.
+
+Auf dem Handy (bis 700 px) werden alle Tabellen der Klasse `rk` zu Karten. Die Spaltentitel setzt `labelTables()` nach jedem Rendern.
