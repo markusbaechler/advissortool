@@ -1,0 +1,679 @@
+{
+ "id": "wasser",
+ "title": "Wasser",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "2.1 Milliarden Menschen",
+   "ohne sicheres Trinkwasser."
+  ],
+  "text": "Wasser lässt sich nicht ersetzen. Verdient wird nicht am Wasser selbst, sondern an Pumpen, Leitungen, Zählern und Aufbereitung."
+ },
+ "problem": {
+  "stats": [
+   [
+    "2.1 Mrd.",
+    "Menschen ohne sicher verwaltetes Trinkwasser, jeder vierte"
+   ],
+   [
+    "3.4 Mrd.",
+    "Menschen ohne sichere sanitäre Versorgung"
+   ],
+   [
+    "50 auf 60 %",
+    "Versorgung mit sicherem Trinkwasser auf dem Land, 2015 bis 2024"
+   ]
+  ],
+  "sources": [
+   "who"
+  ],
+  "view": "Das Problem ist riesig, aber wer kein sauberes Wasser hat, hat meist auch kein Geld für die Lösung. Verdient wird vor allem dort, wo reiche Länder alte Netze erneuern und die Industrie reines Wasser braucht. Das ist ein stetiges Geschäft, kein Wachstumswunder."
+ },
+ "timeline": {
+  "items": [
+   [
+    "August 2025",
+    "WHO und UNICEF: Jeder vierte Mensch hat kein sicher verwaltetes Trinkwasser. 106 Millionen trinken unbehandeltes Oberflächenwasser."
+   ]
+  ],
+  "sources": [
+   "who"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Leitungen, Pumpen und Zähler",
+   "desc": "Erneuern, was unter der Strasse liegt.",
+   "ideas": [
+    "xylem",
+    "pentair",
+    "watts",
+    "badger",
+    "mueller",
+    "gf",
+    "sulzer",
+    "geberit"
+   ]
+  },
+  {
+   "name": "Aufbereitung und Analyse",
+   "desc": "Wasser reinigen und messen.",
+   "ideas": [
+    "veralto",
+    "ecolab",
+    "kurita"
+   ]
+  },
+  {
+   "name": "Versorger",
+   "desc": "Betreiben Netze und Kläranlagen, regulierte Erträge.",
+   "ideas": [
+    "awk",
+    "veolia"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Wasser ist ein ruhiges Thema. Es gab nie einen grossen Hype, aber die Titel sind auch selten billig.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    46,
+    "Die zehn Titel stehen im Schnitt bei 46 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 5 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Pentair, Xylem, Veolia"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Veolia, Ecolab"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Georg Fischer, Sulzer, Geberit"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Jeder Vierte ohne sicheres Trinkwasser",
+   "kind": "fakt",
+   "text": "Laut WHO und UNICEF fehlt 2.1 Milliarden Menschen sicher verwaltetes Trinkwasser, 3.4 Milliarden die sichere sanitäre Versorgung.",
+   "source": "who"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "who": [
+   "WHO und UNICEF, Medienmitteilung vom 26. August 2025",
+   "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Wasser-Titel sind Industriefirmen. Sie wachsen im einstelligen Bereich und werden für ihre Stabilität bezahlt. Ein hoher Platz in der Rangliste heisst hier: solide, nicht spektakulär.",
+  "stocks": [
+   {
+    "id": "pentair",
+    "name": "Pentair",
+    "tick": "PNR · NYSE",
+    "role": "Filter, Pumpen und Pooltechnik",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/pnr/forecast/",
+    "s": {
+     "wachstum": 7,
+     "bewertung": 21,
+     "analysten": 13,
+     "themenbezug": 20,
+     "total": 61
+    },
+    "ch": false,
+    "w52": [
+     51.13,
+     109.09
+    ],
+    "heat": 7,
+    "below": 49,
+    "date": "2026-10-23",
+    "price": 55.3,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 17,
+    "target": 70.8,
+    "low": 50.0,
+    "high": 94.0,
+    "upside": 28.03,
+    "sb": 9,
+    "buy": 0,
+    "hold": 6,
+    "sell": 2,
+    "revG": -3.2,
+    "revG2": 17.97,
+    "epsG": -5.7,
+    "epsG2": 13.64,
+    "fpe": 11.92
+   },
+   {
+    "id": "gf",
+    "name": "Georg Fischer",
+    "tick": "GF · SIX",
+    "role": "Rohrleitungssysteme für Wasser und Industrie",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/GF/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 19,
+     "analysten": 17,
+     "themenbezug": 20,
+     "total": 56
+    },
+    "ch": true,
+    "w52": [
+     38.7,
+     59.7
+    ],
+    "heat": 89,
+    "below": 4,
+    "date": "2026-11-09",
+    "price": 57.45,
+    "cur": "CHF",
+    "rating": "Strong Buy",
+    "analysts": 7,
+    "target": 65.29,
+    "low": 60.0,
+    "high": 72.0,
+    "upside": 13.65,
+    "sb": 6,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": 11.46,
+    "revG2": 0.73,
+    "epsG": 106.92,
+    "epsG2": 19.2,
+    "fpe": 22.04
+   },
+   {
+    "id": "xylem",
+    "name": "Xylem",
+    "tick": "XYL · NYSE",
+    "role": "Pumpen, Zähler und Aufbereitung, reiner Wassertitel",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/xyl/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 11,
+     "analysten": 15,
+     "themenbezug": 25,
+     "total": 53
+    },
+    "ch": false,
+    "w52": [
+     87.4,
+     152.44
+    ],
+    "heat": 32,
+    "below": 29,
+    "date": "2026-10-26",
+    "price": 108.53,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 21,
+    "target": 142.63,
+    "low": 110.0,
+    "high": 180.0,
+    "upside": 31.42,
+    "sb": 10,
+    "buy": 4,
+    "hold": 7,
+    "sell": 0,
+    "revG": 1.69,
+    "revG2": 4.57,
+    "epsG": 11.23,
+    "epsG2": 10.01,
+    "fpe": 19.21
+   },
+   {
+    "id": "veolia",
+    "name": "Veolia",
+    "tick": "VIE · Paris",
+    "role": "Wasser, Abfall und Energie für Städte",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/epa/VIE/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 16,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     27.85,
+     37.66
+    ],
+    "heat": 36,
+    "below": 17,
+    "date": "2026-09-10",
+    "price": 31.42,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 18,
+    "target": 39.35,
+    "low": 33.0,
+    "high": 45.3,
+    "upside": 25.24,
+    "sb": 10,
+    "buy": 3,
+    "hold": 5,
+    "sell": 0,
+    "revG": 3.77,
+    "revG2": 4.36,
+    "epsG": 5.91,
+    "epsG2": 9.71,
+    "fpe": 13.19
+   },
+   {
+    "id": "kurita",
+    "name": "Kurita Water Industries",
+    "tick": "6370 · Tokio",
+    "role": "Reinstwasser für die Chipfertigung",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/tyo/6370/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 3,
+     "analysten": 19,
+     "themenbezug": 20,
+     "total": 45
+    },
+    "ch": false,
+    "w52": [
+     4935.0,
+     9919.0
+    ],
+    "heat": 49,
+    "below": 25,
+    "date": "2026-10-16",
+    "price": 7402.0,
+    "cur": "JPY",
+    "rating": "Buy",
+    "analysts": 6,
+    "target": 10380.0,
+    "low": 9000.0,
+    "high": 12000.0,
+    "upside": 40.23,
+    "sb": 4,
+    "buy": 1,
+    "hold": 1,
+    "sell": 0,
+    "revG": 10.6,
+    "revG2": 7.33,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "badger",
+    "name": "Badger Meter",
+    "tick": "BMI · NYSE",
+    "role": "Intelligente Wasserzähler",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/bmi/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 2,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 41
+    },
+    "ch": false,
+    "w52": [
+     112.09,
+     192.28
+    ],
+    "heat": 43,
+    "below": 24,
+    "date": "2026-10-27",
+    "price": 146.76,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 10,
+    "target": 165.75,
+    "low": 112.0,
+    "high": 187.0,
+    "upside": 12.94,
+    "sb": 4,
+    "buy": 2,
+    "hold": 3,
+    "sell": 1,
+    "revG": -1.48,
+    "revG2": 8.09,
+    "epsG": -6.66,
+    "epsG2": 11.54,
+    "fpe": 32.83
+   },
+   {
+    "id": "sulzer",
+    "name": "Sulzer",
+    "tick": "SUN · SIX",
+    "role": "Pumpen für Wasser, Abwasser und Industrie",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/SUN/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 11,
+     "analysten": 13,
+     "themenbezug": 15,
+     "total": 41
+    },
+    "ch": true,
+    "w52": [
+     127.8,
+     180.6
+    ],
+    "heat": 58,
+    "below": 12,
+    "date": "2026-10-09",
+    "price": 158.3,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 6,
+    "target": 187.2,
+    "low": 130.0,
+    "high": 210.0,
+    "upside": 18.26,
+    "sb": 4,
+    "buy": 0,
+    "hold": 2,
+    "sell": 0,
+    "revG": 0.31,
+    "revG2": 4.51,
+    "epsG": 4.85,
+    "epsG2": 8.28,
+    "fpe": 15.89
+   },
+   {
+    "id": "ecolab",
+    "name": "Ecolab",
+    "tick": "ECL · NYSE",
+    "role": "Wasseraufbereitung und Hygiene für die Industrie",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/ecl/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 6,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 40
+    },
+    "ch": false,
+    "w52": [
+     243.15,
+     309.27
+    ],
+    "heat": 75,
+    "below": 5,
+    "date": "2026-10-28",
+    "price": 292.41,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 24,
+    "target": 330.14,
+    "low": 300.0,
+    "high": 360.0,
+    "upside": 12.9,
+    "sb": 15,
+    "buy": 6,
+    "hold": 3,
+    "sell": 0,
+    "revG": 11.49,
+    "revG2": 7.9,
+    "epsG": 8.36,
+    "epsG2": 15.05,
+    "fpe": 35.84
+   },
+   {
+    "id": "mueller",
+    "name": "Mueller Water Products",
+    "tick": "MWA · NYSE",
+    "role": "Hydranten und Schieber für Leitungsnetze",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/mwa/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 0,
+     "analysten": 10,
+     "themenbezug": 25,
+     "total": 36
+    },
+    "ch": false,
+    "w52": [
+     20.9,
+     31.0
+    ],
+    "heat": 8,
+    "below": 30,
+    "date": "2026-10-13",
+    "price": 21.73,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 6,
+    "target": 28.33,
+    "low": 21.0,
+    "high": 35.0,
+    "upside": 30.37,
+    "sb": 2,
+    "buy": 0,
+    "hold": 2,
+    "sell": 2,
+    "revG": 3.11,
+    "revG2": 2.6,
+    "epsG": 19.47,
+    "epsG2": 0.44,
+    "fpe": 13.88
+   },
+   {
+    "id": "awk",
+    "name": "American Water Works",
+    "tick": "AWK · NYSE",
+    "role": "Grösster kotierter Wasserversorger der USA",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/awk/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 2,
+     "analysten": 4,
+     "themenbezug": 25,
+     "total": 34
+    },
+    "ch": false,
+    "w52": [
+     120.57,
+     144.14
+    ],
+    "heat": 65,
+    "below": 6,
+    "date": "2026-10-20",
+    "price": 135.79,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 13,
+    "target": 140.64,
+    "low": 128.0,
+    "high": 155.0,
+    "upside": 3.57,
+    "sb": 3,
+    "buy": 0,
+    "hold": 9,
+    "sell": 1,
+    "revG": 5.21,
+    "revG2": 6.73,
+    "epsG": 7.89,
+    "epsG2": 7.91,
+    "fpe": 22.32
+   },
+   {
+    "id": "veralto",
+    "name": "Veralto",
+    "tick": "VLTO · NYSE",
+    "role": "Wasseranalyse und Aufbereitung",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/vlto/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 0,
+     "analysten": 11,
+     "themenbezug": 20,
+     "total": 34
+    },
+    "ch": false,
+    "w52": [
+     80.03,
+     119.7
+    ],
+    "heat": 78,
+    "below": 7,
+    "date": "2026-10-30",
+    "price": 111.1,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 117.13,
+    "low": 100.0,
+    "high": 133.0,
+    "upside": 5.43,
+    "sb": 9,
+    "buy": 2,
+    "hold": 5,
+    "sell": 0,
+    "revG": 7.6,
+    "revG2": 5.6,
+    "epsG": 14.6,
+    "epsG2": 7.77,
+    "fpe": 24.86
+   },
+   {
+    "id": "watts",
+    "name": "Watts Water Technologies",
+    "tick": "WTS · NYSE",
+    "role": "Armaturen und Ventile für Gebäude",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/wts/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 7,
+     "themenbezug": 20,
+     "total": 32
+    },
+    "ch": false,
+    "w52": [
+     260.0,
+     394.54
+    ],
+    "heat": 72,
+    "below": 10,
+    "date": "2026-10-07",
+    "price": 356.77,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 10,
+    "target": 404.0,
+    "low": 360.0,
+    "high": 447.0,
+    "upside": 13.24,
+    "sb": 2,
+    "buy": 1,
+    "hold": 7,
+    "sell": 0,
+    "revG": 16.01,
+    "revG2": 5.81,
+    "epsG": 20.06,
+    "epsG2": 10.51,
+    "fpe": 28.09
+   },
+   {
+    "id": "geberit",
+    "name": "Geberit",
+    "tick": "GEBN · SIX",
+    "role": "Sanitärtechnik hinter der Wand",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/GEBN/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 0,
+     "analysten": 5,
+     "themenbezug": 15,
+     "total": 22
+    },
+    "ch": true,
+    "w52": [
+     490.4,
+     659.8
+    ],
+    "heat": 44,
+    "below": 14,
+    "date": "2026-10-23",
+    "price": 564.2,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 15,
+    "target": 592.2,
+    "low": 475.0,
+    "high": 712.0,
+    "upside": 4.96,
+    "sb": 4,
+    "buy": 0,
+    "hold": 8,
+    "sell": 3,
+    "revG": 3.81,
+    "revG2": 4.93,
+    "epsG": 8.25,
+    "epsG2": 7.83,
+    "fpe": 28.89
+   }
+  ],
+  "chNote": "Die Schweiz hat mit Geberit, Georg Fischer und Sulzer drei kotierte Firmen mit grossem Wassergeschäft. Georg Fischer hat sich nach dem Verkauf anderer Sparten ganz auf Rohrleitungssysteme ausgerichtet. Diese Angabe stammt aus meinem Wissensstand und ist hier nicht nachgeprüft.",
+  "cool": [
+   "mueller"
+  ],
+  "top3": [
+   {
+    "id": "pentair",
+    "why": "Erwartetes KGV 12 bei 14 % Gewinnwachstum; 9 von 17 Analysten raten zum Kauf, das mittlere Kursziel liegt 28 % über dem Kurs. Gegenargument: Der Kurs liegt 49 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   },
+   {
+    "id": "xylem",
+    "why": "Das Geschäft hängt fast ganz am Thema; 14 von 21 Analysten raten zum Kauf, das mittlere Kursziel liegt 31 % über dem Kurs. Gegenargument: Der Kurs liegt 29 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   },
+   {
+    "id": "veolia",
+    "why": "Erwartetes KGV 13 bei 10 % Gewinnwachstum; 13 von 18 Analysten raten zum Kauf, das mittlere Kursziel liegt 25 % über dem Kurs. Gegenargument: Das Thema macht nur einen Teil des Geschäfts aus, du kaufst viel anderes mit."
+   }
+  ]
+ }
+}

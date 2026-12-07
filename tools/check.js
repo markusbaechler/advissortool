@@ -12,7 +12,8 @@ for (const t of index.themes.filter((x) => x.id)) {
   const d = JSON.parse(fs.readFileSync(path.join(dir, t.id + '.json'), 'utf8'));
   if (d.id !== t.id) fail(t.id + ': id stimmt nicht');
   const need = [...d.problem.sources, ...d.timeline.sources, ...(d.news || []).map((n) => n.source).filter(Boolean)];
-  for (const l of d.lanes) for (const i of l.ideas) if (!d.ideas[i]) fail(t.id + ': Idee ' + i + ' fehlt');
+  const rk = ((d.ranking || {}).stocks || []).map((x) => x.id);
+  for (const l of d.lanes) for (const i of l.ideas) if (!d.ideas[i] && !rk.includes(i)) fail(t.id + ': Idee ' + i + ' fehlt');
   for (const [k, i] of Object.entries(d.ideas)) {
     for (const f of i.facts) need.push(f[2]);
     for (const f of required) if (!i[f]) fail(t.id + '/' + k + ': Feld ' + f + ' fehlt');

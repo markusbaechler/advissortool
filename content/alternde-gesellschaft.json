@@ -1,0 +1,695 @@
+{
+ "id": "alternde-gesellschaft",
+ "title": "Alternde Gesellschaft",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "2.1 Milliarden Menschen",
+   "über 60 im Jahr 2050."
+  ],
+  "text": "Doppelt so viele wie 2020. Sie brauchen neue Gelenke, bessere Augen, Hörgeräte, Medikamente und einen Ort zum Wohnen."
+ },
+ "problem": {
+  "stats": [
+   [
+    "1 von 6",
+    "Menschen ist 2030 über 60 Jahre alt"
+   ],
+   [
+    "2.1 Mrd.",
+    "über 60-Jährige im Jahr 2050, doppelt so viele wie 2020"
+   ],
+   [
+    "426 Mio.",
+    "über 80-Jährige im Jahr 2050, dreimal so viele wie 2020"
+   ]
+  ],
+  "sources": [
+   "who"
+  ],
+  "view": "Das ist die sicherste Prognose in dieser App: Die Menschen, die 2050 über 60 sind, leben schon. Gerade deshalb ist sie längst bekannt und in vielen Kursen enthalten. Der Engpass ist nicht die Nachfrage, sondern wer bezahlt: Krankenkassen und Staaten drücken die Preise."
+ },
+ "timeline": {
+  "items": [
+   [
+    "2020",
+    "Rund eine Milliarde Menschen sind über 60."
+   ],
+   [
+    "2030",
+    "Jeder Sechste ist über 60, das sind 1.4 Milliarden."
+   ],
+   [
+    "2050",
+    "Zwei Drittel der über 60-Jährigen leben in Ländern mit tiefem und mittlerem Einkommen."
+   ]
+  ],
+  "sources": [
+   "who"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Medizintechnik",
+   "desc": "Gelenke, Herzklappen, Implantate.",
+   "ideas": [
+    "stryker",
+    "bsx",
+    "edwards",
+    "medtronic",
+    "straumann"
+   ]
+  },
+  {
+   "name": "Sehen und Hören",
+   "desc": "Brillen, Linsen, Hörgeräte.",
+   "ideas": [
+    "essilor",
+    "demant",
+    "sonova",
+    "alcon"
+   ]
+  },
+  {
+   "name": "Medikamente",
+   "desc": "Stoffwechsel und Demenz.",
+   "ideas": [
+    "lilly",
+    "novo",
+    "biogen"
+   ]
+  },
+  {
+   "name": "Wohnen im Alter",
+   "desc": "Altersresidenzen und Pflegeheime.",
+   "ideas": [
+    "welltower"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Gemischt. Abnehmmedikamente waren 2024 und 2025 heiss gelaufen, Medizintechnik ist 2026 deutlich zurückgekommen.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    58,
+    "Die zehn Titel stehen im Schnitt bei 58 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 4 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Stryker, Eli Lilly, Biogen"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Stryker, Medtronic"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Alcon, Straumann, Sonova"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Die Zahl der über 80-Jährigen verdreifacht sich",
+   "kind": "fakt",
+   "text": "Laut WHO steigt die Zahl der über 80-Jährigen von 2020 bis 2050 auf 426 Millionen.",
+   "source": "who"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "who": [
+   "WHO, Faktenblatt Altern und Gesundheit vom 1. Oktober 2025",
+   "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Die Titel hier sind grosse, etablierte Firmen. Das Thema trägt sie über Jahrzehnte, erklärt aber keine kurzfristigen Kurssprünge.",
+  "stocks": [
+   {
+    "id": "alcon",
+    "name": "Alcon",
+    "tick": "ALC · SIX",
+    "role": "Linsen für die Operation des grauen Stars",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/ALC/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 16,
+     "analysten": 19,
+     "themenbezug": 25,
+     "total": 63
+    },
+    "ch": true,
+    "w52": [
+     47.8,
+     68.34
+    ],
+    "heat": 27,
+    "below": 22,
+    "date": "2026-09-17",
+    "price": 53.44,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 74.82,
+    "low": 48.51,
+    "high": 86.2,
+    "upside": 40.01,
+    "sb": 17,
+    "buy": 4,
+    "hold": 4,
+    "sell": 1,
+    "revG": 6.6,
+    "revG2": 6.18,
+    "epsG": 14.04,
+    "epsG2": 13.65,
+    "fpe": 18.5
+   },
+   {
+    "id": "stryker",
+    "name": "Stryker",
+    "tick": "SYK · NYSE",
+    "role": "Künstliche Gelenke und Operationsroboter",
+    "purity": 5,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/syk/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 13,
+     "analysten": 16,
+     "themenbezug": 25,
+     "total": 57
+    },
+    "ch": false,
+    "w52": [
+     267.0,
+     389.33
+    ],
+    "heat": 25,
+    "below": 24,
+    "date": "2026-10-21",
+    "price": 297.44,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 29,
+    "target": 362.62,
+    "low": 298.0,
+    "high": 465.0,
+    "upside": 21.91,
+    "sb": 15,
+    "buy": 8,
+    "hold": 6,
+    "sell": 0,
+    "revG": 8.24,
+    "revG2": 8.6,
+    "epsG": 9.75,
+    "epsG2": 11.52,
+    "fpe": 19.88
+   },
+   {
+    "id": "lilly",
+    "name": "Eli Lilly",
+    "tick": "LLY · NYSE",
+    "role": "Abnehm- und Diabetesmittel, Alzheimer-Medikament",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/lly/forecast/",
+    "s": {
+     "wachstum": 7,
+     "bewertung": 21,
+     "analysten": 12,
+     "themenbezug": 15,
+     "total": 55
+    },
+    "ch": false,
+    "w52": [
+     850.51,
+     1475.25
+    ],
+    "heat": 95,
+    "below": 2,
+    "date": "2026-11-16",
+    "price": 1444.0,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 31,
+    "target": 1469.0,
+    "low": 940.0,
+    "high": 1700.0,
+    "upside": 1.7,
+    "sb": 20,
+    "buy": 5,
+    "hold": 4,
+    "sell": 2,
+    "revG": 40.64,
+    "revG2": 16.16,
+    "epsG": 46.52,
+    "epsG2": 43.2,
+    "fpe": 40.71
+   },
+   {
+    "id": "biogen",
+    "name": "Biogen",
+    "tick": "BIIB · Nasdaq",
+    "role": "Alzheimer und Nervenkrankheiten",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/biib/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 24,
+     "analysten": 10,
+     "themenbezug": 20,
+     "total": 55
+    },
+    "ch": false,
+    "w52": [
+     138.0,
+     254.41
+    ],
+    "heat": 98,
+    "below": 1,
+    "date": "2026-10-26",
+    "price": 252.26,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 35,
+    "target": 247.32,
+    "low": 175.0,
+    "high": 310.0,
+    "upside": -1.96,
+    "sb": 19,
+    "buy": 4,
+    "hold": 11,
+    "sell": 1,
+    "revG": 5.64,
+    "revG2": 1.98,
+    "epsG": -19.09,
+    "epsG2": 33.01,
+    "fpe": 20.4
+   },
+   {
+    "id": "straumann",
+    "name": "Straumann",
+    "tick": "STMN · SIX",
+    "role": "Zahnimplantate, Weltmarktführer",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/STMN/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 13,
+     "analysten": 13,
+     "themenbezug": 20,
+     "total": 51
+    },
+    "ch": true,
+    "w52": [
+     73.02,
+     109.8
+    ],
+    "heat": 54,
+    "below": 15,
+    "date": "2026-10-19",
+    "price": 92.96,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 113.11,
+    "low": 86.0,
+    "high": 136.0,
+    "upside": 21.68,
+    "sb": 10,
+    "buy": 3,
+    "hold": 6,
+    "sell": 1,
+    "revG": 6.36,
+    "revG2": 10.34,
+    "epsG": 10.65,
+    "epsG2": 16.79,
+    "fpe": 28.19
+   },
+   {
+    "id": "demant",
+    "name": "Demant",
+    "tick": "DEMANT · Kopenhagen",
+    "role": "Hörgeräte",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/cph/DEMANT/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 16,
+     "analysten": 8,
+     "themenbezug": 25,
+     "total": 51
+    },
+    "ch": false,
+    "w52": [
+     175.0,
+     321.2
+    ],
+    "heat": 95,
+    "below": 2,
+    "date": "2026-10-02",
+    "price": 314.0,
+    "cur": "DKK",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 302.55,
+    "low": 220.0,
+    "high": 388.0,
+    "upside": -3.65,
+    "sb": 8,
+    "buy": 2,
+    "hold": 9,
+    "sell": 1,
+    "revG": 14.36,
+    "revG2": 6.74,
+    "epsG": 22.97,
+    "epsG2": 15.74,
+    "fpe": 22.8
+   },
+   {
+    "id": "welltower",
+    "name": "Welltower",
+    "tick": "WELL · NYSE",
+    "role": "Altersresidenzen und Pflegeimmobilien",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/well/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 15,
+     "themenbezug": 25,
+     "total": 49
+    },
+    "ch": false,
+    "w52": [
+     181.47,
+     255.2
+    ],
+    "heat": 59,
+    "below": 12,
+    "date": "2026-10-09",
+    "price": 225.29,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 262.05,
+    "low": 219.0,
+    "high": 292.0,
+    "upside": 16.32,
+    "sb": 12,
+    "buy": 6,
+    "hold": 4,
+    "sell": 0,
+    "revG": 33.32,
+    "revG2": 15.36,
+    "epsG": 95.6,
+    "epsG2": 10.42,
+    "fpe": null
+   },
+   {
+    "id": "edwards",
+    "name": "Edwards Lifesciences",
+    "tick": "EW · NYSE",
+    "role": "Herzklappen, die ohne offene Operation eingesetzt werden",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/ew/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 6,
+     "analysten": 13,
+     "themenbezug": 25,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     74.66,
+     96.29
+    ],
+    "heat": 79,
+    "below": 5,
+    "date": "2026-10-28",
+    "price": 91.78,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 30,
+    "target": 101.39,
+    "low": 84.0,
+    "high": 110.0,
+    "upside": 10.47,
+    "sb": 18,
+    "buy": 5,
+    "hold": 7,
+    "sell": 0,
+    "revG": 11.43,
+    "revG2": 9.91,
+    "epsG": 17.17,
+    "epsG2": 12.71,
+    "fpe": 30.6
+   },
+   {
+    "id": "sonova",
+    "name": "Sonova",
+    "tick": "SOON · SIX",
+    "role": "Hörgeräte, Weltmarktführer",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/SOON/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 8,
+     "analysten": 6,
+     "themenbezug": 25,
+     "total": 43
+    },
+    "ch": true,
+    "w52": [
+     163.0,
+     248.0
+    ],
+    "heat": 100,
+    "below": 0,
+    "date": "2026-10-19",
+    "price": 279.2,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 19,
+    "target": 250.89,
+    "low": 170.0,
+    "high": 350.0,
+    "upside": -10.14,
+    "sb": 5,
+    "buy": 3,
+    "hold": 8,
+    "sell": 3,
+    "revG": 7.23,
+    "revG2": 6.55,
+    "epsG": 2.33,
+    "epsG2": 11.89,
+    "fpe": 25.59
+   },
+   {
+    "id": "medtronic",
+    "name": "Medtronic",
+    "tick": "MDT · NYSE",
+    "role": "Herzschrittmacher, Diabetes, Wirbelsäule",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/mdt/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 8,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 41
+    },
+    "ch": false,
+    "w52": [
+     73.31,
+     106.2
+    ],
+    "heat": 67,
+    "below": 10,
+    "date": "2026-10-23",
+    "price": 95.41,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 30,
+    "target": 104.62,
+    "low": 85.0,
+    "high": 121.0,
+    "upside": 9.65,
+    "sb": 17,
+    "buy": 3,
+    "hold": 10,
+    "sell": 0,
+    "revG": 7.17,
+    "revG2": 3.66,
+    "epsG": 8.05,
+    "epsG2": 7.21,
+    "fpe": 15.97
+   },
+   {
+    "id": "essilor",
+    "name": "EssilorLuxottica",
+    "tick": "EL · Paris",
+    "role": "Brillengläser, zunehmend auch Hörhilfen",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/epa/EL/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 2,
+     "analysten": 15,
+     "themenbezug": 20,
+     "total": 41
+    },
+    "ch": false,
+    "w52": [
+     138.3,
+     323.8
+    ],
+    "heat": 23,
+    "below": 44,
+    "date": "2026-10-23",
+    "price": 181.2,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 23,
+    "target": 222.0,
+    "low": 135.0,
+    "high": 361.0,
+    "upside": 22.52,
+    "sb": 11,
+    "buy": 7,
+    "hold": 4,
+    "sell": 1,
+    "revG": 5.64,
+    "revG2": 8.13,
+    "epsG": 6.39,
+    "epsG2": 8.88,
+    "fpe": 25.07
+   },
+   {
+    "id": "bsx",
+    "name": "Boston Scientific",
+    "tick": "BSX · NYSE",
+    "role": "Herz- und Gefässmedizin",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/bsx/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 0,
+     "analysten": 16,
+     "themenbezug": 20,
+     "total": 38
+    },
+    "ch": false,
+    "w52": [
+     39.57,
+     100.9
+    ],
+    "heat": 10,
+    "below": 55,
+    "date": "2026-10-23",
+    "price": 45.69,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 30,
+    "target": 57.82,
+    "low": 44.0,
+    "high": 78.0,
+    "upside": 26.55,
+    "sb": 18,
+    "buy": 6,
+    "hold": 6,
+    "sell": 0,
+    "revG": 5.24,
+    "revG2": 4.78,
+    "epsG": 5.47,
+    "epsG2": 4.63,
+    "fpe": 14.16
+   },
+   {
+    "id": "novo",
+    "name": "Novo Nordisk",
+    "tick": "NOVO B · Kopenhagen",
+    "role": "Abnehm- und Diabetesmittel",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/cph/NOVO.B/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 0,
+     "analysten": 4,
+     "themenbezug": 15,
+     "total": 20
+    },
+    "ch": false,
+    "w52": [
+     224.25,
+     409.95
+    ],
+    "heat": 31,
+    "below": 31,
+    "date": "2026-09-18",
+    "price": 281.55,
+    "cur": "DKK",
+    "rating": "Hold",
+    "analysts": 24,
+    "target": 310.17,
+    "low": 203.0,
+    "high": 457.0,
+    "upside": 10.17,
+    "sb": 4,
+    "buy": 0,
+    "hold": 16,
+    "sell": 4,
+    "revG": -2.98,
+    "revG2": 1.42,
+    "epsG": -6.28,
+    "epsG2": 1.18,
+    "fpe": 13.04
+   }
+  ],
+  "chNote": "Die Schweiz ist in diesem Thema stark: Sonova (Hörgeräte), Straumann (Zahnimplantate) und Alcon (Augenheilkunde) sind Weltmarktführer oder nahe daran. Roche und Novartis gehören mit ihren Medikamenten ebenfalls dazu, sind aber zu breit für einen klaren Themenbezug.",
+  "cool": [
+   "alcon",
+   "essilor",
+   "bsx"
+  ],
+  "top3": [
+   {
+    "id": "stryker",
+    "why": "Das Geschäft hängt fast ganz am Thema; 23 von 29 Analysten raten zum Kauf, das mittlere Kursziel liegt 22 % über dem Kurs. Gegenargument: Die Zahlen sind Schätzungen von Analysten, keine Ergebnisse. Bilanz und Schulden sind hier nicht geprüft."
+   },
+   {
+    "id": "lilly",
+    "why": "Erwartetes KGV 41 bei 43 % Gewinnwachstum; 25 von 31 Analysten raten zum Kauf, das mittlere Kursziel liegt 2 % über dem Kurs. Gegenargument: Der Kurs steht nahe am Jahreshoch, die gute Nachricht ist also schon bekannt."
+   },
+   {
+    "id": "biogen",
+    "why": "Erwartetes KGV 20 bei 33 % Gewinnwachstum; 23 von 35 Analysten raten zum Kauf, das mittlere Kursziel liegt 2 % unter dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
+   }
+  ]
+ }
+}

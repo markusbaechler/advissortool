@@ -1,64 +1,64 @@
 {
-  "themes": [
-    {
-      "id": "mentale-gesundheit",
-      "title": "Mentale Gesundheit",
-      "teaser": "Über eine Milliarde Betroffene, kaum Fachleute."
-    },
-    {
-      "id": "humanoide-roboter",
-      "title": "Humanoide Roboter",
-      "teaser": "Die Hersteller sind heiss gelaufen. Wer liefert die Gelenke?"
-    },
-    {
-      "id": "quantencomputing",
-      "title": "Quantencomputing",
-      "teaser": "Kaum Umsatz, riesige Bewertungen. Wer verdient trotzdem?"
-    },
-    {
-      "id": "kuenstliche-intelligenz",
-      "title": "Künstliche Intelligenz",
-      "teaser": "Das meistgehypte Thema. Wo liegt der nächste Engpass?"
-    },
-    {
-      "id": "geopolitik",
-      "title": "Krieg und geopolitische Unsicherheit",
-      "teaser": "Volle Auftragsbücher, halbierte Kurse. Und was schützt wirklich?"
-    },
-    {
-      "id": null,
-      "title": "Klimaanpassung",
-      "teaser": "Kühlung, Hochwasserschutz, robuste Infrastruktur."
-    },
-    {
-      "id": null,
-      "title": "Alternde Gesellschaft",
-      "teaser": "Pflege, Demenz, Automatisierung."
-    },
-    {
-      "id": null,
-      "title": "Wasser",
-      "teaser": "Knappheit und veraltete Leitungen."
-    },
-    {
-      "id": null,
-      "title": "Antibiotikaresistenz",
-      "teaser": "Grosse Gefahr, kaputtes Geschäftsmodell."
-    },
-    {
-      "id": null,
-      "title": "Ernährungssicherheit",
-      "teaser": "Mehr Menschen, weniger Ackerland."
-    },
-    {
-      "id": null,
-      "title": "Kritische Rohstoffe",
-      "teaser": "Recycling von Kupfer und Batterien."
-    },
-    {
-      "id": null,
-      "title": "Stromnetze und Speicher",
-      "teaser": "Ohne Netz keine Elektrifizierung."
-    }
-  ]
+ "themes": [
+  {
+   "id": "mentale-gesundheit",
+   "title": "Mentale Gesundheit",
+   "teaser": "Über eine Milliarde Betroffene, kaum Fachleute."
+  },
+  {
+   "id": "humanoide-roboter",
+   "title": "Humanoide Roboter",
+   "teaser": "Die Hersteller sind heiss gelaufen. Wer liefert die Gelenke?"
+  },
+  {
+   "id": "quantencomputing",
+   "title": "Quantencomputing",
+   "teaser": "Kaum Umsatz, riesige Bewertungen. Wer verdient trotzdem?"
+  },
+  {
+   "id": "kuenstliche-intelligenz",
+   "title": "Künstliche Intelligenz",
+   "teaser": "Das meistgehypte Thema. Wo liegt der nächste Engpass?"
+  },
+  {
+   "id": "geopolitik",
+   "title": "Krieg und geopolitische Unsicherheit",
+   "teaser": "Volle Auftragsbücher, halbierte Kurse. Und was schützt wirklich?"
+  },
+  {
+   "id": "klimaanpassung",
+   "title": "Klimaanpassung",
+   "teaser": "Kühlen, entwässern, absichern."
+  },
+  {
+   "id": "alternde-gesellschaft",
+   "title": "Alternde Gesellschaft",
+   "teaser": "Die sicherste Prognose der App."
+  },
+  {
+   "id": "wasser",
+   "title": "Wasser",
+   "teaser": "Riesiges Problem, ruhiges Geschäft."
+  },
+  {
+   "id": "antibiotikaresistenz",
+   "title": "Antibiotikaresistenz",
+   "teaser": "Grosse Gefahr, kaputtes Geschäftsmodell."
+  },
+  {
+   "id": "ernaehrung",
+   "title": "Ernährungssicherheit",
+   "teaser": "Teurer Dünger, unsicheres Wetter."
+  },
+  {
+   "id": "kritische-rohstoffe",
+   "title": "Kritische Rohstoffe",
+   "teaser": "Abhängig von einem Land."
+  },
+  {
+   "id": "stromnetze",
+   "title": "Stromnetze und Speicher",
+   "teaser": "Der Engpass der Elektrifizierung."
+  }
+ ]
 }

@@ -10,7 +10,7 @@
   const date = (d) => new Date(d).toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
   const KIND = { fakt: '<span class="pill fakt">Fakt</span>', einschaetzung: '<span class="pill mein">Einschätzung</span>' };
 
-  const defaults = () => ({ version: 1, updatedAt: null, picks: {}, plan: 500000, amounts: { core: 0, sat: 0, cash: 0, gold: 0 }, targets: { core: 50, sat: 20, cash: 25, gold: 5 }, limits: { kern: 3, wette: 1 }, split: { ch: 20 }, bench: 0, undo: 0, tax: {}, profile: { horizon: 10, tol: 30, liqMin: 20, liqMax: 30, ideas: 20, ch: 20, gold: 5, em: 'em', dist: 'acc', start: 500000, years: 20 } });
+  const defaults = () => ({ version: 1, updatedAt: null, picks: {}, plan: 500000, amounts: { core: 0, sat: 0, cash: 0, gold: 0 }, targets: { core: 50, sat: 20, cash: 25, gold: 5 }, limits: { kern: 3, wette: 1 }, split: { ch: 20 }, bench: 0, undo: 0, tax: {}, profile: { horizon: 10, tol: 30, liqMin: 20, liqMax: 30, ideas: 20, ch: 20, gold: 5, em: 'em', dist: 'acc', start: 500000, years: 20 }, rk: { shock: -30, dep: 0 } });
   function migrate(raw) { const d = defaults(); if (!raw || typeof raw !== 'object') return d; return { ...d, ...raw, picks: { ...(raw.picks || {}) }, amounts: { ...d.amounts, ...(raw.amounts || {}) }, targets: { ...d.targets, ...(raw.targets || {}) }, limits: { ...d.limits, ...(raw.limits || {}) }, split: { ...d.split, ...(raw.split || {}) }, tax: { ...(raw.tax || {}) }, profile: { ...d.profile, ...(raw.profile || {}) } }; }
   let state; try { state = migrate(JSON.parse(localStorage.getItem(LS))); } catch { state = defaults(); }
   function save() { state.updatedAt = new Date().toISOString(); try { localStorage.setItem(LS, JSON.stringify(state)); } catch { /* ohne Speicher weiterarbeiten */ } }
@@ -63,7 +63,7 @@
     <div class="chap"><a href="#k1" data-jump="k1">1 Das Problem</a><a href="#k2" data-jump="k2">2 Warum jetzt</a><a href="#k3" data-jump="k3">3 Wer löst es</a>${d.ranking ? '<a href="#k4" data-jump="k4">4 Top 10</a>' : ''}<a href="#k5" data-jump="k5">5 Hype-Check</a><a href="#k6" data-jump="k6">6 Deine Wette</a></div>
     <section class="block" id="k1"><h2>1. Das Problem</h2><div class="stats">${d.problem.stats.map(([v, l]) => `<div class="card stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div><p class="sub">${KIND.fakt} ${srcs(d, d.problem.sources)}</p><p>${KIND.einschaetzung} ${esc(d.problem.view)}</p></section>
     <section class="block" id="k2"><h2>2. Warum jetzt</h2><div class="tl">${d.timeline.items.map(([w, t]) => `<div><time>${esc(w)}</time>${esc(t)}</div>`).join('')}</div><p class="sub">${KIND.fakt} ${srcs(d, d.timeline.sources)}</p></section>
-    <section class="block" id="k3"><h2>3. Wer löst es, und wer verdient daran?</h2><p class="lead">Tippe auf eine Firma für den Steckbrief mit Dafür und Dagegen.</p><div class="lanes">${d.lanes.map((l) => `<div class="lane"><h3>${esc(l.name)}</h3><p>${esc(l.desc)}</p>${l.ideas.map(chip).join('')}${(l.others || []).map(([n, t]) => `<div class="chip off"><b>${esc(n)}</b><small>${esc(t)}</small></div>`).join('')}</div>`).join('')}</div></section>
+    <section class="block" id="k3"><h2>3. Wer löst es, und wer verdient daran?</h2><p class="lead">Tippe auf eine Firma für den Steckbrief.</p><div class="lanes">${d.lanes.map((l) => `<div class="lane"><h3>${esc(l.name)}</h3><p>${esc(l.desc)}</p>${l.ideas.map(chip).join('')}${(l.others || []).map(([n, t]) => `<div class="chip off"><b>${esc(n)}</b><small>${esc(t)}</small></div>`).join('')}</div>`).join('')}</div></section>
     ${rankBlock(id, d)}
     <section class="block" id="k5"><h2>5. Hype-Check</h2><div class="card"><p style="margin-top:0">${KIND.einschaetzung} <b>${esc(d.hype.lead)}</b></p>${d.hype.parts.map(([n, lvl, t]) => `<h3>${esc(n)}</h3><div class="meter"><i style="left:${+lvl}%"></i></div><div class="meterlab"><span>unbeachtet</span><span>heiss gelaufen</span></div><p class="sub">${esc(t)}</p>`).join('')}<p class="sub" style="margin-bottom:0">${esc(d.hype.note)}</p></div></section>
     <section class="block" id="k6"><h2>6. Deine Wette</h2><div class="card"><p style="margin-top:0">Wege, auf das Thema zu setzen:</p><table>${d.ways.items.map(([n, t, w]) => `<tr><td><b>${esc(n)}</b><div class="sub">${esc(t)}</div></td><td>${esc(w)}</td></tr>`).join('')}</table><p class="sub">${esc(d.ways.note)}</p><button class="btn pri" data-go="wetten">Zu meinen Wetten</button> <button class="btn" data-go="radar">Zurück zum Radar</button></div>
@@ -116,12 +116,19 @@
     return `<div class="kicker">Quervergleich</div><h1>${rows.length} Titel, eine Tabelle</h1><p class="lead">Alle Themen nebeneinander. Die Punkte sind über Themen hinweg nur bedingt vergleichbar, weil der Themenbezug mitzählt.</p>${rankTable(rows, true)}${METHOD}${valBlock(rows)}<p style="margin-top:16px"><button class="btn" data-go="radar">Zurück zum Radar</button></p>`;
   }
 
+  // Wie weit ist es zurück zum Jahreshoch, und wie lange dauerte das bei gleicher Bewertung?
+  function backRow(x) {
+    if (!x.w52 || x.below == null || x.below < 5) return '';
+    const up = (Math.max(x.w52[1], x.price) / x.price - 1) * 100, g = x.epsG2;
+    const yrs = g != null && g > 0 ? Math.log(1 + up / 100) / Math.log(1 + Math.min(g, 60) / 100) : null;
+    return `<tr><td>Rückkehr zum Jahreshoch<div class="sub">${yrs == null ? 'Dauer nicht berechenbar: kein Gewinnwachstum geschätzt.' : `Wüchse der Kurs nur mit dem geschätzten Gewinn (${nf(Math.min(g, 60), 0)} % pro Jahr${g > 60 ? ', gedeckelt' : ''}): rund ${yrs < 1 ? 'ein Jahr oder weniger' : nf(yrs, 1) + ' Jahre'}. Rechnung, keine Prognose.`}</div></td><td><b>+${nf(up, 0)} %</b><div class="sub">nötig</div></td></tr>`;
+  }
   function ideaDialog(k) {
     const [t, i] = k.split('/'); const d = dossiers[t]; const idea = d && d.ideas[i]; if (!idea) return;
     const p = pick(t, i), pct = limitPct(idea), x = d.rk[i];
     const n = x ? x.sb + x.buy + x.hold + x.sell : 0;
     const kenn = x ? `<h3 style="margin-top:16px">Kennzahlen und Analysten</h3><div class="abar"><i style="width:${(x.sb / n) * 100}%;background:var(--ok)"></i><i style="width:${(x.buy / n) * 100}%;background:#8fe0bd"></i><i style="width:${(x.hold / n) * 100}%;background:var(--warn)"></i><i style="width:${(x.sell / n) * 100}%;background:var(--bad)"></i></div><p class="sub" style="margin-top:4px">${n} Analysten: ${x.sb} starker Kauf, ${x.buy} Kauf, ${x.hold} Halten, ${x.sell} Verkauf</p>
-      <table><tr><td>Kurs am ${date(x.date)}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td colspan="2" style="text-align:left">Was steckt schon im Preis?<div class="sub">${implied(x)}</div></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">Wachstum ${x.s.wachstum} · Bewertung ${x.s.bewertung} · Analysten ${x.s.analysten} · Themenbezug ${x.s.themenbezug}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a>, Stand ${date(x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
+      <table><tr><td>Kurs am ${date(x.date)}</td><td><b>${nf(x.price, x.price < 1000 ? 2 : 0)} ${esc(x.cur)}</b></td></tr>${x.w52 ? `<tr><td>Kurs im Jahresband<div class="sub">52 Wochen: Tief ${nf(x.w52[0], 2)}, Hoch ${nf(x.w52[1], 2)}</div></td><td>${band(x)}</td></tr>` : ''}${backRow(x)}<tr><td>Mittleres Kursziel<div class="sub">Spanne ${nf(x.low, x.low < 1000 ? 2 : 0)} bis ${nf(x.high, x.high < 1000 ? 2 : 0)}</div></td><td><b>${nf(x.target, x.target < 1000 ? 2 : 0)} ${esc(x.cur)}</b><div class="sub">${pc(x.upside, 1)}</div></td></tr><tr><td>Umsatzwachstum<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.revG, 1)} / ${pc(x.revG2, 1)}</b></td></tr><tr><td>Gewinnwachstum je Aktie<div class="sub">laufendes / nächstes Geschäftsjahr, Schätzung</div></td><td><b>${pc(x.epsG, 1)} / ${pc(x.epsG2, 1)}</b></td></tr><tr><td>Erwartetes KGV</td><td><b>${x.fpe == null ? 'k. A.' : nf(x.fpe, 1)}</b></td></tr><tr><td colspan="2" style="text-align:left">Was steckt schon im Preis?<div class="sub">${implied(x)}</div></td></tr><tr><td>Punkte im Themenvergleich<div class="sub">Wachstum ${x.s.wachstum} · Bewertung ${x.s.bewertung} · Analysten ${x.s.analysten} · Themenbezug ${x.s.themenbezug}</div></td><td><b>${x.s.total} von 100</b>${segs(x.s)}</td></tr><tr><td>Risiko <span class="sub">(Einschätzung)</span></td><td><span class="risk r${RISK[x.risk]}">${esc(x.risk)}</span></td></tr></table><p class="sub">${KIND.fakt} <a href="${esc(x.url)}" target="_blank" rel="noopener">stockanalysis.com</a>, Stand ${date(x.date)}. Schätzungen sind Meinungen von Analysten, keine Tatsachen über die Zukunft.</p>` : '';
     const full = idea.lite ? `<p class="sub">Für diesen Titel gibt es noch keinen ausführlichen Steckbrief mit Dafür und Dagegen, nur die Kennzahlen.</p>${kenn}` : `<div class="vs"><div class="pro"><h3>Dafür</h3>${esc(idea.pro)}</div><div class="con"><h3>Dagegen</h3>${esc(idea.con)}</div></div>
       <h3>Fakten</h3><table>${idea.facts.map(([f, v, s]) => `<tr><td>${esc(f)}<div class="sub">${src(d, s)}</div></td><td><b>${esc(v)}</b></td></tr>`).join('')}</table>${kenn}
       <h3 style="margin-top:16px">Wann liege ich falsch?</h3><p>${esc(idea.exit)} <span class="sub">(Vorschlag)</span></p>
@@ -130,6 +137,56 @@
       <p class="sub">${pct ? `Dein Rahmen: höchstens <b>${chf((basis() * pct) / 100)}</b> (${pct} % von ${chf(basis())}${total() ? '' : ', Planvermögen'}).` : `Wird über die Aufteilung im Fundament gesteuert (Ziel ${state.targets.gold} %).`} Stand ${date(d.asOf)}.</p></div>
       <div class="act">${p === 'wette' || p === 'vor' ? `<button class="btn pri sel" data-pick="wette" data-key="${esc(k)}">${p === 'vor' ? 'Vorgemerkt' : 'Meine Wette'}</button>` : `<button class="btn pri" data-adv="${esc(k)}">Meine Wette</button>`}${[['watch', 'Beobachten'], ['nein', 'Passt nicht']].map(([s, l]) => `<button class="btn${p === s ? ' sel' : ''}" data-pick="${s}" data-key="${esc(k)}">${l}</button>`).join('')}<button class="btn" data-close style="margin-left:auto">Schliessen</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0;
+  }
+
+  /* ---------- Rückkehrzeit ---------- */
+  // Fester Startwert: dieselben Eingaben geben immer dieselben Zahlen.
+  const RKN = 1500, RKM = 480, RKVOL = 16, RKRET = [3, 5, 7];
+  let rkZ = null; const rkCache = {};
+  function rkNormals() {
+    if (rkZ) return rkZ;
+    let a = 20261207; const u = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    rkZ = new Float32Array(RKN * RKM);
+    for (let i = 0; i < rkZ.length; i += 2) { const r = Math.sqrt(-2 * Math.log(u() || 1e-12)), w = 2 * Math.PI * u(); rkZ[i] = r * Math.cos(w); rkZ[i + 1] = r * Math.sin(w); }
+    return rkZ;
+  }
+  // Monate, bis das Depot wieder den Stand vor dem Einbruch erreicht (Einzahlungen herausgerechnet)
+  function rkRun(g, B, shock, dep, rebal, ret) {
+    const key = [g.core, g.sat, g.liq, g.gold, B, shock, dep, rebal, ret].join('|'); if (rkCache[key]) return rkCache[key];
+    const Z = rkNormals(), m = Math.log(1 + ret / 100) / 12, sd = RKVOL / 100 / Math.sqrt(12);
+    let e0 = (B * g.core / 100) * (1 + shock / 100) + (B * g.sat / 100) * Math.max(0, 1 + (1.5 * shock) / 100), o0 = B * (g.liq + g.gold) / 100;
+    if (rebal) { const v = e0 + o0; e0 = v * (g.core + g.sat) / 100; o0 = v - e0; }
+    const out = new Float32Array(RKN);
+    for (let n = 0; n < RKN; n++) {
+      let e = e0, t = 0, hit = Infinity;
+      if (e + o0 >= B) hit = 0;
+      else for (t = 1; t <= RKM; t++) { e = e * Math.exp(m + sd * Z[n * RKM + t - 1]) + dep; if (e + o0 >= B + dep * t) { hit = t; break; } }
+      out[n] = hit;
+    }
+    const srt = Array.from(out).sort((x, y) => x - y), q = (f) => srt[Math.min(RKN - 1, Math.floor(f * RKN))];
+    return (rkCache[key] = { med: q(0.5), lo: q(0.1), hi: q(0.9), late: srt.filter((x) => x > 120).length / RKN });
+  }
+  const rkT = (mo) => (mo === Infinity ? 'über 40 J.' : mo < 12 ? `${Math.round(mo)} Mt.` : `${nf(mo / 12, 1)} J.`);
+  function rueckkehr(g, B) {
+    const rk = state.rk || { shock: -30, dep: 0 }, shock = +rk.shock || -30, dep = +rk.dep || 0;
+    const lossChf = (B * g.core / 100) * (-shock / 100) + (B * g.sat / 100) * Math.min(1, (-1.5 * shock) / 100), lossPct = (lossChf / B) * 100;
+    const eqNow = B * (g.core + g.sat) / 100 - lossChf, need = eqNow > 0 ? (lossChf / eqNow) * 100 : null;
+    const vars = [['Nur warten', 'Nichts tun, nichts verkaufen.', 0, false], ['Im Tief nachkaufen', `Liquidität einsetzen, bis die Aktienquote wieder bei ${g.core + g.sat} % liegt.`, 0, true]];
+    if (dep > 0) vars.push([`${chf(dep)} pro Monat einzahlen`, 'Jede Einzahlung kauft Aktien zum tieferen Kurs.', dep, false], ['Nachkaufen und einzahlen', 'Beides zusammen.', dep, true]);
+    const res = vars.map((v) => RKRET.map((r) => rkRun(g, B, shock, v[2], v[3], r)));
+    const base = res[0][1], best = res[res.length - 1][1], gain = base.med - best.med;
+    const table = [10, 20, 30, 40, 50, 54].map((l) => { const up = (100 / (100 - l) - 1) * 100; return `<tr><td>minus ${l} %</td><td><b>plus ${nf(up, 0)} %</b></td><td>${RKRET.map((r) => nf(Math.log(1 + up / 100) / Math.log(1 + r / 100), 1)).join(' / ')}</td></tr>`; }).join('');
+    return `<h3 id="rk" style="margin-top:26px">Rückkehrzeit: Wie lange, bis du wieder dort bist?</h3><p class="lead">Ein Einbruch ist erst vorbei, wenn der alte Stand wieder erreicht ist. Hier 1500 mögliche Verläufe für dein Depot.</p>
+      <div class="card"><div class="fgrid"><label class="field">Einbruch der Weltaktien<select data-rk="shock">${fund.stress.map(([n, s]) => `<option value="${s}"${s === shock ? ' selected' : ''}>${s} % (${esc(n)})</option>`).join('')}</select></label>
+      <label class="field">Einzahlung pro Monat, CHF<input type="number" data-rk="dep" min="0" max="100000" step="500" value="${dep}"></label></div>
+      <p>Dein Depot fiele um <b>${nf(lossPct, 0)} %</b>, das sind <b>${chf(lossChf)}</b>. ${need == null ? '' : `Damit du wieder bei ${chf(B)} stehst, müssen deine Aktien um <b>${nf(need, 0)} %</b> steigen. Der nötige Gewinn ist immer grösser als der Verlust, weil er von einem tieferen Stand aus rechnet.`}</p>
+      <table class="rkt"><tr><th>Mittlere Rendite pro Jahr</th>${RKRET.map((r) => `<th>${r} %</th>`).join('')}</tr>${vars.map((v, i) => `<tr><td><b>${esc(v[0])}</b><div class="sub">${esc(v[1])}</div></td>${res[i].map((x) => `<td><b class="nw">${rkT(x.med)}</b><div class="sub">${rkT(x.lo)} bis ${rkT(x.hi)}</div></td>`).join('')}</tr>`).join('')}</table>
+      <p class="sub">Fett: der mittlere Verlauf. Darunter die Spanne, in der 8 von 10 Verläufen liegen. Mit Einzahlungen gilt als zurück, wer wieder mehr hat als vor dem Einbruch plus alles Eingezahlte.</p>
+      <p><b>${gain >= 3 ? `Bei 5 % Rendite bist du im mittleren Verlauf nach ${rkT(base.med)} zurück, wenn du nur wartest, und nach ${rkT(best.med)}, wenn du ${dep > 0 ? 'nachkaufst und einzahlst' : 'im Tief nachkaufst'}.` : `Bei 5 % Rendite bist du im mittleren Verlauf nach ${rkT(base.med)} zurück.`}</b> ${base.late > 0.02 ? `In ${nf(base.late * 100, 0)} von 100 Verläufen dauert es ohne Zutun länger als zehn Jahre.` : ''} Liquidität verkürzt die Rückkehr nur, wenn du sie im Tief auch einsetzt. Wer nur wartet, hat von ihr in der Erholung nichts.</p>
+      <p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Modellrechnung, keine Prognose. Annahmen: Aktien schwanken um ${RKVOL} % pro Jahr (von mir gesetzt, nicht aus einer Quelle), die Rendite ist jeden Monat gleich wahrscheinlich verteilt, Liquidität und Gold bleiben stabil, eigene Ideen fallen anderthalbmal so stark und erholen sich wie der Markt. Kosten, Steuern und Teuerung fehlen. Nach echten Einbrüchen fiel die Erholung oft kräftiger aus als hier angenommen, das Modell rechnet damit nicht.</p></div>
+      <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Die Rechnung dahinter</h3><table class="rkt"><tr><th>Verlust</th><th>Nötiger Gewinn</th><th>Jahre bei ${RKRET.join(' / ')} %</th></tr>${table}</table>
+      <p class="sub">Gerade Rechnung ohne Schwankung. Sie zeigt, warum grosse Verluste so teuer sind: Der nötige Gewinn wächst schneller als der Verlust.</p>
+      <p style="margin-bottom:0">${KIND.fakt} So lange dauerte es wirklich: Nach dem Corona-Einbruch 2020 war der MSCI World innert eines Jahres zurück. Der Zollschock vom April 2025 (minus 20 %) war Anfang Oktober 2025 aufgeholt. Die Einbrüche von 2000 und 2007 brauchten zusammen über 13 Jahre. ${src(fund, 'ft')}</p></div>`;
   }
 
   /* ---------- Fundament-Genius ---------- */
@@ -161,7 +218,7 @@
     const verdict = !tot ? '<b>Dein Depot ist noch leer.</b> <span class="sub">Trag die Beträge ein, sobald du startest. Bis dahin rechnet die App mit dem Planvermögen.</span>' : far.length ? `<b>${far.map((r) => esc(r.n)).join(', ')}: mehr als 5 Prozentpunkte vom Ziel entfernt.</b> <span class="sub">Zeit für einen Abgleich. Der Einzahlungsrechner unten zeigt, wohin neues Geld gehört.</span>` : '<b>Alles im Rahmen.</b>';
     const same = BUCKETS.every(([k]) => +state.targets[k] === { core: g.core, sat: g.sat, cash: g.liq, gold: g.gold }[k]);
     return `<div class="kicker">Fundament-Genius</div><h1>Dein Fundament, begründet</h1><p class="lead">Dein Profil plus die aktuelle Lage ergeben eine Aufteilung und konkrete, günstige ETF. Jede Regel ist offengelegt. Die Lage verschiebt nur innerhalb deiner Bandbreiten, nie deine Strategie.</p>
-    <div class="chap"><a href="#f1" data-jump="f1">1 Dein Profil</a><a href="#f2" data-jump="f2">2 Lagebild</a><a href="#f3" data-jump="f3">3 Vorschlag</a><a href="#f4" data-jump="f4">4 ETF</a><a href="#f5" data-jump="f5">5 Stresstest</a><a href="#f6" data-jump="f6">6 Einstieg</a><a href="#f7" data-jump="f7">7 Mein Depot</a></div>
+    <div class="chap"><a href="#f1" data-jump="f1">1 Dein Profil</a><a href="#f2" data-jump="f2">2 Lagebild</a><a href="#f3" data-jump="f3">3 Vorschlag</a><a href="#f4" data-jump="f4">4 ETF</a><a href="#f5" data-jump="f5">5 Stresstest</a><a href="#rk" data-jump="rk">Rückkehrzeit</a><a href="#f6" data-jump="f6">6 Einstieg</a><a href="#f7" data-jump="f7">7 Mein Depot</a></div>
     <section class="block" id="f1"><h2>1. Dein Profil</h2><div class="card"><p class="sub" style="margin-top:0">Vorausgefüllt mit deinen Antworten aus dem Gespräch. Jede Änderung rechnet den Vorschlag sofort neu.</p><div class="fgrid">
       <label class="field">Anlagehorizont${sel('horizon', [[3, 'unter 5 Jahre'], [7, '5 bis 10 Jahre'], [10, 'über 10 Jahre']])}</label>
       <label class="field">Verlust, den ich aushalte${sel('tol', [[10, 'bis 10 %'], [20, 'bis 20 %'], [30, 'bis 30 %'], [40, 'bis 40 %'], [50, 'bis 50 %']])}</label>
@@ -189,7 +246,7 @@
       <p class="sub" style="margin-bottom:0">Nicht geprüft: ob jeder Fonds bei Saxo handelbar ist und in welcher Währung. Irische Fonds werden an der SIX oft in USD gehandelt, dann fällt ein Währungswechsel an.</p></div></section>
     <section class="block" id="f5"><h2>5. Stresstest</h2><p class="lead">Was die grossen Einbrüche der Geschichte mit diesem Depot gemacht hätten.</p><div class="card"><table>${fund.stress.map(([n, s, dur]) => { const loss = (eq * s) / 100; return `<tr><td><b>${esc(n)}</b><div class="sub">Weltaktien ${s} % in ${esc(dur)}</div></td><td><b style="color:${Math.abs(loss) > +p.tol ? 'var(--bad)' : 'var(--ink)'}">${nf(loss, 0)} %</b><div class="sub">${chf((B * loss) / 100)}</div></td></tr>`; }).join('')}</table>
       <p><b>${worst > +p.tol ? `Im schlimmsten Fall verlöre das Depot rund ${Math.round(worst)} %. Das ist mehr als die ${+p.tol} %, die du aushalten willst.` : `Auch im schlimmsten Fall bleibt der Verlust mit rund ${Math.round(worst)} % innerhalb deiner Grenze von ${+p.tol} %.`}</b> <span class="sub">${worst > +p.tol ? 'Dieser Einbruch zog sich allerdings über 31 Monate und nicht über ein Jahr. Wenn dir das trotzdem zu viel ist: Liquidität erhöhen oder eigene Ideen kürzen.' : ''}</span></p>
-      <p class="sub" style="margin-bottom:0">${KIND.fakt} Einbrüche des MSCI World laut ${src(fund, 'ft')}. Die Quelle nennt die Währung nicht. In Franken fielen die Verluste teils anders aus. ${KIND.einschaetzung} Annahmen: Liquidität und Gold bleiben stabil, deine eigenen Ideen fallen anderthalbmal so stark wie der Markt.</p></div></section>
+      <p class="sub" style="margin-bottom:0">${KIND.fakt} Einbrüche des MSCI World laut ${src(fund, 'ft')}. Die Quelle nennt die Währung nicht. In Franken fielen die Verluste teils anders aus. ${KIND.einschaetzung} Annahmen: Liquidität und Gold bleiben stabil, deine eigenen Ideen fallen anderthalbmal so stark wie der Markt.</p></div>${rueckkehr(g, B)}</section>
     <section class="block" id="f6"><h2>6. Einstiegsplan</h2><div class="card"><p style="margin-top:0">Von ${chf(start)} gehen <b>${chf(eqStart)}</b> in den Basisplan. Vorschlag: in <b>${g.months} Monatsraten zu ${chf(eqStart / g.months)}</b>, aufgeteilt auf Welt (${chf((start * g.welt) / 100 / g.months)}) und Schweiz (${chf((start * g.ch) / 100 / g.months)}).</p>
       <table><tr><td>Gold</td><td><b>${chf((start * g.gold) / 100)}</b> <span class="sub">in 3 Raten</span></td></tr><tr><td>Eigene Ideen</td><td><b>${chf((start * g.sat) / 100)}</b> <span class="sub">nur wenn eine Wette überzeugt</span></td></tr><tr><td>Liquidität</td><td><b>${chf((start * g.liq) / 100)}</b> <span class="sub">bleibt stehen</span></td></tr></table>
       <p class="sub" style="margin-bottom:0">${KIND.einschaetzung} Bei teuren Märkten und angespannter Lage ist ein gestaffelter Einstieg eine Versicherung gegen Reue: Du verzichtest auf etwas erwartete Rendite und vermeidest, alles kurz vor einem Einbruch anzulegen. Fällt der Markt um mehr als 20 %, lohnt es sich, die restlichen Raten vorzuziehen.</p></div></section>
@@ -394,6 +451,7 @@
   window.addEventListener('hashchange', render);
   document.addEventListener('change', (e) => {
     const ds = e.target.dataset;
+    if (ds.rk) { state.rk = { ...(state.rk || {}), [ds.rk]: ds.rk === 'dep' ? clip(+e.target.value || 0, 0, 100000) : +e.target.value }; save(); rerender(); }
     if (ds.prof) { state.profile[ds.prof] = ['em', 'dist'].includes(ds.prof) ? e.target.value : Math.max(0, +e.target.value || 0); save(); rerender(); }
     else if (ds.note && state.picks[ds.note]) { state.picks[ds.note].note = e.target.value.trim(); save(); }
     else if (ds.now && state.picks[ds.now]) { state.picks[ds.now].now = Math.max(0, +e.target.value || 0); save(); rerender(); }

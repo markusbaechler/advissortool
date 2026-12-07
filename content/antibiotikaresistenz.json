@@ -1,0 +1,649 @@
+{
+ "id": "antibiotikaresistenz",
+ "title": "Antibiotikaresistenz",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "39 Millionen Tote",
+   "bis 2050."
+  ],
+  "text": "Bakterien werden resistent, und kaum jemand entwickelt neue Antibiotika. Denn wer eines erfindet, soll es möglichst selten verkaufen."
+ },
+ "problem": {
+  "stats": [
+   [
+    "39 Mio.",
+    "Todesfälle durch resistente Bakterien von 2025 bis 2050, laut Prognose"
+   ],
+   [
+    "1.14 auf 1.91 Mio.",
+    "Todesfälle pro Jahr, 2021 und Prognose für 2050"
+   ],
+   [
+    "90 statt 97",
+    "Antibiotika in klinischer Entwicklung, 2025 gegenüber 2023"
+   ]
+  ],
+  "sources": [
+   "lancet",
+   "who"
+  ],
+  "view": "Das ist das ehrlichste Beispiel für ein grosses Problem ohne Geschäftsmodell. Neue Antibiotika werden als Reserve zurückgehalten und bringen deshalb kaum Umsatz. Mehrere Entwickler sind trotz Zulassung gescheitert. Als Anlagethema taugt es erst, wenn Staaten für die Bereitstellung zahlen statt für die verkaufte Menge. Bis dahin ist das eher Überzeugung als Rendite."
+ },
+ "timeline": {
+  "items": [
+   [
+    "September 2024",
+    "Studie in The Lancet: Von 2025 bis 2050 sterben 39 Millionen Menschen direkt an resistenten Bakterien. Neue Antibiotika gegen bestimmte Keime könnten bis zu 11 Millionen Todesfälle verhindern."
+   ],
+   [
+    "Oktober 2025",
+    "WHO: Nur 15 der 90 Antibiotika in Entwicklung sind wirklich neuartig, nur 5 wirken gegen die gefährlichsten Keime. Rund 90 % der forschenden Firmen haben weniger als 50 Angestellte."
+   ]
+  ],
+  "sources": [
+   "lancet",
+   "who"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Antibiotika-Entwickler",
+   "desc": "Kleine Firmen mit einem oder zwei Wirkstoffen.",
+   "ideas": [
+    "basilea",
+    "bioversys",
+    "innoviva",
+    "spero",
+    "shionogi"
+   ]
+  },
+  {
+   "name": "Diagnostik",
+   "desc": "Den Keim schnell erkennen, gezielt behandeln.",
+   "ideas": [
+    "biomerieux",
+    "bd",
+    "danaher",
+    "qiagen"
+   ]
+  },
+  {
+   "name": "Pharmakonzerne",
+   "desc": "Antibiotika als kleiner Teil des Geschäfts.",
+   "ideas": [
+    "pfizer",
+    "merck",
+    "gsk"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Das Gegenteil von Hype. Das Thema ist an der Börse praktisch nicht vorhanden.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    52,
+    "Die zehn Titel stehen im Schnitt bei 52 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 4 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Innoviva, Spero Therapeutics, Merck & Co."
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Merck & Co., GSK"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "BioVersys, Basilea Pharmaceutica"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Die Pipeline schrumpft",
+   "kind": "fakt",
+   "text": "Laut WHO sind noch 90 Antibiotika in klinischer Entwicklung, 2023 waren es 97. Nur 15 gelten als neuartig.",
+   "source": "who"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "lancet": [
+   "Wellcome zur Lancet-Studie des GRAM-Projekts, 16. September 2024",
+   "https://wellcome.org/insights/articles/new-forecasts-reveal-39-million-deaths-will-be-directly-attributable-bacterial-antimicrobial"
+  ],
+  "who": [
+   "WHO, Medienmitteilung vom 2. Oktober 2025",
+   "https://www.who.int/news/item/02-10-2025-who-releases-new-reports-on-new-tests-and-treatments-in-development-for-bacterial-infections"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Nur wenige Titel hängen wirklich am Thema. Bei den grossen Konzernen und den Diagnostikfirmen ist der Anteil klein. Die Rangliste misst deshalb vor allem das übrige Geschäft.",
+  "stocks": [
+   {
+    "id": "innoviva",
+    "name": "Innoviva",
+    "tick": "INVA · Nasdaq",
+    "role": "Antibiotika für Spitäler, finanziert aus Lizenzeinnahmen",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/inva/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 23,
+     "analysten": 22,
+     "themenbezug": 20,
+     "total": 69
+    },
+    "ch": false,
+    "w52": [
+     17.45,
+     25.15
+    ],
+    "heat": 42,
+    "below": 18,
+    "date": "2026-10-23",
+    "price": 20.66,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 5,
+    "target": 35.0,
+    "low": 18.0,
+    "high": 46.0,
+    "upside": 69.41,
+    "sb": 4,
+    "buy": 0,
+    "hold": 0,
+    "sell": 1,
+    "revG": 9.72,
+    "revG2": 8.58,
+    "epsG": 1.88,
+    "epsG2": 15.71,
+    "fpe": 10.82
+   },
+   {
+    "id": "bioversys",
+    "name": "BioVersys",
+    "tick": "BIOV · SIX",
+    "role": "Wirkstoffe gegen Spitalkeime, noch in Studien",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/quote/swx/BIOV/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 55
+    },
+    "ch": true,
+    "w52": [
+     21.2,
+     30.7
+    ],
+    "heat": 14,
+    "below": 27,
+    "date": "2026-11-19",
+    "price": 22.5,
+    "cur": "CHF",
+    "rating": "Strong Buy",
+    "analysts": 5,
+    "target": 65.8,
+    "low": 40.0,
+    "high": 100.0,
+    "upside": 192.44,
+    "sb": 4,
+    "buy": 1,
+    "hold": 0,
+    "sell": 0,
+    "revG": 1.52,
+    "revG2": 3.93,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "spero",
+    "name": "Spero Therapeutics",
+    "tick": "SPRO · Nasdaq",
+    "role": "Antibiotikum zum Schlucken, vor der Zulassung",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/spro/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 3,
+     "analysten": 18,
+     "themenbezug": 25,
+     "total": 52
+    },
+    "ch": false,
+    "w52": [
+     1.06,
+     3.08
+    ],
+    "heat": 10,
+    "below": 59,
+    "date": "2026-09-24",
+    "price": 1.26,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 2,
+    "target": 5.0,
+    "low": 4.0,
+    "high": 6.0,
+    "upside": 296.83,
+    "sb": 1,
+    "buy": 0,
+    "hold": 1,
+    "sell": 0,
+    "revG": -99.61,
+    "revG2": null,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "merck",
+    "name": "Merck & Co.",
+    "tick": "MRK · NYSE",
+    "role": "Mehrere Reserve-Antibiotika",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/mrk/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 25,
+     "analysten": 14,
+     "themenbezug": 10,
+     "total": 50
+    },
+    "ch": false,
+    "w52": [
+     90.9,
+     156.92
+    ],
+    "heat": 65,
+    "below": 15,
+    "date": "2026-11-20",
+    "price": 133.72,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 28,
+    "target": 161.53,
+    "low": 105.0,
+    "high": 186.0,
+    "upside": 20.8,
+    "sb": 14,
+    "buy": 5,
+    "hold": 9,
+    "sell": 0,
+    "revG": 3.43,
+    "revG2": 3.27,
+    "epsG": -68.96,
+    "epsG2": 221.53,
+    "fpe": 47.97
+   },
+   {
+    "id": "basilea",
+    "name": "Basilea Pharmaceutica",
+    "tick": "BSLN · SIX",
+    "role": "Medikamente gegen Pilze und resistente Bakterien",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/swx/BSLN/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 17,
+     "themenbezug": 25,
+     "total": 47
+    },
+    "ch": true,
+    "w52": [
+     44.7,
+     70.3
+    ],
+    "heat": 100,
+    "below": 0,
+    "date": "2026-10-29",
+    "price": 73.3,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 5,
+    "target": 98.63,
+    "low": 62.04,
+    "high": 126.1,
+    "upside": 34.56,
+    "sb": 2,
+    "buy": 1,
+    "hold": 1,
+    "sell": 0,
+    "revG": 16.07,
+    "revG2": 5.95,
+    "epsG": 56.89,
+    "epsG2": -1.82,
+    "fpe": 14.88
+   },
+   {
+    "id": "gsk",
+    "name": "GSK",
+    "tick": "GSK · London",
+    "role": "Neue Antibiotika gegen Harnwegsinfekte und Gonorrhö",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/lon/GSK/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 15,
+     "analysten": 9,
+     "themenbezug": 10,
+     "total": 36
+    },
+    "ch": false,
+    "w52": [
+     1592.0,
+     2282.0
+    ],
+    "heat": 23,
+    "below": 23,
+    "date": "2026-10-09",
+    "price": 1750.0,
+    "cur": "GBX",
+    "rating": "Hold",
+    "analysts": 23,
+    "target": 2173.0,
+    "low": 1455.0,
+    "high": 3010.0,
+    "upside": 24.17,
+    "sb": 7,
+    "buy": 1,
+    "hold": 12,
+    "sell": 3,
+    "revG": 3.82,
+    "revG2": 4.66,
+    "epsG": 3.95,
+    "epsG2": 6.5,
+    "fpe": 9.79
+   },
+   {
+    "id": "biomerieux",
+    "name": "bioMérieux",
+    "tick": "BIM · Paris",
+    "role": "Diagnostik für Infektionen und Resistenzen",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/epa/BIM/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 4,
+     "themenbezug": 20,
+     "total": 30
+    },
+    "ch": false,
+    "w52": [
+     65.6,
+     116.1
+    ],
+    "heat": 42,
+    "below": 25,
+    "date": "2026-10-19",
+    "price": 86.85,
+    "cur": "EUR",
+    "rating": "Hold",
+    "analysts": 14,
+    "target": 79.9,
+    "low": 71.0,
+    "high": 100.0,
+    "upside": -8.0,
+    "sb": 3,
+    "buy": 1,
+    "hold": 9,
+    "sell": 1,
+    "revG": 1.52,
+    "revG2": 5.32,
+    "epsG": -6.28,
+    "epsG2": 7.44,
+    "fpe": 19.97
+   },
+   {
+    "id": "shionogi",
+    "name": "Shionogi",
+    "tick": "4507 · Tokio",
+    "role": "Reserve-Antibiotikum Cefiderocol",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/tyo/4507/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 9,
+     "themenbezug": 15,
+     "total": 28
+    },
+    "ch": false,
+    "w52": [
+     2649.0,
+     3758.0
+    ],
+    "heat": 26,
+    "below": 22,
+    "date": "2026-09-25",
+    "price": 2938.0,
+    "cur": "JPY",
+    "rating": "Buy",
+    "analysts": 12,
+    "target": 3350.0,
+    "low": 2900.0,
+    "high": 4000.0,
+    "upside": 14.02,
+    "sb": 5,
+    "buy": 0,
+    "hold": 7,
+    "sell": 0,
+    "revG": 41.87,
+    "revG2": 4.58,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "danaher",
+    "name": "Danaher",
+    "tick": "DHR · NYSE",
+    "role": "Schnelltests über die Tochter Cepheid",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/dhr/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 1,
+     "analysten": 14,
+     "themenbezug": 10,
+     "total": 28
+    },
+    "ch": false,
+    "w52": [
+     160.93,
+     242.8
+    ],
+    "heat": 85,
+    "below": 5,
+    "date": "2026-10-23",
+    "price": 230.5,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 25,
+    "target": 244.14,
+    "low": 200.0,
+    "high": 310.0,
+    "upside": 5.92,
+    "sb": 17,
+    "buy": 4,
+    "hold": 4,
+    "sell": 0,
+    "revG": 7.26,
+    "revG2": 8.09,
+    "epsG": 9.05,
+    "epsG2": 9.3,
+    "fpe": 27.1
+   },
+   {
+    "id": "qiagen",
+    "name": "Qiagen",
+    "tick": "QGEN · NYSE",
+    "role": "Molekulare Tests, auch für Infektionen",
+    "purity": 2,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/qgen/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 2,
+     "analysten": 8,
+     "themenbezug": 10,
+     "total": 22
+    },
+    "ch": false,
+    "w52": [
+     32.53,
+     57.82
+    ],
+    "heat": 71,
+    "below": 13,
+    "date": "2026-10-23",
+    "price": 50.37,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 48.13,
+    "low": 40.0,
+    "high": 55.0,
+    "upside": -4.45,
+    "sb": 4,
+    "buy": 5,
+    "hold": 7,
+    "sell": 0,
+    "revG": 2.16,
+    "revG2": 5.06,
+    "epsG": 2.28,
+    "epsG2": 7.32,
+    "fpe": 20.69
+   },
+   {
+    "id": "bd",
+    "name": "Becton Dickinson",
+    "tick": "BDX · NYSE",
+    "role": "Laborgeräte für Keimnachweis und Resistenztests",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/bdx/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 1,
+     "analysten": 8,
+     "themenbezug": 10,
+     "total": 19
+    },
+    "ch": false,
+    "w52": [
+     140.11,
+     219.78
+    ],
+    "heat": 70,
+    "below": 11,
+    "date": "2026-10-27",
+    "price": 195.57,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 195.57,
+    "low": 165.0,
+    "high": 225.0,
+    "upside": 0.0,
+    "sb": 7,
+    "buy": 1,
+    "hold": 7,
+    "sell": 1,
+    "revG": -11.74,
+    "revG2": 2.34,
+    "epsG": -12.29,
+    "epsG2": 5.31,
+    "fpe": 15.48
+   },
+   {
+    "id": "pfizer",
+    "name": "Pfizer",
+    "tick": "PFE · NYSE",
+    "role": "Grösstes Antibiotika-Sortiment unter den Konzernen",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/pfe/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 5,
+     "themenbezug": 10,
+     "total": 18
+    },
+    "ch": false,
+    "w52": [
+     23.62,
+     31.44
+    ],
+    "heat": 82,
+    "below": 4,
+    "date": "2026-10-23",
+    "price": 30.03,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 28,
+    "target": 29.26,
+    "low": 25.0,
+    "high": 36.0,
+    "upside": -2.56,
+    "sb": 8,
+    "buy": 1,
+    "hold": 17,
+    "sell": 2,
+    "revG": -0.57,
+    "revG2": -3.75,
+    "epsG": -8.2,
+    "epsG2": -2.44,
+    "fpe": 10.16
+   }
+  ],
+  "chNote": "Die Schweiz ist hier überraschend stark: Basilea (Basel) verdient bereits Geld mit Medikamenten gegen Pilze und Bakterien, BioVersys (Basel) ist seit 2025 an der SIX und entwickelt Wirkstoffe gegen Spitalkeime. Roche forscht an einem neuartigen Antibiotikum, für Roche liess sich die Datenseite nicht abrufen. Die Angaben zu den Firmen stammen aus meinem Wissensstand.",
+  "cool": [
+   "bioversys",
+   "gsk",
+   "shionogi"
+  ],
+  "top3": [
+   {
+    "id": "innoviva",
+    "why": "Erwartetes KGV 11 bei 16 % Gewinnwachstum; 4 von 5 Analysten raten zum Kauf, das mittlere Kursziel liegt 69 % über dem Kurs. Gegenargument: Nur 5 Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher. Dazu ist das Risiko hoch eingestuft."
+   },
+   {
+    "id": "spero",
+    "why": "Das Geschäft hängt fast ganz am Thema; 1 von 2 Analysten rät zum Kauf, das mittlere Kursziel liegt 297 % über dem Kurs. Gegenargument: Nur 2 Analysten decken den Titel ab, das Kursziel ist entsprechend unsicher. Dazu ist das Risiko sehr hoch eingestuft."
+   },
+   {
+    "id": "merck",
+    "why": "Erwartetes KGV 48 bei 222 % Gewinnwachstum; 19 von 28 Analysten raten zum Kauf, das mittlere Kursziel liegt 21 % über dem Kurs. Gegenargument: Der Gewinnsprung von 222 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
+   }
+  ]
+ }
+}

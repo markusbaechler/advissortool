@@ -1,0 +1,690 @@
+{
+ "id": "klimaanpassung",
+ "title": "Klimaanpassung",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "305 Milliarden Dollar",
+   "braucht es pro Jahr. 30 fliessen."
+  ],
+  "text": "Die Erwärmung überschreitet 1.5 Grad. Neben der Vermeidung beginnt die Anpassung: kühlen, entwässern, absichern, neu bauen."
+ },
+ "problem": {
+  "stats": [
+   [
+    "305 Mrd. USD",
+    "brauchen Entwicklungsländer pro Jahr bis 2035 für die Anpassung"
+   ],
+   [
+    "28 bis 32 Mrd.",
+    "flossen 2024 an öffentlichen Geldern, rund ein Zehntel"
+   ],
+   [
+    "1.5 Grad",
+    "werden laut UNEP überschritten"
+   ]
+  ],
+  "sources": [
+   "unep"
+  ],
+  "view": "Die Lücke zeigt, wo Geld fehlt, nicht wo verdient wird. Verdient wird in reichen Ländern: an Klimaanlagen, Entwässerung, Notstrom und an Ingenieuren, die Schutzbauten planen. Dazu kommen Versicherer, die das Risiko neu bepreisen. Das Thema ist real, aber breit und unscharf. Viele Titel hängen stärker an der Baukonjunktur als am Klima."
+ },
+ "timeline": {
+  "items": [
+   [
+    "2024",
+    "Die öffentlichen Gelder für Anpassung erreichen 28 bis 32 Milliarden Dollar."
+   ],
+   [
+    "November 2026",
+    "UNEP-Bericht: Selbst eine Verdreifachung der Gelder würde bis 2035 nur 20 bis 29 % des Bedarfs decken."
+   ]
+  ],
+  "sources": [
+   "unep"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Kühlen",
+   "desc": "Klimaanlagen und Gebäudetechnik.",
+   "ideas": [
+    "carrier",
+    "trane",
+    "daikin",
+    "belimo"
+   ]
+  },
+  {
+   "name": "Wasser ableiten und Notstrom",
+   "desc": "Entwässerung, Bewässerung, Generatoren.",
+   "ideas": [
+    "ads",
+    "valmont",
+    "generac"
+   ]
+  },
+  {
+   "name": "Planen und Bauen",
+   "desc": "Ingenieure und Baustoffe für Schutzbauten.",
+   "ideas": [
+    "aecom",
+    "tetratech",
+    "arcadis",
+    "sika"
+   ]
+  },
+  {
+   "name": "Versichern",
+   "desc": "Wer das Risiko trägt und bepreist.",
+   "ideas": [
+    "munichre",
+    "swissre"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Wenig Hype. Kühlung profitiert zusätzlich von Rechenzentren, das hat einzelne Titel getragen.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    40,
+    "Die zehn Titel stehen im Schnitt bei 40 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 8 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Generac, Advanced Drainage Systems, AECOM"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Munich Re"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Belimo, Sika, Swiss Re"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Anpassung ist zehnfach unterfinanziert",
+   "kind": "fakt",
+   "text": "Laut UNEP brauchen Entwicklungsländer bis 2035 rund 305 Milliarden Dollar pro Jahr. 2024 flossen 28 bis 32 Milliarden.",
+   "source": "unep"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "unep": [
+   "UNEP, Medienmitteilung zum Adaptation Gap Report vom 4. November 2026",
+   "https://www.unep.org/en/news-and-stories/press-release/world-heads-overshoot-15degc-adaptation-too-slow"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Der Themenbezug ist bei den meisten Titeln eine Einschätzung. Keine dieser Firmen weist Umsatz aus Klimaanpassung getrennt aus.",
+  "stocks": [
+   {
+    "id": "generac",
+    "name": "Generac",
+    "tick": "GNRC · NYSE",
+    "role": "Notstromaggregate für Häuser und Betriebe",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/gnrc/forecast/",
+    "s": {
+     "wachstum": 13,
+     "bewertung": 24,
+     "analysten": 20,
+     "themenbezug": 20,
+     "total": 77
+    },
+    "ch": false,
+    "w52": [
+     134.8,
+     296.44
+    ],
+    "heat": 32,
+    "below": 37,
+    "date": "2026-10-23",
+    "price": 186.92,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 286.44,
+    "low": 215.0,
+    "high": 375.0,
+    "upside": 53.24,
+    "sb": 13,
+    "buy": 3,
+    "hold": 6,
+    "sell": 0,
+    "revG": 17.16,
+    "revG2": 31.76,
+    "epsG": 53.09,
+    "epsG2": 33.6,
+    "fpe": 19.26
+   },
+   {
+    "id": "ads",
+    "name": "Advanced Drainage Systems",
+    "tick": "WMS · NYSE",
+    "role": "Rohre und Systeme für Regenwasser",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/wms/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 18,
+     "analysten": 22,
+     "themenbezug": 25,
+     "total": 67
+    },
+    "ch": false,
+    "w52": [
+     122.84,
+     179.32
+    ],
+    "heat": 9,
+    "below": 29,
+    "date": "2026-10-16",
+    "price": 128.2,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 11,
+    "target": 181.73,
+    "low": 145.0,
+    "high": 207.0,
+    "upside": 41.76,
+    "sb": 9,
+    "buy": 2,
+    "hold": 0,
+    "sell": 0,
+    "revG": 13.32,
+    "revG2": 6.06,
+    "epsG": 0.32,
+    "epsG2": 16.85,
+    "fpe": 20.39
+   },
+   {
+    "id": "aecom",
+    "name": "AECOM",
+    "tick": "ACM · NYSE",
+    "role": "Ingenieurbüro für Infrastruktur und Wasserbau",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/acm/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 25,
+     "analysten": 20,
+     "themenbezug": 15,
+     "total": 64
+    },
+    "ch": false,
+    "w52": [
+     56.39,
+     109.0
+    ],
+    "heat": 5,
+    "below": 46,
+    "date": "2026-10-12",
+    "price": 59.01,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 13,
+    "target": 85.83,
+    "low": 65.0,
+    "high": 104.0,
+    "upside": 45.45,
+    "sb": 9,
+    "buy": 2,
+    "hold": 2,
+    "sell": 0,
+    "revG": -5.08,
+    "revG2": 8.73,
+    "epsG": -23.83,
+    "epsG2": 59.02,
+    "fpe": 14.73
+   },
+   {
+    "id": "arcadis",
+    "name": "Arcadis",
+    "tick": "ARCAD · Amsterdam",
+    "role": "Ingenieure für Hochwasserschutz und Stadtplanung",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/ams/ARCAD/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 22,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 56
+    },
+    "ch": false,
+    "w52": [
+     25.88,
+     51.25
+    ],
+    "heat": 59,
+    "below": 20,
+    "date": "2026-10-09",
+    "price": 40.8,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 9,
+    "target": 46.44,
+    "low": 39.5,
+    "high": 50.0,
+    "upside": 13.82,
+    "sb": 6,
+    "buy": 0,
+    "hold": 3,
+    "sell": 0,
+    "revG": -22.09,
+    "revG2": 3.95,
+    "epsG": 13.84,
+    "epsG2": 17.55,
+    "fpe": 13.37
+   },
+   {
+    "id": "valmont",
+    "name": "Valmont Industries",
+    "tick": "VMI · NYSE",
+    "role": "Bewässerung und Masten für Infrastruktur",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/vmi/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 15,
+     "analysten": 19,
+     "themenbezug": 15,
+     "total": 52
+    },
+    "ch": false,
+    "w52": [
+     378.02,
+     585.71
+    ],
+    "heat": 35,
+    "below": 23,
+    "date": "2026-10-20",
+    "price": 450.68,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 6,
+    "target": 624.5,
+    "low": 600.0,
+    "high": 678.0,
+    "upside": 38.57,
+    "sb": 3,
+    "buy": 2,
+    "hold": 1,
+    "sell": 0,
+    "revG": 6.13,
+    "revG2": 6.93,
+    "epsG": 20.2,
+    "epsG2": 13.22,
+    "fpe": 19.64
+   },
+   {
+    "id": "carrier",
+    "name": "Carrier Global",
+    "tick": "CARR · NYSE",
+    "role": "Klimaanlagen und Wärmepumpen",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/carr/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 17,
+     "analysten": 13,
+     "themenbezug": 20,
+     "total": 52
+    },
+    "ch": false,
+    "w52": [
+     50.24,
+     76.76
+    ],
+    "heat": 23,
+    "below": 26,
+    "date": "2026-10-21",
+    "price": 56.47,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 73.44,
+    "low": 60.0,
+    "high": 90.0,
+    "upside": 30.05,
+    "sb": 11,
+    "buy": 2,
+    "hold": 13,
+    "sell": 0,
+    "revG": 7.24,
+    "revG2": 5.65,
+    "epsG": 11.25,
+    "epsG2": 14.8,
+    "fpe": 19.6
+   },
+   {
+    "id": "belimo",
+    "name": "Belimo",
+    "tick": "BEAN · SIX",
+    "role": "Antriebe und Ventile für Lüftung und Kühlung",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/swx/BEAN/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 9,
+     "analysten": 13,
+     "themenbezug": 20,
+     "total": 48
+    },
+    "ch": true,
+    "w52": [
+     608.5,
+     969.5
+    ],
+    "heat": 58,
+    "below": 16,
+    "date": "2026-09-10",
+    "price": 819.0,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 10,
+    "target": 1020.0,
+    "low": 827.0,
+    "high": 1150.0,
+    "upside": 24.53,
+    "sb": 3,
+    "buy": 3,
+    "hold": 4,
+    "sell": 0,
+    "revG": 19.67,
+    "revG2": 14.76,
+    "epsG": 32.22,
+    "epsG2": 20.04,
+    "fpe": 41.94
+   },
+   {
+    "id": "trane",
+    "name": "Trane Technologies",
+    "tick": "TT · NYSE",
+    "role": "Klimatechnik für Gebäude und Rechenzentren",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/tt/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 11,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 47
+    },
+    "ch": false,
+    "w52": [
+     348.06,
+     505.87
+    ],
+    "heat": 70,
+    "below": 9,
+    "date": "2026-10-16",
+    "price": 458.89,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 26,
+    "target": 529.12,
+    "low": 422.0,
+    "high": 575.0,
+    "upside": 15.3,
+    "sb": 14,
+    "buy": 3,
+    "hold": 8,
+    "sell": 1,
+    "revG": 11.44,
+    "revG2": 9.86,
+    "epsG": 16.94,
+    "epsG2": 15.59,
+    "fpe": 30.05
+   },
+   {
+    "id": "sika",
+    "name": "Sika",
+    "tick": "SIKA · SIX",
+    "role": "Abdichtungen und Bauchemie",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/SIKA/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 13,
+     "analysten": 11,
+     "themenbezug": 15,
+     "total": 42
+    },
+    "ch": true,
+    "w52": [
+     120.35,
+     197.6
+    ],
+    "heat": 77,
+    "below": 9,
+    "date": "2026-10-23",
+    "price": 180.2,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 18,
+    "target": 204.83,
+    "low": 159.0,
+    "high": 240.0,
+    "upside": 13.67,
+    "sb": 8,
+    "buy": 3,
+    "hold": 6,
+    "sell": 1,
+    "revG": 2.66,
+    "revG2": 5.79,
+    "epsG": 9.5,
+    "epsG2": 14.88,
+    "fpe": 24.76
+   },
+   {
+    "id": "daikin",
+    "name": "Daikin Industries",
+    "tick": "6367 · Tokio",
+    "role": "Weltgrösster Hersteller von Klimaanlagen",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/tyo/6367/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 8,
+     "themenbezug": 25,
+     "total": 38
+    },
+    "ch": false,
+    "w52": [
+     16915.0,
+     26440.0
+    ],
+    "heat": 42,
+    "below": 21,
+    "date": "2026-10-06",
+    "price": 20885.0,
+    "cur": "JPY",
+    "rating": "Hold",
+    "analysts": 14,
+    "target": 24138.0,
+    "low": 16000.0,
+    "high": 28800.0,
+    "upside": 15.58,
+    "sb": 3,
+    "buy": 2,
+    "hold": 8,
+    "sell": 1,
+    "revG": 6.84,
+    "revG2": 4.59,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "tetratech",
+    "name": "Tetra Tech",
+    "tick": "TTEK · Nasdaq",
+    "role": "Beratung für Wasser, Hochwasser und Umwelt",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/ttek/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 5,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 38
+    },
+    "ch": false,
+    "w52": [
+     25.81,
+     43.14
+    ],
+    "heat": 51,
+    "below": 20,
+    "date": "2026-10-16",
+    "price": 34.72,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 8,
+    "target": 40.17,
+    "low": 37.0,
+    "high": 44.0,
+    "upside": 15.7,
+    "sb": 3,
+    "buy": 2,
+    "hold": 3,
+    "sell": 0,
+    "revG": -5.74,
+    "revG2": 2.8,
+    "epsG": 1.09,
+    "epsG2": 8.65,
+    "fpe": 22.02
+   },
+   {
+    "id": "munichre",
+    "name": "Munich Re",
+    "tick": "MUV2 · Xetra",
+    "role": "Rückversicherer, bepreist Naturkatastrophen",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/etr/MUV2/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 3,
+     "analysten": 4,
+     "themenbezug": 15,
+     "total": 24
+    },
+    "ch": false,
+    "w52": [
+     437.4,
+     572.6
+    ],
+    "heat": 79,
+    "below": 5,
+    "date": "2026-10-15",
+    "price": 543.8,
+    "cur": "EUR",
+    "rating": "Hold",
+    "analysts": 17,
+    "target": 545.66,
+    "low": 480.0,
+    "high": 632.0,
+    "upside": 0.34,
+    "sb": 2,
+    "buy": 3,
+    "hold": 9,
+    "sell": 3,
+    "revG": 9.22,
+    "revG2": 2.61,
+    "epsG": 10.93,
+    "epsG2": -1.35,
+    "fpe": 10.41
+   },
+   {
+    "id": "swissre",
+    "name": "Swiss Re",
+    "tick": "SREN · SIX",
+    "role": "Rückversicherer, bepreist Naturkatastrophen",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/SREN/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 0,
+     "themenbezug": 15,
+     "total": 18
+    },
+    "ch": true,
+    "w52": [
+     114.05,
+     154.75
+    ],
+    "heat": 71,
+    "below": 8,
+    "date": "2026-10-07",
+    "price": 142.95,
+    "cur": "CHF",
+    "rating": "Sell",
+    "analysts": 17,
+    "target": 130.6,
+    "low": 117.8,
+    "high": 148.53,
+    "upside": -8.64,
+    "sb": 0,
+    "buy": 0,
+    "hold": 7,
+    "sell": 10,
+    "revG": -0.4,
+    "revG2": 0.94,
+    "epsG": 5.5,
+    "epsG2": -5.34,
+    "fpe": 10.38
+   }
+  ],
+  "chNote": "Swiss Re bepreist Naturkatastrophen weltweit, Sika liefert Abdichtungen und Bauchemie, Belimo steuert Lüftung und Kühlung in Gebäuden. Belimo verdient zunehmend an Rechenzentren. Die Analysten sehen Swiss Re derzeit klar negativ.",
+  "cool": [
+   "valmont",
+   "carrier"
+  ],
+  "top3": [
+   {
+    "id": "generac",
+    "why": "Erwartetes KGV 19 bei 34 % Gewinnwachstum; 16 von 22 Analysten raten zum Kauf, das mittlere Kursziel liegt 53 % über dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
+   },
+   {
+    "id": "ads",
+    "why": "11 von 11 Analysten raten zum Kauf, das mittlere Kursziel liegt 42 % über dem Kurs; das Geschäft hängt fast ganz am Thema. Gegenargument: Der Kurs liegt 29 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   },
+   {
+    "id": "aecom",
+    "why": "Erwartetes KGV 15 bei 59 % Gewinnwachstum; 11 von 13 Analysten raten zum Kauf, das mittlere Kursziel liegt 45 % über dem Kurs. Gegenargument: Das Thema macht nur einen Teil des Geschäfts aus, du kaufst viel anderes mit."
+   }
+  ]
+ }
+}

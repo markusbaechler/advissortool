@@ -27,3 +27,9 @@ Dann `http://localhost:8000` öffnen.
 ## Entscheidungssystem
 
 Advocatus Diaboli mit Pre-Mortem und 48 Stunden Bedenkzeit, Thesen-Wächter, Scoreboard mit Kalibrierung, Durchblick-Analyse, Szenario-Simulator, Verhaltens-Spiegel, Monatsbrief und Steuer-Ampel. Alles rechnet im Browser aus `radar.state` und `content/fundament.json`. Aktuelle Kurse werden von Hand im Cockpit eingetragen.
+
+## Zweite Themenserie und Rückkehrzeit
+
+Sieben Themen (Wasser, Stromnetze, Rohstoffe, Ernährung, Alternde Gesellschaft, Antibiotikaresistenz, Klimaanpassung) werden ganz aus `tools/themes_new.py` (Texte, Quellen, Titel) und `tools/data/` (Kennzahlen, Jahresband) erzeugt. `python3 tools/build_ranking.py` schreibt die Dossiers neu. Die Begründungen der Top 3 entstehen dort aus den Zahlen.
+
+Die Rückkehrzeit im Fundament (Abschnitt 5) rechnet 1500 Verläufe mit festem Startwert. Annahmen stehen im Code bei `RKVOL` und `RKRET` und in der App unter der Tabelle.

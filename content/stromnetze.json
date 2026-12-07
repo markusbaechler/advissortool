@@ -1,0 +1,691 @@
+{
+ "id": "stromnetze",
+ "title": "Stromnetze und Speicher",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "2500 Gigawatt",
+   "warten auf einen Netzanschluss."
+  ],
+  "text": "Der Strombedarf wächst schneller als das Netz. Kabel, Transformatoren und Schaltanlagen sind der Engpass, nicht die Kraftwerke."
+ },
+ "problem": {
+  "stats": [
+   [
+    "3.5 % pro Jahr",
+    "Wachstum des weltweiten Strombedarfs bis 2030"
+   ],
+   [
+    "2500 GW",
+    "Projekte, die auf einen Netzanschluss warten"
+   ],
+   [
+    "plus 50 %",
+    "so stark müssen die Netzinvestitionen bis 2030 steigen"
+   ]
+  ],
+  "sources": [
+   "iea"
+  ],
+  "view": "Das ist kein Geheimtipp mehr. Der Ausbau ist real und über Jahre bestellt, das zeigen die Auftragsbücher. Die Frage ist nur der Preis: Viele Titel waren stark gestiegen und sind 2026 deutlich zurückgekommen."
+ },
+ "timeline": {
+  "items": [
+   [
+    "2026",
+    "IEA-Bericht Electricity 2026: Der Strombedarf wächst bis 2030 mindestens zweieinhalbmal so schnell wie der gesamte Energiebedarf. Treiber sind Industrie, Elektroautos, Klimaanlagen und Rechenzentren."
+   ],
+   [
+    "bis 2030",
+    "Erneuerbare und Kernkraft sollen von 42 auf 50 % der weltweiten Stromerzeugung steigen."
+   ]
+  ],
+  "sources": [
+   "iea"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Kabel",
+   "desc": "Hochspannung über Land und unter Wasser.",
+   "ideas": [
+    "prysmian",
+    "nexans",
+    "nkt"
+   ]
+  },
+  {
+   "name": "Netztechnik",
+   "desc": "Transformatoren, Schaltanlagen, Steuerung.",
+   "ideas": [
+    "eaton",
+    "schneider",
+    "siemensenergy",
+    "hitachi",
+    "hubbell",
+    "abb",
+    "landis"
+   ]
+  },
+  {
+   "name": "Bau und Betrieb",
+   "desc": "Wer die Leitungen baut und betreibt.",
+   "ideas": [
+    "quanta",
+    "bkw"
+   ]
+  },
+  {
+   "name": "Speicher",
+   "desc": "Grossbatterien für das Netz.",
+   "ideas": [
+    "fluence"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Vom Hype zurückgekommen. Das Thema hängt eng an den Rechenzentren und damit an der KI.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    34,
+    "Die zehn Titel stehen im Schnitt bei 34 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 8 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Prysmian, Nexans, Siemens Energy"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Schneider Electric, Hitachi"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Landis+Gyr, ABB, BKW"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Netze sind der Engpass der Elektrifizierung",
+   "kind": "fakt",
+   "text": "Laut IEA warten weltweit über 2500 Gigawatt an Projekten auf einen Netzanschluss, darunter Solar, Wind, Speicher und Rechenzentren.",
+   "source": "iea"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "iea": [
+   "IEA, Medienmitteilung zum Bericht Electricity 2026",
+   "https://www.iea.org/news/global-electricity-demand-is-set-to-grow-strongly-to-2030-underscoring-need-for-investments-in-grids-and-flexibility"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Viele dieser Titel verdienen zunehmend an Rechenzentren. Wer hier und im Thema KI wettet, wettet zweimal auf dasselbe.",
+  "stocks": [
+   {
+    "id": "prysmian",
+    "name": "Prysmian",
+    "tick": "PRY · Mailand",
+    "role": "Weltgrösster Kabelhersteller",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/bit/PRY/forecast/",
+    "s": {
+     "wachstum": 8,
+     "bewertung": 23,
+     "analysten": 19,
+     "themenbezug": 25,
+     "total": 75
+    },
+    "ch": false,
+    "w52": [
+     79.16,
+     157.25
+    ],
+    "heat": 35,
+    "below": 32,
+    "date": "2026-12-04",
+    "price": 106.85,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 21,
+    "target": 150.48,
+    "low": 95.0,
+    "high": 186.0,
+    "upside": 40.83,
+    "sb": 13,
+    "buy": 4,
+    "hold": 2,
+    "sell": 2,
+    "revG": 20.39,
+    "revG2": 20.4,
+    "epsG": 68.04,
+    "epsG2": 30.74,
+    "fpe": 21.43
+   },
+   {
+    "id": "nexans",
+    "name": "Nexans",
+    "tick": "NEX · Paris",
+    "role": "Hochspannungs- und Seekabel",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/epa/NEX/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 25,
+     "analysten": 19,
+     "themenbezug": 25,
+     "total": 72
+    },
+    "ch": false,
+    "w52": [
+     109.7,
+     169.0
+    ],
+    "heat": 19,
+    "below": 28,
+    "date": "2026-10-27",
+    "price": 121.0,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 15,
+    "target": 169.2,
+    "low": 130.0,
+    "high": 190.0,
+    "upside": 39.83,
+    "sb": 9,
+    "buy": 3,
+    "hold": 3,
+    "sell": 0,
+    "revG": -13.89,
+    "revG2": 8.4,
+    "epsG": -14.44,
+    "epsG2": 32.93,
+    "fpe": 17.22
+   },
+   {
+    "id": "siemensenergy",
+    "name": "Siemens Energy",
+    "tick": "ENR · Xetra",
+    "role": "Transformatoren, Netztechnik und Gasturbinen",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/etr/ENR/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 23,
+     "analysten": 20,
+     "themenbezug": 20,
+     "total": 68
+    },
+    "ch": false,
+    "w52": [
+     100.3,
+     191.66
+    ],
+    "heat": 34,
+    "below": 32,
+    "date": "2026-11-13",
+    "price": 131.28,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 28,
+    "target": 192.21,
+    "low": 100.0,
+    "high": 260.0,
+    "upside": 46.41,
+    "sb": 16,
+    "buy": 6,
+    "hold": 4,
+    "sell": 2,
+    "revG": 15.06,
+    "revG2": 13.56,
+    "epsG": 41.68,
+    "epsG2": 32.35,
+    "fpe": 23.98
+   },
+   {
+    "id": "nkt",
+    "name": "NKT",
+    "tick": "NKT · Kopenhagen",
+    "role": "Hochspannungskabel, vor allem Europa",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/cph/NKT/forecast/",
+    "s": {
+     "wachstum": 7,
+     "bewertung": 23,
+     "analysten": 10,
+     "themenbezug": 25,
+     "total": 65
+    },
+    "ch": false,
+    "w52": [
+     697.5,
+     1135.0
+    ],
+    "heat": 35,
+    "below": 25,
+    "date": "2026-10-15",
+    "price": 849.5,
+    "cur": "DKK",
+    "rating": "Buy",
+    "analysts": 12,
+    "target": 988.62,
+    "low": 495.23,
+    "high": 1277.0,
+    "upside": 16.38,
+    "sb": 6,
+    "buy": 0,
+    "hold": 4,
+    "sell": 2,
+    "revG": 4.93,
+    "revG2": 17.45,
+    "epsG": -17.82,
+    "epsG2": 38.99,
+    "fpe": 28.22
+   },
+   {
+    "id": "eaton",
+    "name": "Eaton",
+    "tick": "ETN · NYSE",
+    "role": "Schaltanlagen und Stromverteilung",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/etn/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 18,
+     "analysten": 20,
+     "themenbezug": 20,
+     "total": 63
+    },
+    "ch": false,
+    "w52": [
+     301.43,
+     478.0
+    ],
+    "heat": 9,
+    "below": 34,
+    "date": "2026-11-25",
+    "price": 317.81,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 28,
+    "target": 465.67,
+    "low": 333.0,
+    "high": 556.0,
+    "upside": 46.52,
+    "sb": 17,
+    "buy": 5,
+    "hold": 6,
+    "sell": 0,
+    "revG": 22.97,
+    "revG2": 12.08,
+    "epsG": 14.26,
+    "epsG2": 19.58,
+    "fpe": 23.04
+   },
+   {
+    "id": "schneider",
+    "name": "Schneider Electric",
+    "tick": "SU · Paris",
+    "role": "Stromverteilung und Gebäudetechnik",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/epa/SU/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 19,
+     "analysten": 18,
+     "themenbezug": 20,
+     "total": 62
+    },
+    "ch": false,
+    "w52": [
+     220.4,
+     312.3
+    ],
+    "heat": 24,
+    "below": 22,
+    "date": "2026-10-27",
+    "price": 242.5,
+    "cur": "EUR",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 326.83,
+    "low": 262.0,
+    "high": 370.0,
+    "upside": 34.78,
+    "sb": 14,
+    "buy": 4,
+    "hold": 4,
+    "sell": 0,
+    "revG": 12.99,
+    "revG2": 11.32,
+    "epsG": 22.09,
+    "epsG2": 20.92,
+    "fpe": 23.12
+   },
+   {
+    "id": "quanta",
+    "name": "Quanta Services",
+    "tick": "PWR · NYSE",
+    "role": "Baut Stromleitungen und Netzanschlüsse in den USA",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/pwr/forecast/",
+    "s": {
+     "wachstum": 8,
+     "bewertung": 12,
+     "analysten": 15,
+     "themenbezug": 25,
+     "total": 60
+    },
+    "ch": false,
+    "w52": [
+     408.36,
+     788.75
+    ],
+    "heat": 65,
+    "below": 17,
+    "date": "2026-12-04",
+    "price": 654.85,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 32,
+    "target": 769.78,
+    "low": 420.0,
+    "high": 967.0,
+    "upside": 17.55,
+    "sb": 25,
+    "buy": 1,
+    "hold": 5,
+    "sell": 1,
+    "revG": 45.78,
+    "revG2": 18.07,
+    "epsG": 69.16,
+    "epsG2": 19.87,
+    "fpe": 36.01
+   },
+   {
+    "id": "landis",
+    "name": "Landis+Gyr",
+    "tick": "LAND · SIX",
+    "role": "Intelligente Stromzähler",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/LAND/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 24,
+     "analysten": 11,
+     "themenbezug": 20,
+     "total": 58
+    },
+    "ch": true,
+    "w52": [
+     40.75,
+     69.7
+    ],
+    "heat": 30,
+    "below": 29,
+    "date": "2026-09-29",
+    "price": 49.4,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 5,
+    "target": 62.94,
+    "low": 53.34,
+    "high": 76.36,
+    "upside": 27.41,
+    "sb": 2,
+    "buy": 0,
+    "hold": 3,
+    "sell": 0,
+    "revG": -4.95,
+    "revG2": 9.83,
+    "epsG": 71.79,
+    "epsG2": 30.91,
+    "fpe": 20.05
+   },
+   {
+    "id": "hubbell",
+    "name": "Hubbell",
+    "tick": "HUBB · NYSE",
+    "role": "Bauteile für Leitungen und Umspannwerke",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/hubb/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 12,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 53
+    },
+    "ch": false,
+    "w52": [
+     401.54,
+     565.5
+    ],
+    "heat": 28,
+    "below": 21,
+    "date": "2026-10-23",
+    "price": 448.1,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 15,
+    "target": 555.54,
+    "low": 485.0,
+    "high": 630.0,
+    "upside": 23.98,
+    "sb": 7,
+    "buy": 0,
+    "hold": 8,
+    "sell": 0,
+    "revG": 17.57,
+    "revG2": 10.7,
+    "epsG": 12.65,
+    "epsG2": 12.35,
+    "fpe": 21.84
+   },
+   {
+    "id": "fluence",
+    "name": "Fluence Energy",
+    "tick": "FLNC · Nasdaq",
+    "role": "Grossbatterien für das Stromnetz, schreibt Verluste",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/flnc/forecast/",
+    "s": {
+     "wachstum": 11,
+     "bewertung": 3,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 50
+    },
+    "ch": false,
+    "w52": [
+     3.41,
+     33.51
+    ],
+    "heat": 7,
+    "below": 83,
+    "date": "2026-10-23",
+    "price": 5.59,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 23,
+    "target": 8.35,
+    "low": 3.0,
+    "high": 15.0,
+    "upside": 49.37,
+    "sb": 4,
+    "buy": 0,
+    "hold": 14,
+    "sell": 5,
+    "revG": 6.22,
+    "revG2": 26.9,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "abb",
+    "name": "ABB",
+    "tick": "ABBN · SIX",
+    "role": "Stromverteilung und Elektrifizierung",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/ABBN/forecast/",
+    "s": {
+     "wachstum": 5,
+     "bewertung": 9,
+     "analysten": 5,
+     "themenbezug": 20,
+     "total": 39
+    },
+    "ch": true,
+    "w52": [
+     53.78,
+     89.14
+    ],
+    "heat": 49,
+    "below": 20,
+    "date": "2026-10-20",
+    "price": 70.96,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 27,
+    "target": 83.31,
+    "low": 66.67,
+    "high": 96.11,
+    "upside": 17.4,
+    "sb": 2,
+    "buy": 2,
+    "hold": 21,
+    "sell": 2,
+    "revG": 14.82,
+    "revG2": 11.66,
+    "epsG": 22.79,
+    "epsG2": 12.75,
+    "fpe": 26.95
+   },
+   {
+    "id": "hitachi",
+    "name": "Hitachi",
+    "tick": "6501 · Tokio",
+    "role": "Mutter von Hitachi Energy, dem grössten Netzausrüster",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/tyo/6501/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 3,
+     "analysten": 15,
+     "themenbezug": 15,
+     "total": 37
+    },
+    "ch": false,
+    "w52": [
+     4301.0,
+     6039.0
+    ],
+    "heat": 85,
+    "below": 4,
+    "date": "2026-10-16",
+    "price": 5770.0,
+    "cur": "JPY",
+    "rating": "Buy",
+    "analysts": 14,
+    "target": 6600.0,
+    "low": 5500.0,
+    "high": 7500.0,
+    "upside": 14.38,
+    "sb": 8,
+    "buy": 4,
+    "hold": 2,
+    "sell": 0,
+    "revG": 11.95,
+    "revG2": 7.9,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "bkw",
+    "name": "BKW",
+    "tick": "BKW · SIX",
+    "role": "Netzbetreiber, Kraftwerke und Gebäudetechnik",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/BKW/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 8,
+     "themenbezug": 15,
+     "total": 26
+    },
+    "ch": true,
+    "w52": [
+     115.1,
+     183.5
+    ],
+    "heat": 12,
+    "below": 33,
+    "date": "2026-10-30",
+    "price": 123.3,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 6,
+    "target": 143.17,
+    "low": 115.0,
+    "high": 170.0,
+    "upside": 16.12,
+    "sb": 1,
+    "buy": 1,
+    "hold": 3,
+    "sell": 1,
+    "revG": 7.1,
+    "revG2": -3.19,
+    "epsG": 47.85,
+    "epsG2": -7.6,
+    "fpe": 13.65
+   }
+  ],
+  "chNote": "ABB ist der grösste Schweizer Titel im Thema und steht auch bei der KI. Landis+Gyr liefert intelligente Stromzähler, BKW betreibt Netze und Kraftwerke. Hitachi Energy, die frühere Netzsparte von ABB, hat den Sitz in Zürich, gehört aber dem japanischen Hitachi-Konzern. Diese Angabe stammt aus meinem Wissensstand.",
+  "cool": [
+   "nkt",
+   "eaton",
+   "schneider"
+  ],
+  "top3": [
+   {
+    "id": "prysmian",
+    "why": "Erwartetes KGV 21 bei 31 % Gewinnwachstum; 17 von 21 Analysten raten zum Kauf, das mittlere Kursziel liegt 41 % über dem Kurs. Gegenargument: Der Kurs liegt 32 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   },
+   {
+    "id": "nexans",
+    "why": "Erwartetes KGV 17 bei 33 % Gewinnwachstum; 12 von 15 Analysten raten zum Kauf, das mittlere Kursziel liegt 40 % über dem Kurs. Gegenargument: Der Kurs liegt 28 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   },
+   {
+    "id": "siemensenergy",
+    "why": "Erwartetes KGV 24 bei 32 % Gewinnwachstum; 22 von 28 Analysten raten zum Kauf, das mittlere Kursziel liegt 46 % über dem Kurs. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
+   }
+  ]
+ }
+}

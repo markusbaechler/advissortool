@@ -1,0 +1,611 @@
+{
+ "id": "kritische-rohstoffe",
+ "title": "Kritische Rohstoffe",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "85 % der seltenen Erden",
+   "kommen aus einem einzigen Land."
+  ],
+  "text": "Ohne Kupfer kein Netz, ohne seltene Erden kein Motor. Die Welt hat gemerkt, wie abhängig sie ist."
+ },
+ "problem": {
+  "stats": [
+   [
+    "85 %",
+    "Anteil des grössten Lieferanten an raffinierten seltenen Erden, 2025"
+   ],
+   [
+    "6500 Mrd. USD",
+    "jährliche Produktion ausserhalb Chinas, die bei vollen Exportkontrollen gefährdet wäre"
+   ],
+   [
+    "minus 9 %",
+    "Investitionen in kritische Rohstoffe 2025, erster Rückgang seit Jahren"
+   ]
+  ],
+  "sources": [
+   "iea"
+  ],
+  "view": "Das Thema ist politisch, nicht nur wirtschaftlich. Staaten zahlen dafür, unabhängiger zu werden, das hilft westlichen Förderern. Aber Rohstofftitel bleiben zyklisch: Sie verdienen viel, wenn der Preis hoch ist, und nichts, wenn er fällt."
+ },
+ "timeline": {
+  "items": [
+   [
+    "April 2025",
+    "China führt Exportkontrollen für seltene Erden ein. Einzelne Autohersteller müssen die Produktion drosseln."
+   ],
+   [
+    "Oktober 2025",
+    "Weitere chinesische Kontrollen werden angekündigt und um ein Jahr aufgeschoben."
+   ],
+   [
+    "2026",
+    "IEA: Öffentliche Gelder für kritische Rohstoffe haben sich von 2023 bis 2025 mehr als vervierfacht, auf 65 Milliarden Dollar."
+   ]
+  ],
+  "sources": [
+   "iea"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Seltene Erden",
+   "desc": "Magnete für Motoren und Windräder.",
+   "ideas": [
+    "mp",
+    "lynas"
+   ]
+  },
+  {
+   "name": "Kupfer",
+   "desc": "Das Metall der Elektrifizierung.",
+   "ideas": [
+    "freeport",
+    "southern",
+    "antofagasta",
+    "teck"
+   ]
+  },
+  {
+   "name": "Lithium und Uran",
+   "desc": "Batterien und Kernkraft.",
+   "ideas": [
+    "albemarle",
+    "sqm",
+    "cameco"
+   ]
+  },
+  {
+   "name": "Breit aufgestellt",
+   "desc": "Viele Rohstoffe unter einem Dach.",
+   "ideas": [
+    "rio",
+    "glencore"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Zweigeteilt: Seltene Erden und Uran sind politisch aufgeladen, Lithium ist nach einem Preissturz ernüchtert.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    36,
+    "Die zehn Titel stehen im Schnitt bei 36 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 7 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Cameco, MP Materials, Lynas Rare Earths"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Rio Tinto"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Glencore"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Abhängigkeit bei seltenen Erden sinkt nur langsam",
+   "kind": "fakt",
+   "text": "Laut IEA fiel der Anteil des grössten Lieferanten an raffinierten seltenen Erden von über 90 % im Jahr 2023 auf 85 % im Jahr 2025. Bis 2035 könnten es 70 % sein.",
+   "source": "iea"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "iea": [
+   "IEA, Medienmitteilung zum Global Critical Minerals Outlook 2026",
+   "https://www.iea.org/news/supply-concentration-export-restrictions-and-declining-investment-put-critical-mineral-security-at-risk"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Bei Rohstofftiteln täuscht das erwartete KGV besonders: Es ist am tiefsten, wenn die Preise am höchsten sind, also oft kurz vor dem Abschwung.",
+  "stocks": [
+   {
+    "id": "cameco",
+    "name": "Cameco",
+    "tick": "CCJ · NYSE",
+    "role": "Uran und Anteil am Reaktorbauer Westinghouse",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/ccj/forecast/",
+    "s": {
+     "wachstum": 6,
+     "bewertung": 23,
+     "analysten": 24,
+     "themenbezug": 25,
+     "total": 78
+    },
+    "ch": false,
+    "w52": [
+     56.75,
+     135.24
+    ],
+    "heat": 12,
+    "below": 51,
+    "date": "2026-12-04",
+    "price": 66.05,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 21,
+    "target": 113.83,
+    "low": 82.11,
+    "high": 168.81,
+    "upside": 72.34,
+    "sb": 12,
+    "buy": 7,
+    "hold": 2,
+    "sell": 0,
+    "revG": -1.5,
+    "revG2": 15.6,
+    "epsG": -24.72,
+    "epsG2": 116.82,
+    "fpe": 86.77
+   },
+   {
+    "id": "mp",
+    "name": "MP Materials",
+    "tick": "MP · NYSE",
+    "role": "Einzige grosse Mine für seltene Erden in den USA",
+    "purity": 5,
+    "risk": "sehr hoch",
+    "url": "https://stockanalysis.com/stocks/mp/forecast/",
+    "s": {
+     "wachstum": 20,
+     "bewertung": 3,
+     "analysten": 25,
+     "themenbezug": 25,
+     "total": 73
+    },
+    "ch": false,
+    "w52": [
+     31.9,
+     76.8
+    ],
+    "heat": 5,
+    "below": 56,
+    "date": "2026-11-20",
+    "price": 33.95,
+    "cur": "USD",
+    "rating": "Strong Buy",
+    "analysts": 19,
+    "target": 65.94,
+    "low": 40.0,
+    "high": 100.0,
+    "upside": 94.23,
+    "sb": 14,
+    "buy": 5,
+    "hold": 0,
+    "sell": 0,
+    "revG": 69.59,
+    "revG2": 49.0,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "lynas",
+    "name": "Lynas Rare Earths",
+    "tick": "LYC · Sydney",
+    "role": "Grösster Förderer seltener Erden ausserhalb Chinas",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/quote/asx/LYC/forecast/",
+    "s": {
+     "wachstum": 11,
+     "bewertung": 23,
+     "analysten": 12,
+     "themenbezug": 25,
+     "total": 71
+    },
+    "ch": false,
+    "w52": [
+     10.69,
+     22.37
+    ],
+    "heat": 34,
+    "below": 34,
+    "date": "2026-09-23",
+    "price": 14.67,
+    "cur": "AUD",
+    "rating": "Buy",
+    "analysts": 14,
+    "target": 17.93,
+    "low": 9.5,
+    "high": 22.5,
+    "upside": 22.22,
+    "sb": 6,
+    "buy": 2,
+    "hold": 3,
+    "sell": 3,
+    "revG": 68.81,
+    "revG2": 25.95,
+    "epsG": 156.11,
+    "epsG2": 45.66,
+    "fpe": 31.08
+   },
+   {
+    "id": "freeport",
+    "name": "Freeport-McMoRan",
+    "tick": "FCX · NYSE",
+    "role": "Kupfer und Gold",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/fcx/forecast/",
+    "s": {
+     "wachstum": 9,
+     "bewertung": 25,
+     "analysten": 17,
+     "themenbezug": 20,
+     "total": 71
+    },
+    "ch": false,
+    "w52": [
+     43.66,
+     80.24
+    ],
+    "heat": 43,
+    "below": 26,
+    "date": "2026-11-13",
+    "price": 59.24,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 23,
+    "target": 78.22,
+    "low": 33.0,
+    "high": 90.0,
+    "upside": 32.04,
+    "sb": 12,
+    "buy": 6,
+    "hold": 4,
+    "sell": 1,
+    "revG": 15.43,
+    "revG2": 21.88,
+    "epsG": 77.53,
+    "epsG2": 34.37,
+    "fpe": 18.85
+   },
+   {
+    "id": "albemarle",
+    "name": "Albemarle",
+    "tick": "ALB · NYSE",
+    "role": "Grösster Lithiumproduzent",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/alb/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 3,
+     "analysten": 19,
+     "themenbezug": 25,
+     "total": 48
+    },
+    "ch": false,
+    "w52": [
+     79.38,
+     221.0
+    ],
+    "heat": 10,
+    "below": 58,
+    "date": "2026-10-23",
+    "price": 93.67,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 23,
+    "target": 156.35,
+    "low": 83.28,
+    "high": 211.0,
+    "upside": 66.92,
+    "sb": 12,
+    "buy": 2,
+    "hold": 9,
+    "sell": 0,
+    "revG": 18.11,
+    "revG2": 1.55,
+    "epsG": null,
+    "epsG2": -4.36,
+    "fpe": 8.29
+   },
+   {
+    "id": "sqm",
+    "name": "SQM",
+    "tick": "SQM · NYSE",
+    "role": "Lithium und Dünger aus Chile",
+    "purity": 4,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/sqm/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 16,
+     "themenbezug": 20,
+     "total": 39
+    },
+    "ch": false,
+    "w52": [
+     41.94,
+     98.0
+    ],
+    "heat": 27,
+    "below": 42,
+    "date": "2026-10-23",
+    "price": 57.14,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 18,
+    "target": 82.89,
+    "low": 44.35,
+    "high": 110.0,
+    "upside": 45.06,
+    "sb": 6,
+    "buy": 4,
+    "hold": 7,
+    "sell": 1,
+    "revG": 80.37,
+    "revG2": -3.63,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "antofagasta",
+    "name": "Antofagasta",
+    "tick": "ANTO · London",
+    "role": "Reiner Kupferförderer in Chile",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/lon/ANTO/forecast/",
+    "s": {
+     "wachstum": 3,
+     "bewertung": 0,
+     "analysten": 5,
+     "themenbezug": 25,
+     "total": 33
+    },
+    "ch": false,
+    "w52": [
+     2496.0,
+     4475.0
+    ],
+    "heat": 65,
+    "below": 15,
+    "date": "2026-09-22",
+    "price": 3784.0,
+    "cur": "GBX",
+    "rating": "Hold",
+    "analysts": 22,
+    "target": 3897.0,
+    "low": 2577.0,
+    "high": 4752.0,
+    "upside": 2.98,
+    "sb": 4,
+    "buy": 2,
+    "hold": 11,
+    "sell": 5,
+    "revG": 17.53,
+    "revG2": 8.23,
+    "epsG": 48.58,
+    "epsG2": 5.5,
+    "fpe": 26.3
+   },
+   {
+    "id": "glencore",
+    "name": "Glencore",
+    "tick": "GLEN · London",
+    "role": "Rohstoffhandel, Kupfer, Kobalt, Kohle",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/lon/GLEN/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 13,
+     "themenbezug": 15,
+     "total": 31
+    },
+    "ch": true,
+    "w52": [
+     332.2,
+     707.2
+    ],
+    "heat": 62,
+    "below": 20,
+    "date": "2026-09-18",
+    "price": 565.0,
+    "cur": "GBX",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 636.0,
+    "low": 484.0,
+    "high": 787.0,
+    "upside": 12.49,
+    "sb": 11,
+    "buy": 4,
+    "hold": 4,
+    "sell": 1,
+    "revG": 31.21,
+    "revG2": -12.08,
+    "epsG": 197.66,
+    "epsG2": -1.15,
+    "fpe": 12.68
+   },
+   {
+    "id": "teck",
+    "name": "Teck Resources",
+    "tick": "TECK · NYSE",
+    "role": "Kupfer und Zink aus Kanada und Chile",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/teck/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 3,
+     "analysten": 6,
+     "themenbezug": 20,
+     "total": 30
+    },
+    "ch": false,
+    "w52": [
+     38.0,
+     72.56
+    ],
+    "heat": 74,
+    "below": 13,
+    "date": "2026-10-19",
+    "price": 63.48,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 17,
+    "target": 56.86,
+    "low": 40.82,
+    "high": 77.34,
+    "upside": -10.43,
+    "sb": 6,
+    "buy": 1,
+    "hold": 6,
+    "sell": 4,
+    "revG": 41.13,
+    "revG2": 1.88,
+    "epsG": 97.94,
+    "epsG2": -11.0,
+    "fpe": 14.63
+   },
+   {
+    "id": "southern",
+    "name": "Southern Copper",
+    "tick": "SCCO · NYSE",
+    "role": "Kupfer aus Peru und Mexiko, grösste Reserven",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/scco/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 1,
+     "themenbezug": 25,
+     "total": 29
+    },
+    "ch": false,
+    "w52": [
+     115.69,
+     220.78
+    ],
+    "heat": 66,
+    "below": 16,
+    "date": "2026-10-23",
+    "price": 185.01,
+    "cur": "USD",
+    "rating": "Sell",
+    "analysts": 18,
+    "target": 178.19,
+    "low": 139.43,
+    "high": 275.0,
+    "upside": -3.69,
+    "sb": 1,
+    "buy": 0,
+    "hold": 6,
+    "sell": 11,
+    "revG": 29.53,
+    "revG2": -3.77,
+    "epsG": 57.14,
+    "epsG2": -5.04,
+    "fpe": 23.16
+   },
+   {
+    "id": "rio",
+    "name": "Rio Tinto",
+    "tick": "RIO · London",
+    "role": "Eisenerz, Kupfer, Aluminium, Lithium",
+    "purity": 3,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/lon/RIO/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 3,
+     "analysten": 9,
+     "themenbezug": 15,
+     "total": 28
+    },
+    "ch": false,
+    "w52": [
+     5159.0,
+     9117.0
+    ],
+    "heat": 27,
+    "below": 32,
+    "date": "2026-10-23",
+    "price": 6231.0,
+    "cur": "GBX",
+    "rating": "Buy",
+    "analysts": 21,
+    "target": 7530.0,
+    "low": 6186.0,
+    "high": 8718.0,
+    "upside": 20.85,
+    "sb": 7,
+    "buy": 1,
+    "hold": 12,
+    "sell": 1,
+    "revG": 9.31,
+    "revG2": 2.19,
+    "epsG": 22.0,
+    "epsG2": -0.26,
+    "fpe": 10.21
+   }
+  ],
+  "chNote": "Glencore hat den Sitz in Baar, ist aber in London kotiert und rechnet in Dollar. Der Konzern verdient viel am Handel und an der Kohle, nicht nur an Zukunftsmetallen.",
+  "cool": [
+   "albemarle",
+   "sqm",
+   "rio"
+  ],
+  "top3": [
+   {
+    "id": "cameco",
+    "why": "19 von 21 Analysten raten zum Kauf, das mittlere Kursziel liegt 72 % über dem Kurs; erwartetes KGV 87 bei 117 % Gewinnwachstum. Gegenargument: Der Gewinnsprung von 117 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
+   },
+   {
+    "id": "mp",
+    "why": "19 von 19 Analysten raten zum Kauf, das mittlere Kursziel liegt 94 % über dem Kurs; der Umsatz soll im nächsten Jahr um 49 % wachsen. Gegenargument: Das Risiko ist sehr hoch eingestuft, der Kurs kann sich schnell halbieren."
+   },
+   {
+    "id": "lynas",
+    "why": "Erwartetes KGV 31 bei 46 % Gewinnwachstum; das Geschäft hängt fast ganz am Thema. Gegenargument: Das Risiko ist hoch eingestuft, der Kurs kann sich schnell halbieren."
+   }
+  ]
+ }
+}

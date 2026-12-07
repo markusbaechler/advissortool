@@ -1,0 +1,647 @@
+{
+ "id": "ernaehrung",
+ "title": "Ernährungssicherheit",
+ "asOf": "2026-12-07",
+ "hero": {
+  "lines": [
+   "645 Millionen Menschen",
+   "hungern."
+  ],
+  "text": "Die Welt muss mehr Menschen ernähren, mit teurerem Dünger und unsichererem Wetter. Verdient wird an Maschinen, Dünger und Handel."
+ },
+ "problem": {
+  "stats": [
+   [
+    "645 Mio.",
+    "Menschen litten 2025 an Hunger, 7.8 % der Weltbevölkerung"
+   ],
+   [
+    "2.69 Mrd.",
+    "Menschen können sich keine gesunde Ernährung leisten"
+   ],
+   [
+    "4.28 Dollar",
+    "kostet eine gesunde Ernährung pro Tag, nach 3.44 im Jahr 2021"
+   ]
+  ],
+  "sources": [
+   "fao"
+  ],
+  "view": "Der Hunger geht zurück, das dritte Jahr in Folge. Das Anlagethema ist deshalb nicht «immer mehr Hunger», sondern «teurere Produktion»: Energie- und Düngerpreise treiben die Kosten. Agrartitel sind stark zyklisch und hängen an den Getreidepreisen."
+ },
+ "timeline": {
+  "items": [
+   [
+    "2022 bis 2025",
+    "Der Anteil der Hungernden fällt von 8.6 auf 7.8 % der Weltbevölkerung."
+   ],
+   [
+    "Juli 2026",
+    "UNO-Bericht: Höhere Energie- und Düngerpreise wegen des Konflikts im Nahen Osten treiben die Lebensmittelpreise."
+   ],
+   [
+    "2030",
+    "Prognose: Noch rund 510 bis 520 Millionen Menschen werden hungern."
+   ]
+  ],
+  "sources": [
+   "fao"
+  ]
+ },
+ "lanes": [
+  {
+   "name": "Landmaschinen",
+   "desc": "Mehr Ertrag pro Hektar durch Technik.",
+   "ideas": [
+    "deere",
+    "agco",
+    "kubota",
+    "lindsay",
+    "bucher"
+   ]
+  },
+  {
+   "name": "Dünger",
+   "desc": "Stickstoff, Kali, Phosphat.",
+   "ideas": [
+    "nutrien",
+    "cf",
+    "mosaic",
+    "yara"
+   ]
+  },
+  {
+   "name": "Handel und Verarbeitung",
+   "desc": "Vom Feld zur Fabrik.",
+   "ideas": [
+    "adm",
+    "bunge",
+    "nestle"
+   ]
+  }
+ ],
+ "hype": {
+  "lead": "Kein Hype. Das Thema ist seit Jahren unbeliebt, weil die Gewinne mit den Getreidepreisen schwanken.",
+  "parts": [
+   [
+    "Die zehn Titel im Schnitt",
+    41,
+    "Die zehn Titel stehen im Schnitt bei 41 % ihres Jahresbands (0 = Jahrestief, 100 = Jahreshoch). 6 von 10 liegen mehr als 20 % unter ihrem Jahreshoch."
+   ]
+  ],
+  "note": "Der Zeiger ist hier gerechnet, nicht geschätzt: Er zeigt, wo die Kurse in ihrem Jahresband stehen. Über die Bewertung sagt er nichts."
+ },
+ "ways": {
+  "items": [
+   [
+    "Die drei Besten der Rangliste",
+    "Höchste Punktzahl aus Wachstum, Bewertung, Analysten und Themenbezug.",
+    "Mosaic, Bunge, AGCO"
+   ],
+   [
+    "Die Ruhigen",
+    "Tiefes Risiko, dafür weniger Kurspotenzial.",
+    "Kubota, Archer-Daniels-Midland"
+   ],
+   [
+    "Der Schweizer Weg",
+    "In Franken, an der SIX oder mit Sitz in der Schweiz.",
+    "Bucher Industries, Nestlé"
+   ]
+  ],
+  "note": "Ein Themenfonds wäre ein vierter Weg. Ich habe für dieses Thema keinen geprüft, deshalb nenne ich keinen. Die Steckbriefe dieses Themas zeigen Kennzahlen, aber noch kein von Hand geschriebenes Dafür und Dagegen."
+ },
+ "news": [
+  {
+   "title": "Hunger geht zurück, bleibt aber ungleich verteilt",
+   "kind": "fakt",
+   "text": "Laut UNO-Bericht hungerten 2025 rund 645 Millionen Menschen, 14 Millionen weniger als im Vorjahr. In Afrika ist es jeder Fünfte.",
+   "source": "fao"
+  }
+ ],
+ "ideas": {},
+ "sources": {
+  "fao": [
+   "FAO und weitere UNO-Organisationen, Bericht SOFI 2026 vom 21. Juli 2026",
+   "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en"
+  ]
+ },
+ "ranking": {
+  "asOf": "2026-12-07",
+  "note": "Düngerhersteller wirken derzeit sehr günstig, weil die Preise hoch sind. Analysten erwarten sinkende Gewinne. Ein tiefes KGV ist hier ein Warnsignal, kein Kaufsignal.",
+  "stocks": [
+   {
+    "id": "mosaic",
+    "name": "Mosaic",
+    "tick": "MOS · NYSE",
+    "role": "Phosphat und Kali",
+    "purity": 5,
+    "risk": "hoch",
+    "url": "https://stockanalysis.com/stocks/mos/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 25,
+     "analysten": 14,
+     "themenbezug": 25,
+     "total": 66
+    },
+    "ch": false,
+    "w52": [
+     16.99,
+     32.25
+    ],
+    "heat": 6,
+    "below": 44,
+    "date": "2026-10-19",
+    "price": 17.92,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 20,
+    "target": 26.27,
+    "low": 17.0,
+    "high": 35.0,
+    "upside": 46.6,
+    "sb": 6,
+    "buy": 2,
+    "hold": 10,
+    "sell": 2,
+    "revG": 0.83,
+    "revG2": 5.3,
+    "epsG": -83.92,
+    "epsG2": 317.45,
+    "fpe": 49.09
+   },
+   {
+    "id": "bunge",
+    "name": "Bunge",
+    "tick": "BG · NYSE",
+    "role": "Ölsaaten und Getreidehandel",
+    "purity": 4,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/bg/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 24,
+     "analysten": 19,
+     "themenbezug": 20,
+     "total": 64
+    },
+    "ch": false,
+    "w52": [
+     88.24,
+     134.87
+    ],
+    "heat": 38,
+    "below": 21,
+    "date": "2026-10-16",
+    "price": 106.14,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 9,
+    "target": 140.56,
+    "low": 116.0,
+    "high": 155.0,
+    "upside": 32.43,
+    "sb": 5,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "revG": 30.44,
+    "revG2": 2.72,
+    "epsG": 25.68,
+    "epsG2": 18.02,
+    "fpe": 11.16
+   },
+   {
+    "id": "agco",
+    "name": "AGCO",
+    "tick": "AGCO · NYSE",
+    "role": "Landmaschinen (Fendt, Massey Ferguson)",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/agco/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 24,
+     "analysten": 10,
+     "themenbezug": 25,
+     "total": 61
+    },
+    "ch": false,
+    "w52": [
+     98.22,
+     143.78
+    ],
+    "heat": 14,
+    "below": 27,
+    "date": "2026-10-20",
+    "price": 104.65,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 16,
+    "target": 125.33,
+    "low": 97.0,
+    "high": 151.0,
+    "upside": 19.76,
+    "sb": 5,
+    "buy": 2,
+    "hold": 7,
+    "sell": 2,
+    "revG": 0.97,
+    "revG2": 5.24,
+    "epsG": 5.95,
+    "epsG2": 33.31,
+    "fpe": 18.71
+   },
+   {
+    "id": "deere",
+    "name": "Deere",
+    "tick": "DE · NYSE",
+    "role": "Grösster Landmaschinenhersteller",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/de/forecast/",
+    "s": {
+     "wachstum": 4,
+     "bewertung": 16,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 56
+    },
+    "ch": false,
+    "w52": [
+     454.5,
+     721.22
+    ],
+    "heat": 70,
+    "below": 11,
+    "date": "2026-10-26",
+    "price": 641.25,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 25,
+    "target": 694.01,
+    "low": 500.0,
+    "high": 813.18,
+    "upside": 8.23,
+    "sb": 11,
+    "buy": 5,
+    "hold": 9,
+    "sell": 0,
+    "revG": -9.88,
+    "revG2": 8.56,
+    "epsG": -2.17,
+    "epsG2": 25.85,
+    "fpe": 35.43
+   },
+   {
+    "id": "lindsay",
+    "name": "Lindsay",
+    "tick": "LNN · NYSE",
+    "role": "Bewässerungsanlagen",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/lnn/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 14,
+     "analysten": 5,
+     "themenbezug": 25,
+     "total": 45
+    },
+    "ch": false,
+    "w52": [
+     97.27,
+     148.0
+    ],
+    "heat": 33,
+    "below": 23,
+    "date": "2026-09-25",
+    "price": 114.25,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 4,
+    "target": 123.0,
+    "low": 121.0,
+    "high": 125.0,
+    "upside": 7.66,
+    "sb": 1,
+    "buy": 0,
+    "hold": 3,
+    "sell": 0,
+    "revG": -7.65,
+    "revG2": 2.56,
+    "epsG": -23.56,
+    "epsG2": 13.46,
+    "fpe": 22.05
+   },
+   {
+    "id": "kubota",
+    "name": "Kubota",
+    "tick": "6326 · Tokio",
+    "role": "Kleintraktoren und Baumaschinen",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/tyo/6326/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 3,
+     "analysten": 12,
+     "themenbezug": 20,
+     "total": 37
+    },
+    "ch": false,
+    "w52": [
+     1999.5,
+     3268.0
+    ],
+    "heat": 59,
+    "below": 16,
+    "date": "2026-09-18",
+    "price": 2749.5,
+    "cur": "JPY",
+    "rating": "Buy",
+    "analysts": 10,
+    "target": 3200.0,
+    "low": 2250.0,
+    "high": 4040.0,
+    "upside": 16.38,
+    "sb": 3,
+    "buy": 3,
+    "hold": 4,
+    "sell": 0,
+    "revG": 9.09,
+    "revG2": 4.28,
+    "epsG": null,
+    "epsG2": null,
+    "fpe": null
+   },
+   {
+    "id": "nutrien",
+    "name": "Nutrien",
+    "tick": "NTR · NYSE",
+    "role": "Grösster Kaliproduzent, eigener Agrarhandel",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/ntr/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 0,
+     "analysten": 11,
+     "themenbezug": 25,
+     "total": 36
+    },
+    "ch": false,
+    "w52": [
+     54.52,
+     85.36
+    ],
+    "heat": 48,
+    "below": 19,
+    "date": "2026-10-19",
+    "price": 69.44,
+    "cur": "USD",
+    "rating": "Buy",
+    "analysts": 25,
+    "target": 77.19,
+    "low": 59.0,
+    "high": 90.0,
+    "upside": 11.16,
+    "sb": 8,
+    "buy": 7,
+    "hold": 8,
+    "sell": 2,
+    "revG": 6.7,
+    "revG2": -0.71,
+    "epsG": 9.19,
+    "epsG2": 1.91,
+    "fpe": 13.95
+   },
+   {
+    "id": "cf",
+    "name": "CF Industries",
+    "tick": "CF · NYSE",
+    "role": "Stickstoffdünger aus günstigem US-Gas",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/stocks/cf/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 6,
+     "themenbezug": 25,
+     "total": 34
+    },
+    "ch": false,
+    "w52": [
+     75.42,
+     141.96
+    ],
+    "heat": 66,
+    "below": 16,
+    "date": "2026-11-27",
+    "price": 119.5,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 22,
+    "target": 130.09,
+    "low": 105.0,
+    "high": 195.72,
+    "upside": 8.86,
+    "sb": 3,
+    "buy": 3,
+    "hold": 13,
+    "sell": 3,
+    "revG": 14.18,
+    "revG2": -7.61,
+    "epsG": 56.64,
+    "epsG2": -20.49,
+    "fpe": 7.99
+   },
+   {
+    "id": "yara",
+    "name": "Yara",
+    "tick": "YAR · Oslo",
+    "role": "Stickstoffdünger aus Europa",
+    "purity": 5,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/osl/YAR/forecast/",
+    "s": {
+     "wachstum": 0,
+     "bewertung": 3,
+     "analysten": 4,
+     "themenbezug": 25,
+     "total": 32
+    },
+    "ch": false,
+    "w52": [
+     353.4,
+     599.4
+    ],
+    "heat": 44,
+    "below": 23,
+    "date": "2026-09-17",
+    "price": 460.7,
+    "cur": "NOK",
+    "rating": "Hold",
+    "analysts": 19,
+    "target": 474.47,
+    "low": 380.0,
+    "high": 580.0,
+    "upside": 2.99,
+    "sb": 3,
+    "buy": 2,
+    "hold": 9,
+    "sell": 5,
+    "revG": 9.67,
+    "revG2": -3.63,
+    "epsG": 39.84,
+    "epsG2": -21.37,
+    "fpe": 7.96
+   },
+   {
+    "id": "bucher",
+    "name": "Bucher Industries",
+    "tick": "BUCN · SIX",
+    "role": "Landmaschinen (Kuhn) und Kommunalfahrzeuge",
+    "purity": 3,
+    "risk": "mittel",
+    "url": "https://stockanalysis.com/quote/swx/BUCN/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 15,
+     "analysten": 0,
+     "themenbezug": 15,
+     "total": 31
+    },
+    "ch": true,
+    "w52": [
+     299.5,
+     391.5
+    ],
+    "heat": 32,
+    "below": 16,
+    "date": "2026-10-23",
+    "price": 329.0,
+    "cur": "CHF",
+    "rating": "Hold",
+    "analysts": 6,
+    "target": 336.33,
+    "low": 325.0,
+    "high": 360.0,
+    "upside": 2.23,
+    "sb": 0,
+    "buy": 0,
+    "hold": 6,
+    "sell": 0,
+    "revG": -2.76,
+    "revG2": 3.59,
+    "epsG": -24.31,
+    "epsG2": 12.14,
+    "fpe": 18.72
+   },
+   {
+    "id": "adm",
+    "name": "Archer-Daniels-Midland",
+    "tick": "ADM · NYSE",
+    "role": "Getreidehandel und Verarbeitung",
+    "purity": 4,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/stocks/adm/forecast/",
+    "s": {
+     "wachstum": 2,
+     "bewertung": 0,
+     "analysten": 4,
+     "themenbezug": 20,
+     "total": 26
+    },
+    "ch": false,
+    "w52": [
+     57.17,
+     88.75
+    ],
+    "heat": 28,
+    "below": 26,
+    "date": "2026-12-04",
+    "price": 66.02,
+    "cur": "USD",
+    "rating": "Hold",
+    "analysts": 11,
+    "target": 77.2,
+    "low": 60.0,
+    "high": 95.0,
+    "upside": 16.93,
+    "sb": 1,
+    "buy": 0,
+    "hold": 10,
+    "sell": 0,
+    "revG": 7.94,
+    "revG2": 4.09,
+    "epsG": 61.36,
+    "epsG2": 1.47,
+    "fpe": 11.93
+   },
+   {
+    "id": "nestle",
+    "name": "Nestlé",
+    "tick": "NESN · SIX",
+    "role": "Grösster Nahrungsmittelkonzern der Welt",
+    "purity": 2,
+    "risk": "tief",
+    "url": "https://stockanalysis.com/quote/swx/NESN/forecast/",
+    "s": {
+     "wachstum": 1,
+     "bewertung": 0,
+     "analysten": 8,
+     "themenbezug": 10,
+     "total": 19
+    },
+    "ch": true,
+    "w52": [
+     70.29,
+     87.72
+    ],
+    "heat": 97,
+    "below": 1,
+    "date": "2026-12-03",
+    "price": 87.27,
+    "cur": "CHF",
+    "rating": "Buy",
+    "analysts": 22,
+    "target": 89.21,
+    "low": 72.0,
+    "high": 100.0,
+    "upside": 2.22,
+    "sb": 9,
+    "buy": 2,
+    "hold": 10,
+    "sell": 1,
+    "revG": 0.58,
+    "revG2": 2.54,
+    "epsG": 2.33,
+    "epsG2": 5.64,
+    "fpe": 19.3
+   }
+  ],
+  "chNote": "Nestlé ist der grösste Nahrungsmittelkonzern der Welt, aber kein Agrartitel. Bucher Industries baut Landmaschinen (Kuhn). Syngenta, der Basler Saatgut- und Pflanzenschutzkonzern, gehört einem chinesischen Staatskonzern und ist nicht kotiert. Diese Angabe stammt aus meinem Wissensstand.",
+  "cool": [
+   "lindsay",
+   "bucher",
+   "adm"
+  ],
+  "top3": [
+   {
+    "id": "mosaic",
+    "why": "Erwartetes KGV 49 bei 317 % Gewinnwachstum; das Geschäft hängt fast ganz am Thema. Gegenargument: Der Gewinnsprung von 317 % kommt von einem sehr tiefen Vorjahr. Das lässt die Bewertung günstiger aussehen, als sie ist."
+   },
+   {
+    "id": "bunge",
+    "why": "Erwartetes KGV 11 bei 18 % Gewinnwachstum; 8 von 9 Analysten raten zum Kauf, das mittlere Kursziel liegt 32 % über dem Kurs. Gegenargument: Die Zahlen sind Schätzungen von Analysten, keine Ergebnisse. Bilanz und Schulden sind hier nicht geprüft."
+   },
+   {
+    "id": "agco",
+    "why": "Erwartetes KGV 19 bei 33 % Gewinnwachstum; das Geschäft hängt fast ganz am Thema. Gegenargument: Der Kurs liegt 27 % unter dem Jahreshoch. Der Markt sieht ein Problem, das du kennen solltest, bevor du kaufst."
+   }
+  ]
+ }
+}
