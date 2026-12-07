@@ -70,6 +70,41 @@
     if (up) toast(`Neue Stufe: ${g.name}`, true); else if (fresh.length) toast(`Abzeichen: ${g.badges.find((b) => b.id === fresh[0]).name}`, true);
   }
 
+  /* ---------- Drei Räume: Inspirieren, Investieren, Kontrollieren ---------- */
+  const cut = (html, ...ids) => { const t = document.createElement('template'); t.innerHTML = html; return ids.map((id) => { const e = t.content.getElementById(id); return e ? e.outerHTML : ''; }).join('').replace(/<h2>\d+\.\s*/g, '<h2>'); };
+  function nextStep() { const d = decision(); return `<div class="next"><div><span>Dein nächster Schritt</span><b>${esc(d[0])}</b><small>${esc(d[1])}</small></div>${d[2] ? `<button class="btn pri sm" data-go="${d[2]}">Los</button>` : '<span class="lamp g" style="margin:0"></span>'}</div>`; }
+  const themeHeat = (d) => { const hs = ((d.ranking || {}).stocks || []).filter((x) => !x.ch && x.heat != null); if (!hs.length) return null; const a = hs.reduce((q, x) => q + x.heat, 0) / hs.length; return a < 35 ? ['abgekühlt', 'g'] : a < 65 ? ['mittendrin', 'y'] : ['heiss gelaufen', 'r']; };
+  function inspire() {
+    const ready = index.themes.filter((t) => t.id && dossiers[t.id]), lead = ready[0] && dossiers[ready[0].id];
+    const lists = ready.map((t) => (dossiers[t.id].news || []).map((n) => ({ ...n, d: dossiers[t.id] })));
+    const news = []; for (let i = 0; news.length < 3 && lists.some((l) => l[i]); i++) lists.forEach((l) => { if (l[i] && news.length < 3) news.push(l[i]); });
+    const lamp = (l) => (l >= 75 ? 'r' : l >= 50 ? 'y' : 'g');
+    return `${nextStep()}${lead ? `<div class="hero"><div class="kicker">Inspirieren</div><h1>${lead.hero.lines.map(esc).join('<br>')}</h1><p>${esc(lead.hero.text)}</p><button class="btn pri" data-go="thema-${esc(lead.id)}">Thema entdecken</button></div>` : ''}
+    <section class="block"><h2>Die Lage in vier Zeigern</h2><div class="lage4">${fund.lage.map((l) => `<div class="card"><span class="lamp ${lamp(l.level)}"></span><b>${esc(l.name)}</b><div class="sub">${esc(l.verdict)}</div></div>`).join('')}</div><details class="fach"><summary>Die Fakten dahinter</summary>${cut(fundament(), 'f2').replace(/<h2>.*?<\/h2>/, '')}</details></section>
+    <section class="block"><h2>Themen</h2><p class="lead">Jede Karte ist eine Geschichte: das Problem, warum jetzt, wer es löst.</p><div class="grid">${ready.map((t) => { const d = dossiers[t.id], h = themeHeat(d); return `<div class="card tcard" data-go="thema-${esc(t.id)}"><h3>${esc(t.title)}</h3><div class="sub">${esc(t.teaser)}</div><div class="st">${h ? `<span class="lamp ${h[1]}"></span>Kurse ${h[0]}` : ''}${(state.seen || {})[t.id] ? ' · gelesen' : ''}</div></div>`; }).join('')}</div><p class="sub">Die Ampel zeigt, wo die Kurse der zehn Titel in ihrem Jahresband stehen. Grün heisst abgekühlt, rot heiss gelaufen.</p></section>
+    ${news.length ? `<section class="block"><h2>Neu</h2><div class="three">${news.map((n, i) => `<div class="card"><div class="num">${i + 1}</div><div><b>${esc(n.title)}</b> ${KIND[n.kind] || ''}<div class="sub">${esc(n.text)} ${n.source ? src(n.d, n.source) : ''} <span class="pill">${esc(n.d.title)}</span></div></div></div>`).join('')}</div></section>` : ''}
+    ${gameCard()}`;
+  }
+  const STEPS = [['auswaehlen', 'Auswählen', 'Welche Titel kommen in Frage?'], ['merken', 'Merken', 'Was behalte ich im Auge?'], ['aufteilen', 'Aufteilen', 'Wie viel wohin?'], ['einsteigen', 'Einsteigen', 'Wann und in welchen Raten?']];
+  function invest(step) {
+    const g = genius(), nW = picksOf('watch').length, nV = picksOf('vor').length;
+    const sum = { auswaehlen: `${Object.values(dossiers).reduce((a, d) => a + ((d.ranking || {}).stocks || []).length, 0)} Titel`, merken: `${nW + nV} gemerkt`, aufteilen: `${g.core + g.sat} % Aktien`, einsteigen: `${g.months} Monatsraten` };
+    const sel = state.selTheme && dossiers[state.selTheme] ? state.selTheme : '';
+    const body = {
+      auswaehlen: () => `<label class="field" style="margin-bottom:14px">Thema<select data-seltheme><option value="">Alle Themen</option>${Object.values(dossiers).map((d) => `<option value="${esc(d.id)}"${sel === d.id ? ' selected' : ''}>${esc(d.title)}</option>`).join('')}</select></label>${sel ? rankBlock(sel, dossiers[sel]).replace(/<h2>\d+\.\s*/g, '<h2>') + `<p><button class="btn" data-go="thema-${esc(sel)}">Die Geschichte zum Thema</button></p>` : vergleich().replace(/<div class="kicker">.*?<\/p>/s, '<p class="lead">Alle Themen nebeneinander. Tippe auf einen Titel für den Steckbrief, dort merkst du ihn vor.</p>').replace(/<p style="margin-top:16px">.*?<\/p>$/s, '')}`,
+      merken: () => wetten('merken'),
+      aufteilen: () => `${cut(fundament(), 'f1', 'f3', 'f4')}<section class="block"><div class="card dec"><h2 style="margin-top:0">Was bedeutet diese Aufteilung?</h2><p class="sub">Der Simulator zeigt, wohin sie in 20 Jahren führen kann und wie sie durch die Krisen seit 1996 gekommen wäre.</p><button class="btn pri" data-go="simulator">Simulator öffnen</button></div></section><details class="fach"><summary>Stresstest und Rückkehrzeit</summary>${cut(fundament(), 'f5')}</details>`,
+      einsteigen: () => `${cut(fundament(), 'f6')}${nV ? `<section class="block"><div class="card dec"><b>${nV} Titel in Bedenkzeit.</b><p class="sub">Bestätigen kannst du im Schritt Merken, sobald die 48 Stunden um sind.</p><button class="btn sm" data-go="investieren-merken">Zu den Vorgemerkten</button></div></section>` : ''}<p class="sub">Gekauft wird von dir selbst bei Saxo. Die App löst keine Aufträge aus. Ob ein Titel bei Saxo handelbar ist, ist nicht geprüft.</p>`,
+    };
+    const cur = STEPS.find((x) => x[0] === step) || STEPS[0];
+    return `${nextStep()}<div class="kicker">Investieren</div><h1>${cur[2]}</h1><div class="steps">${STEPS.map(([k, l], i) => `<button class="${k === cur[0] ? 'on' : ''}" data-go="investieren-${k}"><i>${i + 1}</i><b>${l}</b><small>${sum[k]}</small></button>`).join('')}</div>${body[cur[0]]()}`;
+  }
+  function control(tab) {
+    const bal = tab === 'balancing', B = BUCKETS, tot = total();
+    const over = `${wetten('wache')}${cut(cockpit(), 'c2', 'c5')}<details class="fach"><summary>Rückblick: Wie gut entscheide ich?</summary>${cut(cockpit(), 'c1', 'c4', 'c3')}</details><p><button class="btn" data-go="brief">Monatsbrief lesen</button></p>`;
+    return `${nextStep()}<div class="kicker">Kontrollieren</div><h1>${bal ? 'Bin ich noch im Plan?' : 'Stimmt noch alles?'}</h1><div class="steps two"><button class="${bal ? '' : 'on'}" data-go="kontrollieren"><b>Überwachen</b><small>${picksOf('wette').length} Wetten</small></button><button class="${bal ? 'on' : ''}" data-go="kontrollieren-balancing"><b>Balancing</b><small>${tot ? chf(tot) : 'Depot leer'}</small></button></div>${bal ? cut(fundament(), 'f7') : over}`;
+  }
+
   /* ---------- Entdecken ---------- */
   function radar() {
     const ready = index.themes.filter((t) => t.id && dossiers[t.id]);
@@ -93,13 +128,12 @@
     if (!d) return '<p>Dieses Thema ist noch nicht recherchiert.</p><button class="btn" data-go="radar">Zurück</button>';
     const chip = (i) => `<button class="chip" data-idea="${esc(key(id, i))}">${mark(id, i)}<b>${esc(d.ideas[i].name)}</b><small>${esc(d.ideas[i].tick)}</small></button>`;
     return `<div class="kicker">Thema</div><h1>${esc(d.title)}</h1><p class="asof">Recherchiert mit KI, Stand ${date(d.asOf)}. Quellen sind verlinkt. Keine Anlageempfehlung.</p>
-    <div class="chap"><a href="#k1" data-jump="k1">1 Das Problem</a><a href="#k2" data-jump="k2">2 Warum jetzt</a><a href="#k3" data-jump="k3">3 Wer löst es</a>${d.ranking ? '<a href="#k4" data-jump="k4">4 Top 10</a>' : ''}<a href="#k5" data-jump="k5">5 Hype-Check</a><a href="#k6" data-jump="k6">6 Deine Wette</a></div>
+    <div class="chap"><a href="#k1" data-jump="k1">1 Das Problem</a><a href="#k2" data-jump="k2">2 Warum jetzt</a><a href="#k3" data-jump="k3">3 Wer löst es</a><a href="#k5" data-jump="k5">4 Hype-Check</a></div>
     <section class="block" id="k1"><h2>1. Das Problem</h2><div class="stats">${d.problem.stats.map(([v, l]) => `<div class="card stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div><p class="sub">${KIND.fakt} ${srcs(d, d.problem.sources)}</p><p>${KIND.einschaetzung} ${esc(d.problem.view)}</p></section>
     <section class="block" id="k2"><h2>2. Warum jetzt</h2><div class="tl">${d.timeline.items.map(([w, t]) => `<div><time>${esc(w)}</time>${esc(t)}</div>`).join('')}</div><p class="sub">${KIND.fakt} ${srcs(d, d.timeline.sources)}</p></section>
     <section class="block" id="k3"><h2>3. Wer löst es, und wer verdient daran?</h2><p class="lead">Tippe auf eine Firma für den Steckbrief.</p><div class="lanes">${d.lanes.map((l) => `<div class="lane"><h3>${esc(l.name)}</h3><p>${esc(l.desc)}</p>${l.ideas.map(chip).join('')}${(l.others || []).map(([n, t]) => `<div class="chip off"><b>${esc(n)}</b><small>${esc(t)}</small></div>`).join('')}</div>`).join('')}</div></section>
-    ${rankBlock(id, d)}
-    <section class="block" id="k5"><h2>5. Hype-Check</h2><div class="card"><p style="margin-top:0">${KIND.einschaetzung} <b>${esc(d.hype.lead)}</b></p>${d.hype.parts.map(([n, lvl, t]) => `<h3>${esc(n)}</h3><div class="meter"><i style="left:${+lvl}%"></i></div><div class="meterlab"><span>unbeachtet</span><span>heiss gelaufen</span></div><p class="sub">${esc(t)}</p>`).join('')}<p class="sub" style="margin-bottom:0">${esc(d.hype.note)}</p></div></section>
-    <section class="block" id="k6"><h2>6. Deine Wette</h2><div class="card"><p style="margin-top:0">Wege, auf das Thema zu setzen:</p><table>${d.ways.items.map(([n, t, w]) => `<tr><td><b>${esc(n)}</b><div class="sub">${esc(t)}</div></td><td>${esc(w)}</td></tr>`).join('')}</table><p class="sub">${esc(d.ways.note)}</p><button class="btn pri" data-go="wetten">Zu meinen Wetten</button> <button class="btn" data-go="radar">Zurück zum Radar</button></div>
+    <section class="block" id="k5"><h2>4. Hype-Check</h2><div class="card"><p style="margin-top:0">${KIND.einschaetzung} <b>${esc(d.hype.lead)}</b></p>${d.hype.parts.map(([n, lvl, t]) => `<h3>${esc(n)}</h3><div class="meter"><i style="left:${+lvl}%"></i></div><div class="meterlab"><span>unbeachtet</span><span>heiss gelaufen</span></div><p class="sub">${esc(t)}</p>`).join('')}<p class="sub" style="margin-bottom:0">${esc(d.hype.note)}</p></div></section>
+    <section class="block" id="k6"><div class="card dec"><h2 style="margin-top:0">Überzeugt dich das Thema?</h2><p class="sub">Im nächsten Schritt siehst du die zehn besten Titel dazu, mit Rangliste, Schweizer Firmen und Bewertung.</p><button class="btn pri" data-seltheme-go="${esc(id)}">Titel auswählen</button> <button class="btn" data-go="inspirieren">Zurück</button></div>
     <h3 style="margin-top:22px">Quellen</h3><ul class="src">${Object.keys(d.sources).map((k) => `<li>${src(d, k)}</li>`).join('')}</ul></section>`;
   }
 
@@ -398,7 +432,7 @@
       <h3>Logbuch der Einbrüche</h3><ul class="btlog" id="bt-log"></ul>
       <p class="sub" style="margin-bottom:0">${KIND.fakt} Echte Monatswerte in Franken bis ${monS(hist.asOf)}: ${src(hist, 'sp')}, ${src(hist, 'gold')}, ${src(hist, 'fx')}. ${KIND.einschaetzung} Aktien sind hier US-Aktien als Näherung für Weltaktien, eine frei verfügbare Reihe für den Weltindex habe ich nicht. Monatswerte glätten: Kurze Abstürze wie Corona fielen an einzelnen Tagen tiefer aus. Liquidität ohne Zins, Aufteilung laufend gehalten.</p></div></section>
     <section class="block" id="s4"><h2>4. Rückkehrzeit je Krise</h2><p class="lead">Wie lange es vom Höchststand vor der Krise dauerte, bis der alte Stand wieder erreicht war. Gerechnet in Franken, für deine Eckwerte.</p><div class="grid crg" id="crises"></div><div class="card" style="margin-top:14px"><p id="cr-say" style="margin-top:0"></p><p class="sub" style="margin-bottom:0">«Mit Einzahlungen» heisst: Du hast am Höchststand deinen Startbetrag im Depot und zahlst weiter ein. Zurück bist du, sobald das Depot mehr wert ist als Startbetrag plus alle Einzahlungen. Balken zeigen die Dauer, blasse Balken laufen noch.</p></div>
-      <p style="margin-top:14px"><button class="btn" data-go="fundament">Zum Fundament</button></p></section>`;
+      <p style="margin-top:14px"><button class="btn" data-go="investieren-aufteilen">Zurück zur Aufteilung</button></p></section>`;
   }
 
   /* ---------- Fundament-Genius ---------- */
@@ -544,7 +578,7 @@
   const LAMP = ['<span class="lamp g"></span>These hält', '<span class="lamp y"></span>These wackelt', '<span class="lamp r"></span>These gebrochen'];
 
   /* ---------- Meine Wetten ---------- */
-  function wetten() {
+  function wetten(mode) {
     const bets = picksOf('wette'), vor = picksOf('vor'), wl = picksOf('watch');
     const head = (b) => `<div class="bet"><div><b>${esc(b.idea.name)}</b> ${catPill(b.idea)}<div class="sub">${esc(b.idea.tick)} · ${esc(b.d.title)}${b.p.date ? ' · seit ' + date(b.p.date) : ''}${b.p.price ? ` · Kurs beim Entscheid ${nf(b.p.price, b.p.price < 1000 ? 2 : 0)} ${esc(b.p.cur)}` : ''}${b.p.prob ? ` · Sicherheit ${b.p.prob} %` : ''}</div></div><button class="btn sm" data-idea="${esc(b.k)}">Steckbrief</button></div>`;
     const row = (b) => { const w = watch(b); return `<div class="card" style="margin-bottom:12px">${head(b)}
@@ -554,6 +588,8 @@
     const vrow = (b) => { const ready = Date.now() >= b.p.until; return `<div class="card" style="margin-bottom:12px">${head(b)}<p class="sub" style="margin:10px 0"><b>Mein Pre-Mortem:</b> ${esc(b.p.pre)}</p><p style="margin:0 0 10px">${ready ? '<b>Die Bedenkzeit ist um.</b> Gilt dein Entscheid noch?' : `Bedenkzeit bis <b>${new Date(b.p.until).toLocaleString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</b>.`}</p><button class="btn pri sm" data-confirm="${esc(b.k)}"${ready ? '' : ' disabled'}>Wette bestätigen</button> <button class="btn sm" data-drop="${esc(b.k)}">Verwerfen</button></div>`; };
     const wrow = (b) => `<div class="card" style="margin-bottom:12px">${head(b)}</div>`;
     const used = bets.reduce((a, b) => a + limitPct(b.idea), 0), room = state.targets.sat;
+    if (mode === 'merken') return `${vor.length ? `<section class="block"><h2>Vorgemerkt, in Bedenkzeit</h2>${vor.map(vrow).join('')}</section>` : ''}<section class="block"><h2>Gemerkt</h2>${wl.length ? wl.map(wrow).join('') : '<div class="card"><p style="margin:0">Noch nichts gemerkt. Tippe im Schritt Auswählen bei einem Titel auf «Beobachten».</p></div>'}</section>`;
+    if (mode === 'wache') return bets.length ? `<section class="block"><h2>Stimmen meine Thesen noch?</h2><p class="lead">Jede Wette hat ein Kriterium, wann du falsch liegst. Der Wächter prüft es bei jedem Öffnen.</p>${bets.map(row).join('')}<div class="card"><h3>Dein Rahmen</h3><p class="sub">Wenn du jede Wette bis zur Grenze füllst, bindest du ${used} % deines Vermögens (${chf((basis() * used) / 100)}). Vorgesehen sind ${room} % für eigene Ideen.${used > room ? ' <b style="color:var(--bad)">Das ist mehr als vorgesehen.</b>' : ''}</p><div class="bar"><i style="width:${Math.min(100, (used / room) * 100)}%"></i></div></div></section>` : `<div class="card"><span class="lamp g"></span><b>Nichts zu überwachen.</b><p class="sub" style="margin-bottom:0">Du hast noch keine bestätigte Wette. Sobald du eine hast, prüft der Wächter hier deine Thesen.</p></div>`;
     return `<div class="kicker">Meine Wetten</div><h1>Woran ich glaube</h1><p class="lead">Jede Wette hat ein Kriterium, wann du falsch liegst. Der Thesen-Wächter prüft es bei jedem Öffnen. Gekauft und verkauft wird von dir selbst bei Saxo.</p>
     ${vor.length ? `<section class="block"><h2>Vorgemerkt</h2>${vor.map(vrow).join('')}</section>` : ''}
     ${bets.length ? bets.map(row).join('') + `<div class="card"><h3>Dein Rahmen</h3><p class="sub">Wenn du jede Wette bis zur Grenze füllst, bindest du ${used} % deines Vermögens (${chf((basis() * used) / 100)}). Vorgesehen sind ${room} % für eigene Ideen.${used > room ? ' <b style="color:var(--bad)">Das ist mehr als vorgesehen.</b>' : ''}</p><div class="bar"><i style="width:${Math.min(100, (used / room) * 100)}%"></i></div></div>` : `<div class="card"><p style="margin:0">${vor.length ? 'Noch keine bestätigte Wette.' : 'Noch keine Wette. Lies ein Thema und entscheide bei jeder Firma: Wette, beobachten oder passt nicht.'}</p><p style="margin-bottom:0"><button class="btn pri" data-go="radar">Themen ansehen</button></p></div>`}
@@ -596,13 +632,13 @@
     const b = picksOf('wette').map((r) => ({ r, w: watch(r) })), vor = picksOf('vor').filter((r) => Date.now() >= r.p.until), tot = total();
     const red = b.find((z) => z.w.lvl === 2), yel = b.find((z) => z.w.lvl === 1), due = b.find((z) => z.w.due);
     const gaps = BUCKETS.map(([k, n]) => ({ n, gap: tot ? +state.targets[k] - ((+state.amounts[k] || 0) / tot) * 100 : 0 })).sort((a, c) => Math.abs(c.gap) - Math.abs(a.gap))[0];
-    if (red) return [`Verkaufen oder begründen: ${red.r.idea.name}`, 'Die These gilt als gebrochen. Entweder du verkaufst, oder du schreibst auf, warum sie doch noch gilt.', 'wetten'];
-    if (vor.length) return [`Bestätigen oder verwerfen: ${vor[0].idea.name}`, 'Die Bedenkzeit ist um.', 'wetten'];
-    if (tot && Math.abs(gaps.gap) > 5) return [`Abgleichen: ${gaps.n}`, `${gaps.n} liegt ${nf(Math.abs(gaps.gap), 0)} Prozentpunkte ${gaps.gap > 0 ? 'unter' : 'über'} dem Ziel. Die nächste Einzahlung gehört dorthin.`, 'fundament'];
-    if (yel) return [`Prüfen: ${yel.r.idea.name}`, yel.w.m[0], 'wetten'];
-    if (due) return [`Prüfen: ${due.r.idea.name}`, 'Die letzte Prüfung liegt mehr als 30 Tage zurück. Gilt deine These noch?', 'wetten'];
-    if (!tot) return ['Die erste Rate anlegen', `Dein Depot ist leer. Laut Fundament-Genius gehört die erste von ${genius().months} Monatsraten in den Basisplan.`, 'fundament'];
-    return ['Nichts tun', 'Kein Entscheid ist fällig. Das ist in den meisten Monaten die richtige Antwort.', 'radar'];
+    if (red) return [`Verkaufen oder begründen: ${red.r.idea.name}`, 'Die These gilt als gebrochen. Entweder du verkaufst, oder du schreibst auf, warum sie doch noch gilt.', 'kontrollieren'];
+    if (vor.length) return [`Bestätigen oder verwerfen: ${vor[0].idea.name}`, 'Die Bedenkzeit ist um.', 'investieren-merken'];
+    if (tot && Math.abs(gaps.gap) > 5) return [`Abgleichen: ${gaps.n}`, `${gaps.n} liegt ${nf(Math.abs(gaps.gap), 0)} Prozentpunkte ${gaps.gap > 0 ? 'unter' : 'über'} dem Ziel. Die nächste Einzahlung gehört dorthin.`, 'kontrollieren-balancing'];
+    if (yel) return [`Prüfen: ${yel.r.idea.name}`, yel.w.m[0], 'kontrollieren'];
+    if (due) return [`Prüfen: ${due.r.idea.name}`, 'Die letzte Prüfung liegt mehr als 30 Tage zurück. Gilt deine These noch?', 'kontrollieren'];
+    if (!tot) return ['Die erste Rate anlegen', `Dein Depot ist leer. Laut deinem Plan gehört die erste von ${genius().months} Monatsraten in den Basisplan.`, 'investieren-einsteigen'];
+    return ['Nichts tun', 'Kein Entscheid ist fällig. Das ist in den meisten Monaten die richtige Antwort.', ''];
   }
   function brief() {
     const g = genius(), tot = total(), b = picksOf('wette').map((r) => watch(r)), bad = b.filter((w) => w.lvl > 0).length, dec = decision(), sc = score();
@@ -647,14 +683,16 @@
   }
 
   /* ---------- Steuerung ---------- */
-  function route() { const h = location.hash.slice(1); return h.startsWith('thema-') || ['wetten', 'fundament', 'vergleich', 'cockpit', 'brief', 'simulator'].includes(h) ? h : 'radar'; }
+  const ALIAS = { radar: '', wetten: 'investieren-merken', fundament: 'investieren-aufteilen', cockpit: 'kontrollieren', vergleich: 'investieren-auswaehlen', investieren: 'investieren-auswaehlen' };
+  function route() { let h = location.hash.slice(1); if (h in ALIAS) h = ALIAS[h]; return h.startsWith('thema-') || h.startsWith('investieren-') || h.startsWith('kontrollieren') || ['brief', 'simulator'].includes(h) ? h : 'inspirieren'; }
   function render() {
     if (!render.keep) view.classList.remove('still');
     const r = route();
-    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === (r.startsWith('thema-') || r === 'vergleich' ? 'radar' : r === 'brief' ? 'cockpit' : r)));
+    const room = r.startsWith('investieren') || r === 'simulator' ? 'investieren' : r.startsWith('kontrollieren') || r === 'brief' ? 'kontrollieren' : 'inspirieren';
+    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === room));
     const n = Object.values(state.picks).filter((p) => p.status === 'wette' || p.status === 'vor').length;
     $('#cnt').hidden = !n; $('#cnt').textContent = n;
-    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : { radar, wetten, fundament, vergleich, cockpit, brief: briefPage, simulator }[r]();
+    view.innerHTML = r.startsWith('thema-') ? thema(r.slice(6)) : r.startsWith('investieren-') ? invest(r.slice(12)) : r.startsWith('kontrollieren') ? control(r.slice(14)) : { inspirieren: inspire, brief: briefPage, simulator }[r]();
     btStop(); if (r === 'simulator') { bt.pos = null; simDraw(); }
     labelTables();
     gameCheck();
@@ -670,11 +708,12 @@
       tb.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (th[i] === '#') td.classList.add('num'); else if (i === title) td.classList.add('full'); else if (th[i]) td.dataset.l = th[i]; }));
     });
   }
-  function go(v) { if (route() === v) { render(); } else location.hash = v === 'radar' ? '' : v; window.scrollTo(0, 0); }
+  function go(v) { if (v in ALIAS) v = ALIAS[v]; if (v === 'inspirieren') v = ''; const same = location.hash.slice(1) === v; if (same) render(); else location.hash = v; window.scrollTo(0, 0); }
   function rerender() { const y = window.scrollY; view.classList.add('still'); render.keep = true; render(); render.keep = false; window.scrollTo(0, y); }
   window.addEventListener('hashchange', render);
   document.addEventListener('change', (e) => {
     const ds = e.target.dataset;
+    if ('seltheme' in ds) { state.selTheme = e.target.value; save(); rerender(); return; }
     if ('sortsel' in ds) { sortBy = e.target.value; rerender(); return; }
     if (ds.sim) { save(); return; }
     if ('simfrom' in ds) { state.sim = { ...simS(), from: e.target.value }; save(); btStop(); bt.pos = null; simDraw('past'); return; }
@@ -696,10 +735,11 @@
   let rsT = 0; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if ($('#cv-fut')) simDraw(); }, 120); });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print],[data-btplay],[data-simret],[data-simreset]');
+    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print],[data-btplay],[data-seltheme-go],[data-simret],[data-simreset]');
     if (!t) return;
     const ds = t.dataset;
     if ('btplay' in ds) { btPlay(); return; }
+    if (ds.selthemeGo) { state.selTheme = ds.selthemeGo; save(); go('investieren-auswaehlen'); return; }
     if (ds.simret) { state.sim = { ...simS(), ret: +ds.simret }; save(); simDraw('future'); return; }
     if ('simreset' in ds) { delete state.sim; save(); btStop(); bt.pos = null; simDraw(); return; }
     if (ds.jump) { e.preventDefault(); document.getElementById(ds.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); }

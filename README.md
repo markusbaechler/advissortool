@@ -46,3 +46,7 @@ Auf dem Handy (bis 700 px) werden alle Tabellen der Klasse `rk` zu Karten. Die S
 - Punktzahl neu aus sechs Bausteinen: Wachstum 20, Bewertung 20, Qualität 20, Bilanz 10, Analysten 15, Themenbezug 15. Qualität und Bilanz kommen aus der zweiten Quelle.
 - Zur Laufzeit liest die App `/anlageideen/data/` (gleiche Herkunft auf GitHub Pages): Tageskurse für alle zugeordneten Titel, im Steckbrief Kurschart, Kennzahlen, zweites Kursziel, Bankenänderungen und Meldungen. Fehlt die Quelle, läuft die App mit den gespeicherten Werten weiter.
 - Spielstand (`game()`): Punkte für geöffnete Themen, geschriebene Gegenargumente, abgewartete 48 Stunden, verworfene Ideen, Simulator und Sicherung. Nichts davon belohnt Käufe.
+
+## Aufbau ab Etappe 1 des Gesamtkonzepts
+
+Drei Räume: `#` Inspirieren (`inspire()`), `#investieren-<schritt>` (`invest()`, Schritte auswaehlen, merken, aufteilen, einsteigen), `#kontrollieren[-balancing]` (`control()`). Über jedem Raum steht `nextStep()`. Die Räume setzen sich aus den Abschnitten der früheren Seiten zusammen (`cut(html, ids)`). Alte Adressen (`#wetten`, `#fundament`, `#cockpit`, `#vergleich`) leiten um.

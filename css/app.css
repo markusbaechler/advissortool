@@ -177,3 +177,16 @@ main:not(.still) > * { animation:rise .45s ease both; } main:not(.still) > *:nth
 main:not(.still) .seg i, main:not(.still) .cbar div i, main:not(.still) .abar i { animation:grow .7s ease both; }
 @media (max-width:700px) { nav { background:rgba(255,255,255,.96); } table.rk tr.top { background:#f0f3ff; border-color:#c9d3ff; } table.rk tr { box-shadow:var(--sh); border-color:transparent; } .card.game { grid-template-columns:64px 1fr; } .ring { width:64px; height:64px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+/* Drei Räume */
+nav button { display:inline-flex; align-items:center; gap:8px; } nav button svg { flex:none; }
+.next { display:flex; align-items:center; gap:14px; justify-content:space-between; background:#fff; border-radius:16px; padding:12px 16px; margin-bottom:16px; box-shadow:var(--sh); border-left:5px solid var(--acc); } .next span { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--acc); } .next b { display:block; font-size:17px; } .next small { display:block; color:var(--mute); font-size:13.5px; } .next .btn { flex:none; }
+.lage4 { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); margin-bottom:10px; } .lage4 .card { padding:12px 14px; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 20px; } .steps.two { grid-template-columns:repeat(2,1fr); }
+.steps button { all:unset; box-sizing:border-box; cursor:pointer; background:#fff; border-radius:14px; padding:10px 12px; box-shadow:var(--sh); display:grid; gap:1px; position:relative; min-width:0; border:2px solid transparent; transition:transform .12s ease; } .steps button:active { transform:scale(.97); }
+.steps button.on { border-color:var(--acc); background:linear-gradient(120deg,#eef1ff,#fff); } .steps i { font-style:normal; font-size:12px; font-weight:800; color:#fff; background:var(--mute); width:20px; height:20px; border-radius:50%; display:grid; place-items:center; } .steps button.on i { background:var(--acc); }
+.steps b { font-size:15px; overflow-wrap:anywhere; } .steps small { color:var(--mute); font-size:12.5px; }
+.tcard .st .lamp { margin-right:6px; }
+@media (max-width:700px) { nav { grid-template-columns:repeat(3,1fr); } nav button { flex-direction:column; gap:2px; padding:6px 0; font-size:12px; position:relative; justify-content:center; } nav button.on { background:none; color:var(--acc); } nav .cnt { position:absolute; top:2px; left:calc(50% + 8px); margin:0; } nav button.on .cnt { background:var(--hot); color:#fff; }
+  .steps { grid-template-columns:repeat(4,1fr); gap:6px; } .steps button { padding:8px 6px; justify-items:center; text-align:center; } .steps b { font-size:12.5px; } .steps small { display:none; } .steps.two small { display:block; } .next { padding:10px 12px; } .next b { font-size:15.5px; } }
+@media (max-width:700px) { header { backdrop-filter:none; -webkit-backdrop-filter:none; background:#fff; position:static; } nav { z-index:20; box-shadow:0 -6px 20px rgba(19,26,51,.08); border-top:0; } .chap { top:0; } .steps b { font-size:11.5px; overflow-wrap:normal; } .steps button { padding:8px 2px; } }
+@media (max-width:700px) { nav { background:#fff; } }
