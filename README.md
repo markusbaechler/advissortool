@@ -54,3 +54,7 @@ Drei Räume: `#` Inspirieren (`inspire()`), `#investieren-<schritt>` (`invest()`
 ## Etappe 2: eine Karte je Titel
 
 Jeder Titel hat genau eine Karte (`ideaDialog`) mit fünf Stationen (`STN`, `stationOf`): Entdeckt, Gemerkt, Geprüft, Gekauft, Überwacht. Oben steht ein Urteil in einem Satz (`verdict`). Der Tiefenregler (`depthCtl`, `applyDepth`, `state.depth`) schaltet in der ganzen App zwischen Einfach, Genau und Profi; Inhalte tragen dafür die Klassen `d2` und `d3`. Die Einstiegs-Ampel (`amp`) prüft bei vorgemerkten Titeln vier eigene Regeln.
+
+## Etappe 3: ein Simulator, Ritual, Suche
+
+Der Simulator (`#simulator`) enthält jetzt auch Stresstest, Rückkehrzeit und die fünf Szenarien. Das Monatsritual (`ritual()`, `briefPage()`, `state.ritual`) hat vier Haken und zählt eine Serie. Scoreboard, Kalibrierung und Verhaltens-Spiegel erscheinen ab drei ausgewerteten Wetten oder in der Stufe Profi. Die Suche (`searchOpen`, `searchHits`, `PLACES`) findet Titel, Themen und Funktionen. Beim ersten Besuch erklärt eine Karte die drei Räume (`state.intro`), danach öffnet die App im Raum des nächsten Schritts.

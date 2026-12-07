@@ -228,3 +228,24 @@ header > .depth { margin-left:auto; }
 }
 .tiles.t3 .tile b { white-space:nowrap; }
 @media (max-width:700px) { .tiles.t3 .tile b { font-size:14.5px; } .tiles.t3 .tile { padding:10px 8px; } }
+
+/* Etappe 3: Ritual, Freischaltung, Suche, erster Besuch */
+.sbtn { flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:grid; place-items:center; cursor:pointer; }
+#search { position:fixed; inset:0; z-index:60; background:rgba(19,26,51,.35); padding:12px; display:flex; justify-content:center; align-items:flex-start; }
+#search[hidden] { display:none; }
+.sbox { background:var(--card); border-radius:18px; box-shadow:var(--sh); width:min(560px,100%); max-height:calc(100dvh - 24px); display:flex; flex-direction:column; padding:12px; margin-top:6px; }
+.srow { display:flex; gap:8px; } .srow input { flex:1; min-width:0; font:inherit; font-size:16px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card2); color:var(--ink); min-height:44px; }
+#sres { overflow:auto; margin-top:8px; display:grid; gap:4px; }
+#sres button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; border:0; background:none; font:inherit; color:var(--ink); padding:10px 12px; border-radius:12px; cursor:pointer; min-height:44px; }
+#sres button:hover, #sres button:focus-visible { background:var(--card2); } #sres small { color:var(--mute); font-size:13px; }
+.card.rit { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0; border-left:4px solid var(--acc); }
+.card.rit.ok { border-left-color:var(--ok); }
+.card.lock { margin:12px 0; background:var(--card2); border-style:dashed; }
+.ritbox { margin-top:18px; } .tick { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); min-height:48px; cursor:pointer; }
+.tick input { width:22px; height:22px; flex:none; accent-color:var(--acc); } .tick span { flex:1; display:flex; flex-direction:column; } .tick small { color:var(--mute); font-size:13px; }
+.ritbox > .btn { margin-top:12px; }
+.card.intro { margin-bottom:16px; border:2px solid var(--acc); } .card.intro ol { padding-left:20px; margin:8px 0 12px; } .card.intro li { margin:6px 0; }
+@media (max-width:700px) { header { gap:8px; } .depth button { padding:6px 8px; } .sbtn { width:38px; height:38px; } }
+@media print { .sbtn, .depth, #search { display:none !important; } }
+.srow input { text-align:left; }
+@media (min-width:701px) and (max-width:980px) { header { gap:8px; padding:10px 12px; } #nav { gap:2px; } #nav button { padding:8px 10px; font-size:14px; } #nav svg { display:none; } .depth button { padding:6px 9px; font-size:12.5px; } }

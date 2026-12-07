@@ -46,8 +46,8 @@
   function game() {
     const ps = Object.values(state.picks), seen = Object.keys(state.seen || {}).filter((k) => dossiers[k]).length, nThemes = Object.keys(dossiers).length;
     const pre = ps.filter((p) => p.pre).length, waited = ps.filter((p) => p.status === 'wette' && p.pre).length, tracked = ps.filter((p) => p.now > 0).length, no = (state.undo || 0) + ps.filter((p) => p.status === 'nein').length;
-    const pts = seen * 5 + pre * 20 + waited * 15 + Math.min(no, 6) * 10 + tracked * 5 + (state.sim ? 10 : 0) + (state.played ? 10 : 0) + (state.exported ? 10 : 0);
-    const badges = [['thema', 'Erstes Thema', 'Öffne ein Thema', seen >= 1], ['alle', 'Weitblick', `Alle ${nThemes} Themen geöffnet`, nThemes > 0 && seen >= nThemes], ['adv', 'Advocatus bestanden', 'Schreib vor einer Wette auf, woran sie scheitern könnte', pre >= 1], ['geduld', 'Geduld', 'Bestätige eine Wette erst nach 48 Stunden', waited >= 1], ['nein', 'Nein gesagt', 'Verwirf eine Idee. Nicht kaufen ist auch ein Entscheid', no >= 1], ['zeit', 'Zeitreise', 'Spiel im Simulator die Zeitreise ab', !!state.played], ['krise', 'Krisenfest', 'Stell im Simulator deine Eckwerte ein', !!state.sim], ['sicher', 'Gesichert', 'Exportiere eine Sicherung', !!state.exported]].map(([id, name, how, got]) => ({ id, name, how, got }));
+    const pts = seen * 5 + pre * 20 + waited * 15 + Math.min(no, 6) * 10 + tracked * 5 + (state.sim ? 10 : 0) + (state.played ? 10 : 0) + (state.exported ? 10 : 0) + ((state.ritual || {}).months || []).length * 15;
+    const badges = [['thema', 'Erstes Thema', 'Öffne ein Thema', seen >= 1], ['alle', 'Weitblick', `Alle ${nThemes} Themen geöffnet`, nThemes > 0 && seen >= nThemes], ['adv', 'Advocatus bestanden', 'Schreib vor einer Wette auf, woran sie scheitern könnte', pre >= 1], ['geduld', 'Geduld', 'Bestätige eine Wette erst nach 48 Stunden', waited >= 1], ['nein', 'Nein gesagt', 'Verwirf eine Idee. Nicht kaufen ist auch ein Entscheid', no >= 1], ['zeit', 'Zeitreise', 'Spiel im Simulator die Zeitreise ab', !!state.played], ['krise', 'Krisenfest', 'Stell im Simulator deine Eckwerte ein', !!state.sim], ['sicher', 'Gesichert', 'Exportiere eine Sicherung', !!state.exported], ['ritual', 'Drei in Folge', 'Mach das Monatsritual drei Monate hintereinander', ritual().streak >= 3]].map(([id, name, how, got]) => ({ id, name, how, got }));
     let lv = 0; LEVELS.forEach(([min], i) => { if (pts >= min) lv = i; });
     const next = LEVELS[lv + 1];
     return { pts, lv, name: LEVELS[lv][1], next, prog: next ? (pts - LEVELS[lv][0]) / (next[0] - LEVELS[lv][0]) : 1, badges };
@@ -79,7 +79,8 @@
     const lists = ready.map((t) => (dossiers[t.id].news || []).map((n) => ({ ...n, d: dossiers[t.id] })));
     const news = []; for (let i = 0; news.length < 3 && lists.some((l) => l[i]); i++) lists.forEach((l) => { if (l[i] && news.length < 3) news.push(l[i]); });
     const lamp = (l) => (l >= 75 ? 'r' : l >= 50 ? 'y' : 'g');
-    return `${nextStep()}${lead ? `<div class="hero"><div class="kicker">Inspirieren</div><h1>${lead.hero.lines.map(esc).join('<br>')}</h1><p>${esc(lead.hero.text)}</p><button class="btn pri" data-go="thema-${esc(lead.id)}">Thema entdecken</button></div>` : ''}
+    const intro = state.intro ? '' : `<div class="card intro"><h2 style="margin-top:0">So funktioniert Radar</h2><ol><li><b>Inspirieren.</b> Lies ein Thema: das Problem, warum jetzt, wer es löst.</li><li><b>Investieren.</b> Vier Schritte: Titel auswählen, merken, Geld aufteilen, in Raten einsteigen.</li><li><b>Kontrollieren.</b> Einmal im Monat zehn Minuten. Die App sagt dir, was zu tun ist.</li></ol><p class="sub">Oben steht immer dein nächster Schritt. Wie viel du sehen willst, bestimmst du:</p><div class="more" style="border:0;margin:0;padding:0">${depthCtl()}<button class="btn pri sm" data-intro>Verstanden</button></div></div>`;
+    return `${intro}${nextStep()}${lead ? `<div class="hero"><div class="kicker">Inspirieren</div><h1>${lead.hero.lines.map(esc).join('<br>')}</h1><p>${esc(lead.hero.text)}</p><button class="btn pri" data-go="thema-${esc(lead.id)}">Thema entdecken</button></div>` : ''}
     <section class="block"><h2>Die Lage in vier Zeigern</h2><div class="lage4">${fund.lage.map((l) => `<div class="card"><span class="lamp ${lamp(l.level)}"></span><b>${esc(l.name)}</b><div class="sub">${esc(l.verdict)}</div></div>`).join('')}</div><details class="fach"><summary>Die Fakten dahinter</summary>${cut(fundament(), 'f2').replace(/<h2>.*?<\/h2>/, '')}</details></section>
     <section class="block"><h2>Themen</h2><p class="lead">Jede Karte ist eine Geschichte: das Problem, warum jetzt, wer es löst.</p><div class="grid">${ready.map((t) => { const d = dossiers[t.id], h = themeHeat(d); return `<div class="card tcard" data-go="thema-${esc(t.id)}"><h3>${esc(t.title)}</h3><div class="sub">${esc(t.teaser)}</div><div class="st">${h ? `<span class="lamp ${h[1]}"></span>Kurse ${h[0]}` : ''}${(state.seen || {})[t.id] ? ' · gelesen' : ''}</div></div>`; }).join('')}</div><p class="sub">Die Ampel zeigt, wo die Kurse der zehn Titel in ihrem Jahresband stehen. Grün heisst abgekühlt, rot heiss gelaufen.</p></section>
     ${news.length ? `<section class="block"><h2>Neu</h2><div class="three">${news.map((n, i) => `<div class="card"><div class="num">${i + 1}</div><div><b>${esc(n.title)}</b> ${KIND[n.kind] || ''}<div class="sub">${esc(n.text)} ${n.source ? src(n.d, n.source) : ''} <span class="pill">${esc(n.d.title)}</span></div></div></div>`).join('')}</div></section>` : ''}
@@ -93,7 +94,7 @@
     const body = {
       auswaehlen: () => `<label class="field" style="margin-bottom:14px">Thema<select data-seltheme><option value="">Alle Themen</option>${Object.values(dossiers).map((d) => `<option value="${esc(d.id)}"${sel === d.id ? ' selected' : ''}>${esc(d.title)}</option>`).join('')}</select></label>${sel ? rankBlock(sel, dossiers[sel]).replace(/<h2>\d+\.\s*/g, '<h2>') + `<p><button class="btn" data-go="thema-${esc(sel)}">Die Geschichte zum Thema</button></p>` : vergleich().replace(/<div class="kicker">.*?<\/p>/s, '<p class="lead">Alle Themen nebeneinander. Tippe auf einen Titel für den Steckbrief, dort merkst du ihn vor.</p>').replace(/<p style="margin-top:16px">.*?<\/p>$/s, '')}`,
       merken: () => wetten('merken'),
-      aufteilen: () => `${cut(fundament(), 'f1', 'f3', 'f4')}<section class="block"><div class="card dec"><h2 style="margin-top:0">Was bedeutet diese Aufteilung?</h2><p class="sub">Der Simulator zeigt, wohin sie in 20 Jahren führen kann und wie sie durch die Krisen seit 1996 gekommen wäre.</p><button class="btn pri" data-go="simulator">Simulator öffnen</button></div></section><details class="fach"><summary>Stresstest und Rückkehrzeit</summary>${cut(fundament(), 'f5')}</details>`,
+      aufteilen: () => `${cut(fundament(), 'f1', 'f3', 'f4')}<section class="block"><div class="card dec"><h2 style="margin-top:0">Was bedeutet diese Aufteilung?</h2><p class="sub">Ein Simulator für alles: Blick nach vorn, Zeitreise durch die Krisen seit 1996, Stresstest, Rückkehrzeit und Szenarien.</p><button class="btn pri" data-go="simulator">Simulator öffnen</button></div></section>`,
       einsteigen: () => `${cut(fundament(), 'f6')}${nV ? `<section class="block"><div class="card dec"><b>${nV} Titel in Bedenkzeit.</b><p class="sub">Bestätigen kannst du im Schritt Merken, sobald die 48 Stunden um sind.</p><button class="btn sm" data-go="investieren-merken">Zu den Vorgemerkten</button></div></section>` : ''}<p class="sub">Gekauft wird von dir selbst bei Saxo. Die App löst keine Aufträge aus. Ob ein Titel bei Saxo handelbar ist, ist nicht geprüft.</p>`,
     };
     const cur = STEPS.find((x) => x[0] === step) || STEPS[0];
@@ -101,7 +102,9 @@
   }
   function control(tab) {
     const bal = tab === 'balancing', B = BUCKETS, tot = total();
-    const over = `${wetten('wache')}${cut(cockpit(), 'c2', 'c5')}<details class="fach"><summary>Rückblick: Wie gut entscheide ich?</summary>${cut(cockpit(), 'c1', 'c4', 'c3')}</details><p><button class="btn" data-go="brief">Monatsbrief lesen</button></p>`;
+    const nEv = score().w.length, open = nEv >= 3 || (+state.depth || 2) === 3, rt = ritual();
+    const look = open ? `<details class="fach"><summary>Rückblick: Wie gut entscheide ich?</summary>${cut(cockpit(), 'c1', 'c4')}</details>` : `<div class="card lock"><b>Rückblick: noch ${3 - nEv} von 3 ausgewerteten Wetten bis zur Freischaltung</b><div class="bar" style="margin:8px 0"><i style="width:${(nEv / 3) * 100}%"></i></div><div class="sub">Trefferquote, Kalibrierung und Verhaltens-Spiegel sagen erst ab drei ausgewerteten Wetten etwas aus. Ausgewertet ist eine Wette, sobald du unten ihren heutigen Kurs einträgst. In der Stufe Profi siehst du alles sofort.</div></div><details class="fach"><summary>Kurse nachführen</summary>${cut(cockpit(), 'c1')}</details>`;
+    const over = `<div class="card rit${rt.done ? ' ok' : ''}"><div><b>${rt.done ? `Monatsritual für ${rt.label} erledigt` : `Monatsritual für ${rt.label} offen`}</b><div class="sub">Zehn Minuten, vier Schritte.${rt.streak ? ` Serie: ${rt.streak} ${rt.streak === 1 ? 'Monat' : 'Monate'} in Folge.` : ''}</div></div><button class="btn ${rt.done ? '' : 'pri '}sm" data-go="brief">${rt.done ? 'Ansehen' : 'Starten'}</button></div>${wetten('wache')}${cut(cockpit(), 'c2', 'c5')}${look}`;
     return `${nextStep()}<div class="kicker">Kontrollieren</div><h1>${bal ? 'Bin ich noch im Plan?' : 'Stimmt noch alles?'}</h1><div class="steps two"><button class="${bal ? '' : 'on'}" data-go="kontrollieren"><b>Überwachen</b><small>${picksOf('wette').length} Wetten</small></button><button class="${bal ? 'on' : ''}" data-go="kontrollieren-balancing"><b>Balancing</b><small>${tot ? chf(tot) : 'Depot leer'}</small></button></div>${bal ? cut(fundament(), 'f7') : over}`;
   }
 
@@ -431,8 +434,8 @@
     const s = simS();
     const sl = (k) => { const f = SIMF[k]; return `<label class="sl"><span>${f[3]}</span><output id="o-${k}">${f[4](s[k])}</output><input type="range" data-sim="${k}" min="${f[0]}" max="${f[1]}" step="${f[2]}" value="${s[k]}" aria-label="${f[3]}"></label>`; };
     const starts = [['1995-12', 'Dez. 1995: Beginn der Daten'], ['2000-09', 'Sept. 2000: am Höchst'], ['2007-06', 'Juni 2007: vor der Finanzkrise'], ['2009-03', 'März 2009: am Tiefpunkt'], ['2015-01', 'Januar 2015'], ['2020-02', 'Feb. 2020: vor Corona']];
-    return `<div class="kicker">Simulator</div><h1>Was wird aus deinem Geld?</h1><p class="lead">Sechs Regler, zwei Antworten: wohin die Reise gehen kann, und wie sie in den letzten 30 Jahren wirklich verlaufen wäre.</p>
-    <div class="chap"><a href="#s1" data-jump="s1">1 Eckwerte</a><a href="#s2" data-jump="s2">2 Blick nach vorn</a><a href="#s3" data-jump="s3">3 Zeitreise</a><a href="#s4" data-jump="s4">4 Krisen</a></div>
+    return `<div class="kicker">Simulator</div><h1>Was wird aus deinem Geld?</h1><p class="lead">Alle Rechnungen an einem Ort: wohin die Reise gehen kann, wie sie in den letzten 30 Jahren verlaufen wäre, und was ein Schock mit deinem Plan macht.</p>
+    <div class="chap"><a href="#s1" data-jump="s1">1 Eckwerte</a><a href="#s2" data-jump="s2">2 Blick nach vorn</a><a href="#s3" data-jump="s3">3 Zeitreise</a><a href="#s4" data-jump="s4">4 Krisen</a><a href="#f5" data-jump="f5">5 Stresstest</a><a href="#c3" data-jump="c3">6 Szenarien</a></div>
     <section class="block" id="s1"><h2>1. Deine Eckwerte</h2><div class="card"><div class="sliders">${Object.keys(SIMF).map(sl).join('')}</div><p class="sub" id="o-rest" style="margin-bottom:10px"></p><button class="btn sm" data-simreset>Werte aus meinem Profil</button></div></section>
     <section class="block" id="s2"><h2>2. Blick nach vorn</h2><p class="lead">800 mögliche Verläufe. Die Fläche zeigt, wo 8 von 10 landen, die Linie den mittleren.</p><div class="card">
       <div class="segc"><span class="sub">Aktienrendite pro Jahr:</span>${[[3, 'vorsichtig 3 %'], [5, 'mittel 5 %'], [7, 'zuversichtlich 7 %']].map(([v, l]) => `<button class="btn sm${s.ret === v ? ' sel' : ''}" data-simret="${v}">${l}</button>`).join('')}</div>
@@ -447,8 +450,9 @@
       <div class="leg"><span><i style="background:var(--acc)"></i>Depotwert</span><span><i class="dash"></i>eingezahlt</span><span><i style="background:rgba(226,61,91,.25)"></i>mehr als 10 % unter dem Höchst</span></div>
       <h3>Logbuch der Einbrüche</h3><ul class="btlog" id="bt-log"></ul>
       <p class="sub" style="margin-bottom:0">${KIND.fakt} Echte Monatswerte in Franken bis ${monS(hist.asOf)}: ${src(hist, 'sp')}, ${src(hist, 'gold')}, ${src(hist, 'fx')}. ${KIND.einschaetzung} Aktien sind hier US-Aktien als Näherung für Weltaktien, eine frei verfügbare Reihe für den Weltindex habe ich nicht. Monatswerte glätten: Kurze Abstürze wie Corona fielen an einzelnen Tagen tiefer aus. Liquidität ohne Zins, Aufteilung laufend gehalten.</p></div></section>
-    <section class="block" id="s4"><h2>4. Rückkehrzeit je Krise</h2><p class="lead">Wie lange es vom Höchststand vor der Krise dauerte, bis der alte Stand wieder erreicht war. Gerechnet in Franken, für deine Eckwerte.</p><div class="grid crg" id="crises"></div><div class="card" style="margin-top:14px"><p id="cr-say" style="margin-top:0"></p><p class="sub" style="margin-bottom:0">«Mit Einzahlungen» heisst: Du hast am Höchststand deinen Startbetrag im Depot und zahlst weiter ein. Zurück bist du, sobald das Depot mehr wert ist als Startbetrag plus alle Einzahlungen. Balken zeigen die Dauer, blasse Balken laufen noch.</p></div>
-      <p style="margin-top:14px"><button class="btn" data-go="investieren-aufteilen">Zurück zur Aufteilung</button></p></section>`;
+    <section class="block" id="s4"><h2>4. Rückkehrzeit je Krise</h2><p class="lead">Wie lange es vom Höchststand vor der Krise dauerte, bis der alte Stand wieder erreicht war. Gerechnet in Franken, für deine Eckwerte.</p><div class="grid crg" id="crises"></div><div class="card" style="margin-top:14px"><p id="cr-say" style="margin-top:0"></p><p class="sub" style="margin-bottom:0">«Mit Einzahlungen» heisst: Du hast am Höchststand deinen Startbetrag im Depot und zahlst weiter ein. Zurück bist du, sobald das Depot mehr wert ist als Startbetrag plus alle Einzahlungen. Balken zeigen die Dauer, blasse Balken laufen noch.</p></div></section>
+    ${cut(fundament(), 'f5').replace('<h2>', '<h2>5. ')}${cut(cockpit(), 'c3').replace('<h2>', '<h2>6. ').replace('Szenario-Simulator', 'Fünf Szenarien')}
+    <p style="margin-top:14px"><button class="btn" data-go="investieren-aufteilen">Zurück zur Aufteilung</button></p>`;
   }
 
   /* ---------- Fundament-Genius ---------- */
@@ -655,6 +659,7 @@
     if (yel) return [`Prüfen: ${yel.r.idea.name}`, yel.w.m[0], 'kontrollieren'];
     if (due) return [`Prüfen: ${due.r.idea.name}`, 'Die letzte Prüfung liegt mehr als 30 Tage zurück. Gilt deine These noch?', 'kontrollieren'];
     if (!tot) return ['Die erste Rate anlegen', `Dein Depot ist leer. Laut deinem Plan gehört die erste von ${genius().months} Monatsraten in den Basisplan.`, 'investieren-einsteigen'];
+    if (!ritual().done) return ['Monatsritual machen', 'Zehn Minuten, vier Haken. Danach ist für diesen Monat alles erledigt.', 'brief'];
     return ['Nichts tun', 'Kein Entscheid ist fällig. Das ist in den meisten Monaten die richtige Antwort.', ''];
   }
   function brief() {
@@ -671,7 +676,18 @@
     <h2 style="margin-top:22px">Eine Entscheidung</h2><div class="card dec"><b>${esc(dec[0])}</b><p style="margin:6px 0 10px">${esc(dec[1])}</p><button class="btn pri sm noprint" data-go="${dec[2]}">Dorthin</button></div>
     <p class="asof" style="margin-top:14px">Erstellt am ${date(new Date())} aus deinen Einträgen und den Dossiers mit Stand ${date(fund.asOf)}.</p></div>`;
   }
-  function briefPage() { return `${brief()}<p class="noprint"><button class="btn" data-print>Drucken oder als PDF sichern</button> <button class="btn" data-go="cockpit">Zum Cockpit</button></p>`; }
+  const ym = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  const RIT = [['lage', 'Lage gelesen', 'Die drei Dinge oben', ''], ['wetten', 'Wetten geprüft', 'Stimmen meine Thesen noch?', 'kontrollieren'], ['plan', 'Aufteilung geprüft', 'Bin ich noch im Plan?', 'kontrollieren-balancing'], ['entscheid', 'Entscheid getroffen', 'Auch «nichts tun» ist ein Entscheid', '']];
+  function ritual() {
+    const now = new Date(), cur = ym(now), r = state.ritual || {}, done = (r.months || []).includes(cur);
+    let streak = 0; const d = new Date(now.getFullYear(), now.getMonth(), 1); if (!done) d.setMonth(d.getMonth() - 1);
+    while ((r.months || []).includes(ym(d))) { streak++; d.setMonth(d.getMonth() - 1); }
+    return { cur, done, streak, ticks: r.ym === cur ? r.ticks || [] : [], label: now.toLocaleDateString('de-CH', { month: 'long' }) };
+  }
+  function briefPage() {
+    const rt = ritual(), all = RIT.every(([k]) => rt.ticks.includes(k));
+    return `${brief()}<div class="card ritbox noprint"><h2 style="margin-top:0">Zehn-Minuten-Ritual</h2><p class="sub">Einmal im Monat, vier Haken. Mehr braucht es in den meisten Monaten nicht.${rt.streak ? ` <b>Serie: ${rt.streak} ${rt.streak === 1 ? 'Monat' : 'Monate'} in Folge.</b>` : ''}</p>${RIT.map(([k, l, t, to]) => `<label class="tick"><input type="checkbox" data-rit="${k}"${rt.done || rt.ticks.includes(k) ? ' checked' : ''}${rt.done ? ' disabled' : ''}><span><b>${l}</b><small>${t}</small></span>${to && !rt.done ? `<button class="btn sm" data-go="${to}">Öffnen</button>` : ''}</label>`).join('')}${rt.done ? `<p style="margin-bottom:0"><span class="lamp g"></span><b>Für ${rt.label} erledigt.</b> Bis nächsten Monat.</p>` : `<button class="btn pri" data-ritdone${all ? '' : ' disabled'}>Für ${rt.label} abschliessen</button>`}</div><p class="noprint"><button class="btn" data-print>Drucken oder als PDF sichern</button> <button class="btn" data-go="kontrollieren">Zu Kontrollieren</button></p>`;
+  }
   function cockpit() {
     const sc = score(), g = genius(), B = basis(), D = fund.durchblick, W = D[g.p.em], mine = picksOf('wette', 'vor', 'watch'), mr = mirror(), tx = taxState(), dec = decision();
     const pcs = (v) => (v == null ? '<span class="sub">offen</span>' : `<b style="color:${v > 0 ? 'var(--ok)' : 'var(--bad)'}">${v > 0 ? '+' : ''}${nf(v, 1)}</b>`);
@@ -698,6 +714,24 @@
       <table>${fund.steuer.map(([k, n, t, hint]) => `<tr><td><b>${esc(n)}</b><div class="sub">${esc(t)} ${esc(hint)}${k === 'hold' && young != null ? ` Deine jüngste Wette ist ${young} Tage alt.` : ''}</div></td><td><select data-tax="${k}">${Object.entries(TAXV).map(([v, l]) => `<option value="${v}"${((state.tax || {})[k] || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</table>
       <p class="sub" style="margin-bottom:0">${KIND.fakt} Kriterien nach ${src(fund, 'tg')} und ${src(fund, 'fin')}. Die Thurgauer Praxis nennt als sechstes Kriterium, dass die Anlagen allen Anlegern offenstehen. Das ist bei börsenkotierten Titeln gegeben. Massgebend ist die Praxis deines Wohnkantons. Die App ersetzt keine Steuerberatung.</p></div></section>`;
   }
+
+  /* ---------- Suche über alles ---------- */
+  const PLACES = [['Themen und Lage', 'Inspirieren', ''], ['Titel auswählen, Rangliste', 'Investieren', 'investieren-auswaehlen'], ['Merkliste, Vorgemerkt, Bedenkzeit', 'Investieren', 'investieren-merken'], ['Aufteilung, Profil, Basisplan, ETF', 'Investieren', 'investieren-aufteilen'], ['Einstieg in Raten, Tranchen', 'Investieren', 'investieren-einsteigen'], ['Simulator, Zeitreise, Stresstest, Rückkehrzeit, Szenarien', 'Investieren', 'simulator'], ['Thesen-Wächter, Durchblick, Steuer-Ampel, Scoreboard, Verhaltens-Spiegel, Kalibrierung', 'Kontrollieren', 'kontrollieren'], ['Balancing, Depot, Einzahlungsrechner, Sicherung, Export', 'Kontrollieren', 'kontrollieren-balancing'], ['Monatsritual, Monatsbrief', 'Kontrollieren', 'brief']];
+  function searchHits(q) {
+    q = q.trim().toLowerCase(); if (q.length < 2) return '';
+    const out = [], has = (...v) => v.some((x) => String(x || '').toLowerCase().includes(q));
+    Object.values(dossiers).forEach((d) => { if (has(d.title)) out.push(`<button data-go="thema-${esc(d.id)}"><b>${esc(d.title)}</b><small>Thema</small></button>`); });
+    Object.values(dossiers).forEach((d) => Object.keys(d.ideas).forEach((i) => { const it = d.ideas[i]; if (has(it.name, it.tick)) out.push(`<button data-idea="${esc(key(d.id, i))}"><b>${esc(it.name)}</b><small>${esc(it.tick)} · ${esc(d.title)}</small></button>`); }));
+    PLACES.forEach(([n, room, to]) => { if (has(n)) out.push(`<button data-go="${to || 'inspirieren'}"><b>${esc(n.split(', ').find((w) => w.toLowerCase().includes(q)) || n)}</b><small>${room}</small></button>`); });
+    return out.length ? out.slice(0, 12).join('') : '<p class="sub" style="padding:10px 4px">Nichts gefunden. Suche nach Firma, Kürzel, Thema oder Funktion.</p>';
+  }
+  function searchOpen() {
+    let b = $('#search'); if (!b) { b = document.createElement('div'); b.id = 'search'; document.body.appendChild(b); }
+    b.innerHTML = `<div class="sbox"><div class="srow"><input type="search" id="sq" placeholder="Firma, Kürzel, Thema oder Funktion" aria-label="Suche" autocomplete="off"><button class="btn sm" data-sclose>Schliessen</button></div><div id="sres"><p class="sub" style="padding:10px 4px">Eine Suche für alles: Titel, Themen und jede Funktion der App.</p></div></div>`;
+    b.hidden = false; const i = $('#sq'); i.oninput = () => { $('#sres').innerHTML = searchHits(i.value); }; i.onkeydown = (e) => { if (e.key === 'Escape') searchClose(); }; i.focus();
+    b.onclick = (e) => { if (e.target === b) searchClose(); };
+  }
+  function searchClose() { const b = $('#search'); if (b) b.hidden = true; }
 
   /* ---------- Steuerung ---------- */
   const ALIAS = { radar: '', wetten: 'investieren-merken', fundament: 'investieren-aufteilen', cockpit: 'kontrollieren', vergleich: 'investieren-auswaehlen', investieren: 'investieren-auswaehlen' };
@@ -738,6 +772,7 @@
   window.addEventListener('hashchange', render);
   document.addEventListener('change', (e) => {
     const ds = e.target.dataset;
+    if (ds.rit) { const rt = ritual(), tk = rt.ticks.filter((k) => k !== ds.rit); if (e.target.checked) tk.push(ds.rit); state.ritual = { ...(state.ritual || {}), ym: rt.cur, ticks: tk }; save(); rerender(); return; }
     if ('seltheme' in ds) { state.selTheme = e.target.value; save(); rerender(); return; }
     if ('sortsel' in ds) { sortBy = e.target.value; rerender(); return; }
     if (ds.sim) { save(); return; }
@@ -760,11 +795,16 @@
   let rsT = 0; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if ($('#cv-fut')) simDraw(); }, 120); });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-jump],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print],[data-btplay],[data-seltheme-go],[data-depth],[data-simret],[data-simreset]');
+    const t = e.target.closest('[data-go],[data-jump],[data-ritdone],[data-intro],[data-search],[data-sclose],[data-idea],[data-pick],[data-close],[data-save],[data-export],[data-sort],[data-apply],[data-adv],[data-commit],[data-confirm],[data-drop],[data-rev],[data-print],[data-btplay],[data-seltheme-go],[data-depth],[data-simret],[data-simreset]');
     if (!t) return;
     const ds = t.dataset;
-    if (ds.depth) { state.depth = +ds.depth; save(); applyDepth(); return; }
+    if (ds.depth) { state.depth = +ds.depth; save(); applyDepth(); if (route() === 'kontrollieren') rerender(); return; }
     if ('btplay' in ds) { btPlay(); return; }
+    if ('ritdone' in ds) { const rt = ritual(); state.ritual = { ...(state.ritual || {}), months: [...new Set([...((state.ritual || {}).months || []), rt.cur])] }; save(); rerender(); toast(`Ritual erledigt. Serie: ${ritual().streak} ${ritual().streak === 1 ? 'Monat' : 'Monate'}`, true); return; }
+    if ('intro' in ds) { state.intro = 1; save(); rerender(); return; }
+    if ('search' in ds) { searchOpen(); return; }
+    if ('sclose' in ds) { searchClose(); return; }
+    if (t.closest('#search')) searchClose();
     if (ds.selthemeGo) { state.selTheme = ds.selthemeGo; save(); go('investieren-auswaehlen'); return; }
     if (ds.simret) { state.sim = { ...simS(), ret: +ds.simret }; save(); simDraw('future'); return; }
     if ('simreset' in ds) { delete state.sim; save(); btStop(); bt.pos = null; simDraw(); return; }
@@ -803,5 +843,5 @@
   });
 
   view.innerHTML = '<p class="sub">Lädt …</p>';
-  loadAll().then(render).catch(() => { view.innerHTML = '<div class="card"><b>Die Inhalte konnten nicht geladen werden.</b><p class="sub">Bitte Seite neu laden.</p></div>'; });
+  loadAll().then(() => { if (!location.hash && state.intro) { const to = decision()[2]; if (to) { history.replaceState(null, '', '#' + to); } } render(); }).catch(() => { view.innerHTML = '<div class="card"><b>Die Inhalte konnten nicht geladen werden.</b><p class="sub">Bitte Seite neu laden.</p></div>'; });
 })();
