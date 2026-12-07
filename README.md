@@ -50,3 +50,7 @@ Auf dem Handy (bis 700 px) werden alle Tabellen der Klasse `rk` zu Karten. Die S
 ## Aufbau ab Etappe 1 des Gesamtkonzepts
 
 Drei Räume: `#` Inspirieren (`inspire()`), `#investieren-<schritt>` (`invest()`, Schritte auswaehlen, merken, aufteilen, einsteigen), `#kontrollieren[-balancing]` (`control()`). Über jedem Raum steht `nextStep()`. Die Räume setzen sich aus den Abschnitten der früheren Seiten zusammen (`cut(html, ids)`). Alte Adressen (`#wetten`, `#fundament`, `#cockpit`, `#vergleich`) leiten um.
+
+## Etappe 2: eine Karte je Titel
+
+Jeder Titel hat genau eine Karte (`ideaDialog`) mit fünf Stationen (`STN`, `stationOf`): Entdeckt, Gemerkt, Geprüft, Gekauft, Überwacht. Oben steht ein Urteil in einem Satz (`verdict`). Der Tiefenregler (`depthCtl`, `applyDepth`, `state.depth`) schaltet in der ganzen App zwischen Einfach, Genau und Profi; Inhalte tragen dafür die Klassen `d2` und `d3`. Die Einstiegs-Ampel (`amp`) prüft bei vorgemerkten Titeln vier eigene Regeln.
